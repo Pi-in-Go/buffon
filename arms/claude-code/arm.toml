@@ -6,19 +6,19 @@ licence = "proprietary (Anthropic legal agreements)"
 licence_url = "https://code.claude.com/docs/en/legal-and-compliance"
 restrictions = "Vendor terms: the operator accepts Anthropic's terms; Buffon never redistributes the CLI (docs/DESIGN.md section 9)."
 operator_terms = "Claude Code is installed from the vendor's npm package at run time and is used under Anthropic's Commercial Terms of Service (they forbid using the service to build a competing product, and require the binary to run unmodified); run it only if you and your employer accept those terms: https://code.claude.com/docs/en/legal-and-compliance"
-version = "2.1.332"
+version = "2.1.358"
 notes = "Unrelated to Pi; a reference point. Runs against Buffon's mock on the Anthropic Messages wire API with a dummy key: no Anthropic service is contacted and no Claude account is used. The npm package's `claude` is a stub that only its postinstall script (not run: `npm ci --ignore-scripts`) replaces, so the arm runs the executable in the platform package `@anthropic-ai/claude-code-<platform>`, pinned by sha256 below."
 
 [npm]
 package = "@anthropic-ai/claude-code"
-version = "2.1.332"
-integrity = "sha512-tvSh6bLvEbd97APD31AnojOrRC3AmcRj5R8sF8QIQitu3x2ucOb1kKmTkGDw41kjva+CGJfpkt+wYouk6yv56Q=="
+version = "2.1.358"
+integrity = "sha512-vOhjx8df1dHH0dG1bIX7ww+xQaYmbZYbAgwHYNZzLPq78/iDfGthO9tBUbtu2sSuLacgtzAUTRrjlXWq/KfX6A=="
 package_lock = "package-lock.json"
-package_lock_sha256 = "dbbeb1985f9df0e558f1be51db375df98e608e82ff41223d559c852fb8d576ad"
+package_lock_sha256 = "0987b3405378402fd48b1f2903a284eba9b2356e32471c4890094362b477bf3b"
 bin = "node_modules/.bin/claude"
 runtime = "node"
 bin_native = { darwin-arm64 = "node_modules/@anthropic-ai/claude-code-darwin-arm64/claude", linux-x64 = "node_modules/@anthropic-ai/claude-code-linux-x64/claude" }
-native_bin = { darwin-arm64 = "c9b5341637becbd423ddffc5b254afb645682a3868cb708bbc6cc0e7bb419937", linux-x64 = "a2df1f41bb00250992926420d0063f89b127cb81abdd284dbefb80c50ff1d026" }
+native_bin = { darwin-arm64 = "82c0947e258f28cc8531d6d37fb367f06f2731c9bc06368a54038250c34b8d89", linux-x64 = "b4867406bbf4053e627d466a46dde08b509962e4f0cd240deefc08ed440617d5" }
 
 [endpoint]
 apis = ["anthropic-messages"]
