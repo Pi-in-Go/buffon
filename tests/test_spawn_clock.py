@@ -103,11 +103,44 @@ class CgroupMeasuredFromExec(MeasuredFromExec):
             meter.holder = holder
             result = procio.Batch([TRUE], None, None, meter, timeout=10).run()
             self.assertLess(result["cpu_ms"], 2)
+            self.assertLess(result["max_proc_rss_mib"], 8, "the holder's resident set is not the harness's")
         finally:
             holder.kill()
             holder.wait()
             meter.holder = None
             meter.close()
+
+    def test_a_large_scope_holder_memory_does_not_count(self):
+        """A holder larger than the limit is still not the harness's memory, even when it joins after the scope."""
+        meter = cgroup_meter()
+        holder = subprocess.Popen([sys.executable, "-u", "-c", "x = bytearray(24 * 1024 * 1024); print('ready', flush=True); import time; time.sleep(60)"],
+                                  stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        try:
+            holder.stdout.readline()
+            holder.stdout.close()
+            with open(os.path.join(meter.path, "cgroup.procs"), "w") as f:
+                f.write(str(holder.pid))
+            meter.holder = holder
+            result = procio.Batch([TRUE], None, None, meter, timeout=10).run()
+            self.assertLess(result["max_proc_rss_mib"], 8)
+        finally:
+            holder.kill()
+            holder.wait()
+            meter.holder = None
+            meter.close()
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "VmHWM reads /proc")
+    def test_a_sample_before_the_exec_is_ignored(self):
+        """A sample taken before the harness's exec (the launch shim is in the cgroup) records nothing."""
+        with tempfile.TemporaryDirectory() as path:
+            with open(os.path.join(path, "cgroup.procs"), "w") as f:
+                f.write(str(os.getpid()))
+            meter = cgroup.CgroupMeter(path)
+            meter._sample_rss()
+            self.assertEqual(meter._rss_peak_kib, 0)
+            meter._exec_seen = True
+            meter._sample_rss()
+            self.assertGreater(meter._rss_peak_kib, 0)
 
 
 @unittest.skipUnless(sys.platform.startswith("linux"), "the fork path of the Linux meters")

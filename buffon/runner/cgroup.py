@@ -331,15 +331,31 @@ class Meter:
 
 class CgroupMeter(Meter):
     def __init__(self, path, holder=None, mode="cgroup-direct"):
-        self.path, self.holder, self.mode = path, holder, mode
+        self._holder_pids = set()   # the scope's own holder and any holder a caller attaches are not the harness
+        self._holder_cpu_base_ms = {}
+        self._holder = holder
+        self.path, self.mode = path, mode
+        if holder is not None:
+            self._holder_pids.add(holder.pid)
         self._last_cpu = 0
         self._cpu_base_usec = 0  # usage_usec of the cgroup before the child joined it: what a systemd scope's holder had used
         self._rss_peak_kib = 0
         self.egress = set()  # non-loopback remotes the tree connected to (see egress.py)
         self._sampling = False
+        self._exec_seen = False   # a sample before the harness's exec is the launch shim, not the harness
         self.has_memory_peak = os.path.exists(os.path.join(path, "memory.peak"))
         self.sched = SchedAccount()
         self.text, self._text_at = textmaps.TextMappings(PROC_ROOT), 0.0
+
+    @property
+    def holder(self):
+        return self._holder
+
+    @holder.setter
+    def holder(self, value):
+        self._holder = value
+        if value is not None:
+            self._holder_pids.add(value.pid)
 
     def _read_usage_usec(self):
         try:
@@ -352,14 +368,18 @@ class CgroupMeter(Meter):
 
         Nothing of the child is in the cgroup before it joins, so the cgroup's usage just before the start (a systemd scope's holder has used a little) is the CPU baseline;
         the cgroup's memory.peak starts empty of the runner's pages for the same reason."""
+        for pid in self._holder_pids:
+            self._holder_cpu_base_ms[pid] = process_cpu_ms(pid)
         usage = self._read_usage_usec()
         if usage is not None:
             self._cpu_base_usec = usage
+        self._exec_seen = False
         procs = os.open(os.path.join(self.path, "cgroup.procs"), os.O_WRONLY | os.O_CLOEXEC)
         try:
             self.child, session, _ = self._spawn(argv, kwargs, gate=lambda pid: self.sched.baseline([pid]), join=lambda pid: os.write(procs, b"%d" % pid))
         finally:
             os.close(procs)
+        self._exec_seen = True
         if session is not None:
             self._close_perf()
             self.perf_session = session
@@ -377,20 +397,25 @@ class CgroupMeter(Meter):
 
     def _sample_rss(self):
         """Sum of per-process peak RSS (VmHWM) over the cgroup's members now; processes that already exited are lost."""
+        if not self._exec_seen:
+            return
         try:
             pids = _read(os.path.join(self.path, "cgroup.procs")).split()
         except OSError:
             return
+        # A systemd scope's holder process is in the cgroup but not in the measured tree: its CPU, memory and sockets
+        # are the meter's or the launcher's, never the harness's.
+        skip = {str(pid) for pid in self._holder_pids}
+        pids = [p for p in pids if p not in skip]
         try:
             self.egress |= egress.scan(pids)
         except (OSError, ValueError):
             pass
-        # A systemd scope's holder process is in the cgroup but not in the measured tree, and its counters include its own start before it joined.
-        self.sched.observe([p for p in pids if self.holder is None or p != str(self.holder.pid)])
+        self.sched.observe(pids)
         now = time.monotonic()
         if now - self._text_at >= TEXT_INTERVAL_S:
             self._text_at = now
-            self.text.observe([p for p in pids if self.holder is None or p != str(self.holder.pid)])
+            self.text.observe(pids)
         self._rss_peak_kib = max(self._rss_peak_kib, status_kib(pids, "VmHWM"))
 
     def start_sampler(self, interval=egress.SAMPLE_INTERVAL_S):
@@ -450,7 +475,12 @@ class CgroupMeter(Meter):
         usage = self._read_usage_usec()
         if usage is not None:
             self._last_cpu = usage
-        return max(0, self._last_cpu - self._cpu_base_usec) / 1000
+        holder_usec = 0
+        for pid, base in self._holder_cpu_base_ms.items():
+            now = process_cpu_ms(pid)
+            if now is not None and base is not None:
+                holder_usec += max(0, int((now - base) * 1000))
+        return max(0, self._last_cpu - self._cpu_base_usec - holder_usec) / 1000
 
     def peak_mem_mib(self):
         try:
