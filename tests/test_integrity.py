@@ -36,6 +36,13 @@ class VersionCheckEnvironment(unittest.TestCase):
         self.assertEqual(env["PI_OFFLINE"], "1")
         self.assertEqual(env["PATH"], os.pathsep.join(["/opt/node/bin", *SYSTEM_PATH]))
 
+    def test_fused_build_store_is_absolute_and_inside_the_throwaway_home(self):
+        with tempfile.TemporaryDirectory() as root:
+            ws = types.SimpleNamespace(root=root)
+            env = install.Workspace.plain_env(ws, manifest.load_arm("pig-jan-go-fused"))
+            self.assertEqual(env["PIG_HOME"], os.path.join(env["HOME"], "pig"))
+            self.assertTrue(os.path.isabs(env["PIG_HOME"]))
+
     def test_scrub_keeps_ordinary_variables(self):
         env = scrubbed_environ({"PATH": "/bin", "LANG": "C", "LC_ALL": "C.UTF-8", "TZ": "UTC", "PI_X": "1", "GOFLAGS": "-x", "MY_TOKEN": "t", "http_proxy": "p"})
         self.assertEqual(env, {"LANG": "C", "LC_ALL": "C.UTF-8", "TZ": "UTC"})
