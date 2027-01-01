@@ -1,0 +1,55 @@
+name = "bolt-174"
+label = "Pi-Bolt 1.7.4"
+homepage = "https://github.com/opensec-git/Pi-Bolt"
+relation = "pi-fork"
+licence = "MIT"
+licence_url = "https://github.com/opensec-git/Pi-Bolt/blob/pi-bolt-v1.7.4/LICENSE"
+restrictions = ""
+version = "1.7.4"
+notes = "Official Linux x86-64 release. Direct AOT binary, JIT off; isolated agent home."
+
+[artifact.linux-x64]
+url = "https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.7.4/pi-bolt-linux-x64.tar.xz"
+sha256 = "3982eee5a3f8dd7cf5c0fbf5870d59adb99edee45d202705a78c833e520edaa9"
+checksums = "https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.7.4/SHA256SUMS"
+exe = "pi-bolt-linux-x64/pi"
+
+[endpoint]
+apis = ["openai-completions", "anthropic-messages", "openai-responses"]
+writer = "writer.py"
+
+[env]
+PIBOLT_NO_AUTO_UPDATE = "1"
+PI_OFFLINE = "1"
+PI_SKIP_VERSION_CHECK = "1"
+PI_TELEMETRY = "0"
+PI_CODING_AGENT_DIR = "{agent_dir}"
+
+[state]
+dirs = ["$HOME/.agent", "$HOME/.pig", "$XDG_CONFIG_HOME", "$XDG_DATA_HOME", "$XDG_CACHE_HOME", "$XDG_STATE_HOME"]
+
+[modes]
+version = ["--version"]
+print = ["--provider", "bench", "--model", "{model}", "--no-session", "{extensions}", "-p", "{prompt}"]
+print_session = ["--provider", "bench", "--model", "{model}", "--session", "{session}", "-p", "{prompt}"]
+rpc = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--no-session", "{extensions}"]
+rpc_session = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--session-dir", "{session_dir}", "{extensions}"]
+rpc_resume = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--session", "{session}", "{extensions}"]
+pty = ["--provider", "bench", "--model", "{model}", "--no-session", "{extensions}"]
+
+[capabilities]
+pi_extensions = "native"
+pi_session_format = true
+exact_requests = true
+
+[renderer]
+pty = "fullscreen"
+
+# Where Pi-Bolt does different work by its own account (docs/METHODOLOGY.md section 15). The report shows its median and does not compare it.
+[[divergence]]
+workloads = ["streaming/tui-*"]
+reason = "Pi-Bolt's fullscreen TUI scrolls the rows that only moved (a scroll region) and draws only the rows that changed"
+source = "https://github.com/opensec-git/Pi-Bolt/blob/pi-bolt-v1.7.4/packages/tui/src/tui-alt-screen.ts"
+
+[extensions]
+default = false

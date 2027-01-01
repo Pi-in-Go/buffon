@@ -1,0 +1,49 @@
+name = "bloodborne-053"
+label = "bloodborne 0.5.3"
+homepage = "https://github.com/sxnzs/bloodborne"
+relation = "pi-port"
+licence = "MIT"
+licence_url = "https://github.com/sxnzs/bloodborne/blob/main/LICENSE"
+restrictions = ""
+version = "0.5.3"
+notes = "Official Linux x86-64 release. Native HTTP transport; automatic approval for scripted tools in an isolated home."
+
+[artifact.linux-x64]
+url = "https://github.com/sxnzs/bloodborne/releases/download/v0.5.3/bloodborne-linux-x64.tar.gz"
+sha256 = "c81fab0a39a632b3fe572bf11f7001dead322f45fcf5d3f16080b5c71d70812a"
+checksums = "https://github.com/sxnzs/bloodborne/releases/download/v0.5.3/SHA256SUMS"
+exe = "bloodborne-v0.5.3-linux-x64/bloodborne"
+
+[endpoint]
+apis = ["openai-completions", "anthropic-messages", "openai-responses"]
+writer = "writer.py"
+
+[env]
+BLOODBORNE_TRANSPORT = "native"
+PI_OFFLINE = "1"
+PI_SKIP_VERSION_CHECK = "1"
+PI_TELEMETRY = "0"
+PI_CODING_AGENT_DIR = "{agent_dir}"
+
+[state]
+dirs = ["$HOME/.agent", "$HOME/.pi", "$XDG_CONFIG_HOME", "$XDG_DATA_HOME", "$XDG_CACHE_HOME", "$XDG_STATE_HOME"]
+
+[modes]
+version = ["--version"]
+print = ["--no-approve", "--provider", "bench", "--model", "{model}", "--no-session", "-p", "{prompt}"]
+print_session = ["--no-approve", "--provider", "bench", "--model", "{model}", "--session", "{session}", "-p", "{prompt}"]
+rpc = ["--mode", "rpc", "--no-approve", "--provider", "bench", "--model", "{model}", "--no-session"]
+rpc_session = ["--mode", "rpc", "--no-approve", "--provider", "bench", "--model", "{model}", "--session-dir", "{session_dir}"]
+rpc_resume = ["--mode", "rpc", "--no-approve", "--provider", "bench", "--model", "{model}", "--session", "{session}"]
+pty = ["--no-approve", "--provider", "bench", "--model", "{model}", "--no-session"]
+
+[capabilities]
+pi_extensions = "none"
+pi_session_format = true
+exact_requests = true
+
+[renderer]
+pty = "fullscreen"
+
+[extensions]
+default = false

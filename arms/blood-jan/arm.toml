@@ -1,0 +1,48 @@
+name = "blood-jan"
+label = "pi-blood 0.1.14-alpha"
+homepage = "https://github.com/arhen/pi-blood"
+relation = "pi-port"
+licence = "MIT"
+licence_url = "https://github.com/arhen/pi-blood/blob/main/LICENSE"
+restrictions = ""
+version = "0.1.14-alpha"
+notes = "Official Linux x86-64 release. Direct binary; isolated agent home."
+
+[artifact.linux-x64]
+url = "https://github.com/arhen/pi-blood/releases/download/v0.1.14-alpha/pi-blood-linux-x86_64.tar.gz"
+sha256 = "d41fa6a73319d5c118472e641d0ab6ef7a2397ed30020efff84b2a3b4e6234b8"
+checksums = "https://github.com/arhen/pi-blood/releases/download/v0.1.14-alpha/pi-blood-linux-x86_64.tar.gz.sha256"
+exe = "pi-blood"
+
+[endpoint]
+apis = ["openai-completions", "anthropic-messages", "openai-responses"]
+writer = "writer.py"
+
+[env]
+PI_OFFLINE = "1"
+PI_SKIP_VERSION_CHECK = "1"
+PI_TELEMETRY = "0"
+PI_BLOOD_DIR = "{agent_dir}"
+
+[state]
+dirs = ["$HOME/.agent", "$HOME/.pi-blood", "$XDG_CONFIG_HOME", "$XDG_DATA_HOME", "$XDG_CACHE_HOME", "$XDG_STATE_HOME"]
+
+[modes]
+version = ["--version"]
+print = ["--provider", "bench", "--model", "{model}", "--no-session", "-p", "{prompt}"]
+print_session = ["--provider", "bench", "--model", "{model}", "--session", "{session}", "-p", "{prompt}"]
+rpc = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--no-session"]
+rpc_session = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--session-dir", "{session_dir}"]
+rpc_resume = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--session", "{session}"]
+pty = ["--provider", "bench", "--model", "{model}", "--no-session", "--tui-mode", "fullscreen"]
+
+[capabilities]
+pi_extensions = "none"
+pi_session_format = true
+exact_requests = true
+
+[renderer]
+pty = "fullscreen"
+
+[extensions]
+default = false

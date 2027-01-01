@@ -1,5 +1,537 @@
 {
   "arms": {
+    "blood-jan": {
+      "files": {
+        "writer.py": "5319f83e14904789e6c0821d3925cb3ba601ce62e36a26730665d417b0c23bb6"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "a198f26fc89cdba5825d479bbc95af4b345be94dcef71b3a7e1583b9b046e786",
+      "spec": {
+        "artifact": {
+          "linux-x64": {
+            "checksums": "https://github.com/arhen/pi-blood/releases/download/v0.1.14-alpha/pi-blood-linux-x86_64.tar.gz.sha256",
+            "exe": "pi-blood",
+            "sha256": "d41fa6a73319d5c118472e641d0ab6ef7a2397ed30020efff84b2a3b4e6234b8",
+            "url": "https://github.com/arhen/pi-blood/releases/download/v0.1.14-alpha/pi-blood-linux-x86_64.tar.gz"
+          }
+        },
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "none",
+          "pi_session_format": true
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PI_BLOOD_DIR": "{agent_dir}",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false
+        },
+        "homepage": "https://github.com/arhen/pi-blood",
+        "label": "pi-blood 0.1.14-alpha",
+        "licence": "MIT",
+        "licence_url": "https://github.com/arhen/pi-blood/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "--tui-mode",
+            "fullscreen"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "blood-jan",
+        "notes": "Official Linux x86-64 release. Direct binary; isolated agent home.",
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$HOME/.pi-blood",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.1.14-alpha"
+      },
+      "version": "0.1.14-alpha"
+    },
+    "blood-jan-ext": {
+      "files": {
+        "writer.py": "5319f83e14904789e6c0821d3925cb3ba601ce62e36a26730665d417b0c23bb6"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "1c4944504dbfc061757053d46300cc19228372dbe82d1d6a0fe8ae476695c04f",
+      "spec": {
+        "artifact": {
+          "linux-x64": {
+            "checksums": "https://github.com/arhen/pi-blood/releases/download/v0.1.14-alpha/pi-blood-linux-x86_64.tar.gz.sha256",
+            "exe": "pi-blood",
+            "sha256": "d41fa6a73319d5c118472e641d0ab6ef7a2397ed30020efff84b2a3b4e6234b8",
+            "url": "https://github.com/arhen/pi-blood/releases/download/v0.1.14-alpha/pi-blood-linux-x86_64.tar.gz"
+          }
+        },
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "native",
+          "pi_session_format": true
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PI_BLOOD_DIR": "{agent_dir}",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false,
+          "paths": [
+            "fixtures/extensions-blood-js/bench-ext-01.js",
+            "fixtures/extensions-blood-js/bench-ext-02.js",
+            "fixtures/extensions-blood-js/bench-ext-03.js",
+            "fixtures/extensions-blood-js/bench-ext-04.js",
+            "fixtures/extensions-blood-js/bench-ext-05.js",
+            "fixtures/extensions-blood-js/bench-ext-06.js",
+            "fixtures/extensions-blood-js/bench-ext-07.js",
+            "fixtures/extensions-blood-js/bench-ext-08.js",
+            "fixtures/extensions-blood-js/bench-ext-09.js",
+            "fixtures/extensions-blood-js/bench-ext-10.js"
+          ]
+        },
+        "homepage": "https://github.com/arhen/pi-blood",
+        "label": "pi-blood 0.1.14-alpha (ext10)",
+        "licence": "MIT",
+        "licence_url": "https://github.com/arhen/pi-blood/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "--tui-mode",
+            "fullscreen"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "blood-jan-ext",
+        "notes": "Official Linux x86-64 release, the same binary as blood-jan. Direct binary; isolated agent home. Loads the ten bench extensions as plain JavaScript (embedded QuickJS; Pi TypeScript extensions do not load without changes).",
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$HOME/.pi-blood",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.1.14-alpha"
+      },
+      "version": "0.1.14-alpha"
+    },
+    "bloodborne-053": {
+      "files": {
+        "writer.py": "5319f83e14904789e6c0821d3925cb3ba601ce62e36a26730665d417b0c23bb6"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "bde7db4f5988a06f6e38c47f36c7b7e3a8ec8034d4db72ca481fd7e832a1febf",
+      "spec": {
+        "artifact": {
+          "linux-x64": {
+            "checksums": "https://github.com/sxnzs/bloodborne/releases/download/v0.5.3/SHA256SUMS",
+            "exe": "bloodborne-v0.5.3-linux-x64/bloodborne",
+            "sha256": "c81fab0a39a632b3fe572bf11f7001dead322f45fcf5d3f16080b5c71d70812a",
+            "url": "https://github.com/sxnzs/bloodborne/releases/download/v0.5.3/bloodborne-linux-x64.tar.gz"
+          }
+        },
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "none",
+          "pi_session_format": true
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "BLOODBORNE_TRANSPORT": "native",
+          "PI_CODING_AGENT_DIR": "{agent_dir}",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false
+        },
+        "homepage": "https://github.com/sxnzs/bloodborne",
+        "label": "bloodborne 0.5.3",
+        "licence": "MIT",
+        "licence_url": "https://github.com/sxnzs/bloodborne/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--no-approve",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--no-approve",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--no-approve",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--no-approve",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--no-approve",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--no-approve",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "bloodborne-053",
+        "notes": "Official Linux x86-64 release. Native HTTP transport; automatic approval for scripted tools in an isolated home.",
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$HOME/.pi",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.5.3"
+      },
+      "version": "0.5.3"
+    },
+    "bolt-174": {
+      "files": {
+        "writer.py": "5319f83e14904789e6c0821d3925cb3ba601ce62e36a26730665d417b0c23bb6"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "8f5823068fbbdf64381dfbdd83d0a8e8ce6c06f0c3100a53c8f3a1cfda1a3b97",
+      "spec": {
+        "artifact": {
+          "linux-x64": {
+            "checksums": "https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.7.4/SHA256SUMS",
+            "exe": "pi-bolt-linux-x64/pi",
+            "sha256": "3982eee5a3f8dd7cf5c0fbf5870d59adb99edee45d202705a78c833e520edaa9",
+            "url": "https://github.com/opensec-git/Pi-Bolt/releases/download/pi-bolt-v1.7.4/pi-bolt-linux-x64.tar.xz"
+          }
+        },
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "native",
+          "pi_session_format": true
+        },
+        "divergence": [
+          {
+            "reason": "Pi-Bolt's fullscreen TUI scrolls the rows that only moved (a scroll region) and draws only the rows that changed",
+            "source": "https://github.com/opensec-git/Pi-Bolt/blob/pi-bolt-v1.7.4/packages/tui/src/tui-alt-screen.ts",
+            "workloads": [
+              "streaming/tui-*"
+            ]
+          }
+        ],
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIBOLT_NO_AUTO_UPDATE": "1",
+          "PI_CODING_AGENT_DIR": "{agent_dir}",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false
+        },
+        "homepage": "https://github.com/opensec-git/Pi-Bolt",
+        "label": "Pi-Bolt 1.7.4",
+        "licence": "MIT",
+        "licence_url": "https://github.com/opensec-git/Pi-Bolt/blob/pi-bolt-v1.7.4/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "bolt-174",
+        "notes": "Official Linux x86-64 release. Direct AOT binary, JIT off; isolated agent home.",
+        "relation": "pi-fork",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$HOME/.pig",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "1.7.4"
+      },
+      "version": "1.7.4"
+    },
     "claude-code": {
       "files": {
         "package-lock.json": "0987b3405378402fd48b1f2903a284eba9b2356e32471c4890094362b477bf3b",
@@ -2034,6 +2566,142 @@
       },
       "version": "0.4.1"
     },
+    "pig-096": {
+      "files": {
+        "writer.py": "5319f83e14904789e6c0821d3925cb3ba601ce62e36a26730665d417b0c23bb6"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "9d6760aff1bd30672bdcacfbaa51eee2863fecc9cb4d7132ba24bf6a0c7c3a8f",
+      "spec": {
+        "artifact": {
+          "linux-x64": {
+            "checksums": "https://github.com/Pi-in-Go/PiG/releases/download/v0.9.6/SHA256SUMS",
+            "exe": "pig-0.9.6-linux-amd64/pig",
+            "sha256": "1f94b8cba88cba51cb620e077482bc95d82583877d52d1236f20112a0eb38a42",
+            "url": "https://github.com/Pi-in-Go/PiG/releases/download/v0.9.6/pig-0.9.6-linux-amd64.tar.gz"
+          }
+        },
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{disk}/pig",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG 0.9.6",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-096",
+        "notes": "Official Linux x86-64 release. Stock binary targeting Pi 1.10.0; isolated agent home.",
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "node": "24.22.2"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.9.6",
+        "version_check": {
+          "contains": "1.10.0"
+        }
+      },
+      "version": "0.9.6"
+    },
     "pig-durable": {
       "files": {
         "adapter/facade.go": "9795392596fa5ba1da32c20f5652584de035dc17709f2ac38d66e980521004c4",
@@ -2527,6 +3195,573 @@
         }
       },
       "version": "0.9.6+1.10.0"
+    },
+    "pig-jan": {
+      "files": {
+        "writer.py": "5319f83e14904789e6c0821d3925cb3ba601ce62e36a26730665d417b0c23bb6"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "6a2f16f05b7263d2d14333c08950d2d98a1054d0bbd7223f1e261f0f76da06a4",
+      "spec": {
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "caveat": "Local source build targeting Pi 1.12.0+8af3093b.",
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{disk}/pig",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG #836 57ba1ebc7f",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-jan",
+        "notes": "Stock candidate; not a release.",
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "node": "24.22.2"
+        },
+        "source": {
+          "build": [
+            "go",
+            "build",
+            "-p",
+            "12",
+            "-trimpath",
+            "-buildvcs=false",
+            "-ldflags",
+            "-s -w",
+            "-o",
+            "{out}",
+            "{package}"
+          ],
+          "commit": "57ba1ebc7f030eab2adec602ee947d1c80263a12",
+          "env": {
+            "CGO_ENABLED": "0",
+            "GOFLAGS": "",
+            "GOTOOLCHAIN": "local"
+          },
+          "package": "./cmd/pig",
+          "repo_env": "BUFFON_SOURCE_REPO_PIG_JAN",
+          "toolchain": "go",
+          "tree": "8e169e12b12e157f065a7b5ea48e33e290f65aa8"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "trust": "source",
+        "version": "57ba1ebc7f+1.12.0",
+        "version_check": {
+          "contains": "1.12.0"
+        }
+      },
+      "version": "57ba1ebc7f+1.12.0"
+    },
+    "pig-jan-go-fused": {
+      "files": {
+        "prepare.py": "0c413522204eb2db5e1e771a85e128fe3e65a61fb8838c988b64ad9f809ca332"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "0402cfc19ca3c8717e7610e236e6a8bcac2c504df1e450797dbb45a88769e1c7",
+      "spec": {
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "derive": {
+          "base": "pig-jan"
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{disk}/pig",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false,
+          "embedded": true,
+          "processes": 0
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG #836 57ba1ebc7f, ten Go SDK extensions fused into a Piglet Binary",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-jan-go-fused",
+        "notes": "The same Go factories as pig-jan-go-packed, compiled into the PiG executable by `pig piglet build --format binary`: no extension process and no IPC. Built from the pig-jan source checkout at 57ba1ebc7f.",
+        "prepare": {
+          "script": "prepare.py"
+        },
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "node": "24.22.2"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "57ba1ebc7f+1.12.0",
+        "version_check": {
+          "contains": "1.12.0"
+        }
+      },
+      "version": "57ba1ebc7f+1.12.0"
+    },
+    "pig-jan-go-packed": {
+      "files": {
+        "prepare.py": "36fd2541b333a1b80dbe3824ff62266938b8646c99f0be0ebb48f1a47088f76a"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "b5f6a7fbb890126504dea5ecf72dd9d927dff0c8eca89c790f52a997557f861a",
+      "spec": {
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "derive": {
+          "base": "pig-jan"
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{shared_dir}/pig-home",
+          "PIG_OFFLINE": "1",
+          "PIG_SDK_GO_ROOT": "{source_dir}/extensions/sdk",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false,
+          "paths": [
+            "fixtures/extensions-go-pigo/factory/bench-ext-*"
+          ],
+          "processes": 1
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG #836 57ba1ebc7f, ten Go SDK extensions, packed cell",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-jan-go-packed",
+        "notes": "The ten bench extensions ported to the current Go SDK as conventional factories. PiG compiles them into one generated runner and runs it as one process; one registration socket per extension. Derived from the pig-jan source build at 57ba1ebc7f.",
+        "prepare": {
+          "script": "prepare.py"
+        },
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "go": "1.27.5",
+          "node": "24.22.2"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "57ba1ebc7f+1.12.0",
+        "version_check": {
+          "contains": "1.12.0"
+        }
+      },
+      "version": "57ba1ebc7f+1.12.0"
+    },
+    "pig-jan-ts": {
+      "files": {
+        "prepare.py": "a4db5695ea3abc4e54cd1680795d2cf4de8d8e1b93f02b0386969f944f15262b"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "016b51b660e93f484023edbd26a8922d383053dd2806a6022dda88c664017302",
+      "spec": {
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "derive": {
+          "base": "pig-jan"
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{shared_dir}/pig-home",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false,
+          "host": "node",
+          "processes": 1
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "pig-jan, ten TypeScript extensions, Node, packed cell",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-jan-ts",
+        "notes": "The pig-jan build with the ten bench extensions as Pi-compatible TypeScript factories on Node. PiG packs conventional factories into one Node process (the default placement).",
+        "prepare": {
+          "script": "prepare.py"
+        },
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "node": "24.22.2"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "57ba1ebc7f+1.12.0",
+        "version_check": {
+          "contains": "1.12.0"
+        }
+      },
+      "version": "57ba1ebc7f+1.12.0"
     },
     "pig-standard": {
       "files": {
