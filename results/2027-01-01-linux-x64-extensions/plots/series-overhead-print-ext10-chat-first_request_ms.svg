@@ -1,0 +1,372 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="overhead/print-ext10 chat first_request_ms" font-family="sans-serif" font-size="11">
+<text x="56" y="15" font-size="12" font-weight="bold">overhead/print-ext10 chat first_request_ms</text>
+<line x1="56" y1="186.0" x2="548" y2="186.0" stroke="#ddd"/><text x="52" y="190.0" text-anchor="end">0</text>
+<line x1="56" y1="146.0" x2="548" y2="146.0" stroke="#ddd"/><text x="52" y="150.0" text-anchor="end">250</text>
+<line x1="56" y1="106.0" x2="548" y2="106.0" stroke="#ddd"/><text x="52" y="110.0" text-anchor="end">500</text>
+<line x1="56" y1="66.0" x2="548" y2="66.0" stroke="#ddd"/><text x="52" y="70.0" text-anchor="end">750</text>
+<line x1="56" y1="26.0" x2="548" y2="26.0" stroke="#ddd"/><text x="52" y="30.0" text-anchor="end">1,000</text>
+<text x="77.4" y="200" text-anchor="middle">2</text>
+<text x="120.2" y="200" text-anchor="middle">4</text>
+<text x="163.0" y="200" text-anchor="middle">6</text>
+<text x="205.7" y="200" text-anchor="middle">8</text>
+<text x="248.5" y="200" text-anchor="middle">10</text>
+<text x="291.3" y="200" text-anchor="middle">12</text>
+<text x="334.1" y="200" text-anchor="middle">14</text>
+<text x="376.9" y="200" text-anchor="middle">16</text>
+<text x="419.7" y="200" text-anchor="middle">18</text>
+<text x="462.4" y="200" text-anchor="middle">20</text>
+<text x="505.2" y="200" text-anchor="middle">22</text>
+<text x="548.0" y="200" text-anchor="middle">24</text>
+<text x="302" y="216" text-anchor="middle">round</text>
+<text x="10" y="106" transform="rotate(-90 10 106)" text-anchor="middle">first_request_ms</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.5" points="56.0,179.2 77.4,179.4 98.8,178.5 120.2,178.6 141.6,177.8 163.0,179.0 184.3,180.1 205.7,180.2 227.1,177.7 248.5,179.5 269.9,179.2 291.3,178.2 312.7,179.6 334.1,179.2 355.5,178.9 376.9,178.8 398.3,180.1 419.7,177.9 441.0,178.7 462.4,177.0 483.8,179.5 505.2,180.0 526.6,179.4 548.0,178.6"><title>blood-jan-ext</title></polyline>
+<circle cx="56.0" cy="179.2" r="2" fill="#1f77b4"><title>blood-jan-ext at 1: 42.6</title></circle>
+<circle cx="77.4" cy="179.4" r="2" fill="#1f77b4"><title>blood-jan-ext at 2: 41.3</title></circle>
+<circle cx="98.8" cy="178.5" r="2" fill="#1f77b4"><title>blood-jan-ext at 3: 47</title></circle>
+<circle cx="120.2" cy="178.6" r="2" fill="#1f77b4"><title>blood-jan-ext at 4: 46</title></circle>
+<circle cx="141.6" cy="177.8" r="2" fill="#1f77b4"><title>blood-jan-ext at 5: 51</title></circle>
+<circle cx="163.0" cy="179.0" r="2" fill="#1f77b4"><title>blood-jan-ext at 6: 43.6</title></circle>
+<circle cx="184.3" cy="180.1" r="2" fill="#1f77b4"><title>blood-jan-ext at 7: 36.6</title></circle>
+<circle cx="205.7" cy="180.2" r="2" fill="#1f77b4"><title>blood-jan-ext at 8: 36.5</title></circle>
+<circle cx="227.1" cy="177.7" r="2" fill="#1f77b4"><title>blood-jan-ext at 9: 51.8</title></circle>
+<circle cx="248.5" cy="179.5" r="2" fill="#1f77b4"><title>blood-jan-ext at 10: 40.6</title></circle>
+<circle cx="269.9" cy="179.2" r="2" fill="#1f77b4"><title>blood-jan-ext at 11: 42.2</title></circle>
+<circle cx="291.3" cy="178.2" r="2" fill="#1f77b4"><title>blood-jan-ext at 12: 48.8</title></circle>
+<circle cx="312.7" cy="179.6" r="2" fill="#1f77b4"><title>blood-jan-ext at 13: 40.1</title></circle>
+<circle cx="334.1" cy="179.2" r="2" fill="#1f77b4"><title>blood-jan-ext at 14: 42.7</title></circle>
+<circle cx="355.5" cy="178.9" r="2" fill="#1f77b4"><title>blood-jan-ext at 15: 44.6</title></circle>
+<circle cx="376.9" cy="178.8" r="2" fill="#1f77b4"><title>blood-jan-ext at 16: 44.7</title></circle>
+<circle cx="398.3" cy="180.1" r="2" fill="#1f77b4"><title>blood-jan-ext at 17: 36.7</title></circle>
+<circle cx="419.7" cy="177.9" r="2" fill="#1f77b4"><title>blood-jan-ext at 18: 50.7</title></circle>
+<circle cx="441.0" cy="178.7" r="2" fill="#1f77b4"><title>blood-jan-ext at 19: 45.3</title></circle>
+<circle cx="462.4" cy="177.0" r="2" fill="#1f77b4"><title>blood-jan-ext at 20: 56.3</title></circle>
+<circle cx="483.8" cy="179.5" r="2" fill="#1f77b4"><title>blood-jan-ext at 21: 40.8</title></circle>
+<circle cx="505.2" cy="180.0" r="2" fill="#1f77b4"><title>blood-jan-ext at 22: 37.4</title></circle>
+<circle cx="526.6" cy="179.4" r="2" fill="#1f77b4"><title>blood-jan-ext at 23: 41.5</title></circle>
+<circle cx="548.0" cy="178.6" r="2" fill="#1f77b4"><title>blood-jan-ext at 24: 46.5</title></circle>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.5" stroke-dasharray="4 3" points="56.0,179.6 77.4,179.8 98.8,179.6 120.2,178.7 141.6,179.2 163.0,178.4 184.3,179.6 205.7,179.4 227.1,177.4 248.5,176.1 269.9,179.7 291.3,179.7 312.7,177.7 334.1,179.8 355.5,179.2 376.9,179.6 398.3,180.2 419.7,179.8 441.0,180.2 462.4,179.8 483.8,175.3 505.2,177.4 526.6,179.7 548.0,179.2"><title>blood-jan-ext-b</title></polyline>
+<circle cx="56.0" cy="179.6" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 1: 39.8</title></circle>
+<circle cx="77.4" cy="179.8" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 2: 38.9</title></circle>
+<circle cx="98.8" cy="179.6" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 3: 39.8</title></circle>
+<circle cx="120.2" cy="178.7" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 4: 45.4</title></circle>
+<circle cx="141.6" cy="179.2" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 5: 42.5</title></circle>
+<circle cx="163.0" cy="178.4" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 6: 47.3</title></circle>
+<circle cx="184.3" cy="179.6" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 7: 39.9</title></circle>
+<circle cx="205.7" cy="179.4" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 8: 41.4</title></circle>
+<circle cx="227.1" cy="177.4" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 9: 53.5</title></circle>
+<circle cx="248.5" cy="176.1" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 10: 61.8</title></circle>
+<circle cx="269.9" cy="179.7" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 11: 39.5</title></circle>
+<circle cx="291.3" cy="179.7" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 12: 39.5</title></circle>
+<circle cx="312.7" cy="177.7" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 13: 51.8</title></circle>
+<circle cx="334.1" cy="179.8" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 14: 38.9</title></circle>
+<circle cx="355.5" cy="179.2" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 15: 42.4</title></circle>
+<circle cx="376.9" cy="179.6" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 16: 40</title></circle>
+<circle cx="398.3" cy="180.2" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 17: 36.1</title></circle>
+<circle cx="419.7" cy="179.8" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 18: 38.6</title></circle>
+<circle cx="441.0" cy="180.2" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 19: 36.4</title></circle>
+<circle cx="462.4" cy="179.8" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 20: 38.5</title></circle>
+<circle cx="483.8" cy="175.3" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 21: 67</title></circle>
+<circle cx="505.2" cy="177.4" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 22: 53.9</title></circle>
+<circle cx="526.6" cy="179.7" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 23: 39.4</title></circle>
+<circle cx="548.0" cy="179.2" r="2" fill="#1f77b4"><title>blood-jan-ext-b at 24: 42.5</title></circle>
+<polyline fill="none" stroke="#d62728" stroke-width="1.5" points="56.0,172.5 77.4,172.0 98.8,172.4 120.2,172.2 141.6,171.5 163.0,172.7 184.3,173.0 205.7,171.3 227.1,171.9 248.5,170.5 269.9,172.1 291.3,172.0 312.7,171.7 334.1,172.2 355.5,172.4 376.9,171.9 398.3,171.6 419.7,172.5 441.0,171.1 462.4,172.8 483.8,171.6 505.2,172.8 526.6,172.1 548.0,171.8"><title>bolt-174</title></polyline>
+<circle cx="56.0" cy="172.5" r="2" fill="#d62728"><title>bolt-174 at 1: 84.3</title></circle>
+<circle cx="77.4" cy="172.0" r="2" fill="#d62728"><title>bolt-174 at 2: 87.3</title></circle>
+<circle cx="98.8" cy="172.4" r="2" fill="#d62728"><title>bolt-174 at 3: 85</title></circle>
+<circle cx="120.2" cy="172.2" r="2" fill="#d62728"><title>bolt-174 at 4: 86.3</title></circle>
+<circle cx="141.6" cy="171.5" r="2" fill="#d62728"><title>bolt-174 at 5: 90.9</title></circle>
+<circle cx="163.0" cy="172.7" r="2" fill="#d62728"><title>bolt-174 at 6: 83.2</title></circle>
+<circle cx="184.3" cy="173.0" r="2" fill="#d62728"><title>bolt-174 at 7: 81.6</title></circle>
+<circle cx="205.7" cy="171.3" r="2" fill="#d62728"><title>bolt-174 at 8: 92</title></circle>
+<circle cx="227.1" cy="171.9" r="2" fill="#d62728"><title>bolt-174 at 9: 88.2</title></circle>
+<circle cx="248.5" cy="170.5" r="2" fill="#d62728"><title>bolt-174 at 10: 96.8</title></circle>
+<circle cx="269.9" cy="172.1" r="2" fill="#d62728"><title>bolt-174 at 11: 86.6</title></circle>
+<circle cx="291.3" cy="172.0" r="2" fill="#d62728"><title>bolt-174 at 12: 87.4</title></circle>
+<circle cx="312.7" cy="171.7" r="2" fill="#d62728"><title>bolt-174 at 13: 89.6</title></circle>
+<circle cx="334.1" cy="172.2" r="2" fill="#d62728"><title>bolt-174 at 14: 86.2</title></circle>
+<circle cx="355.5" cy="172.4" r="2" fill="#d62728"><title>bolt-174 at 15: 85.2</title></circle>
+<circle cx="376.9" cy="171.9" r="2" fill="#d62728"><title>bolt-174 at 16: 88.2</title></circle>
+<circle cx="398.3" cy="171.6" r="2" fill="#d62728"><title>bolt-174 at 17: 89.9</title></circle>
+<circle cx="419.7" cy="172.5" r="2" fill="#d62728"><title>bolt-174 at 18: 84.5</title></circle>
+<circle cx="441.0" cy="171.1" r="2" fill="#d62728"><title>bolt-174 at 19: 93</title></circle>
+<circle cx="462.4" cy="172.8" r="2" fill="#d62728"><title>bolt-174 at 20: 82.5</title></circle>
+<circle cx="483.8" cy="171.6" r="2" fill="#d62728"><title>bolt-174 at 21: 89.8</title></circle>
+<circle cx="505.2" cy="172.8" r="2" fill="#d62728"><title>bolt-174 at 22: 82.4</title></circle>
+<circle cx="526.6" cy="172.1" r="2" fill="#d62728"><title>bolt-174 at 23: 86.7</title></circle>
+<circle cx="548.0" cy="171.8" r="2" fill="#d62728"><title>bolt-174 at 24: 88.8</title></circle>
+<polyline fill="none" stroke="#d62728" stroke-width="1.5" stroke-dasharray="4 3" points="56.0,172.4 77.4,172.8 98.8,171.5 120.2,171.4 141.6,172.2 163.0,172.3 184.3,172.6 205.7,171.6 227.1,172.7 248.5,172.6 269.9,172.0 291.3,171.7 312.7,171.9 334.1,171.9 355.5,173.0 376.9,172.6 398.3,172.8 419.7,172.8 441.0,172.4 462.4,172.5 483.8,169.5 505.2,172.4 526.6,172.6 548.0,172.7"><title>bolt-174-b</title></polyline>
+<circle cx="56.0" cy="172.4" r="2" fill="#d62728"><title>bolt-174-b at 1: 85.1</title></circle>
+<circle cx="77.4" cy="172.8" r="2" fill="#d62728"><title>bolt-174-b at 2: 82.3</title></circle>
+<circle cx="98.8" cy="171.5" r="2" fill="#d62728"><title>bolt-174-b at 3: 90.9</title></circle>
+<circle cx="120.2" cy="171.4" r="2" fill="#d62728"><title>bolt-174-b at 4: 91.1</title></circle>
+<circle cx="141.6" cy="172.2" r="2" fill="#d62728"><title>bolt-174-b at 5: 86.1</title></circle>
+<circle cx="163.0" cy="172.3" r="2" fill="#d62728"><title>bolt-174-b at 6: 85.4</title></circle>
+<circle cx="184.3" cy="172.6" r="2" fill="#d62728"><title>bolt-174-b at 7: 83.6</title></circle>
+<circle cx="205.7" cy="171.6" r="2" fill="#d62728"><title>bolt-174-b at 8: 90.2</title></circle>
+<circle cx="227.1" cy="172.7" r="2" fill="#d62728"><title>bolt-174-b at 9: 83.1</title></circle>
+<circle cx="248.5" cy="172.6" r="2" fill="#d62728"><title>bolt-174-b at 10: 84</title></circle>
+<circle cx="269.9" cy="172.0" r="2" fill="#d62728"><title>bolt-174-b at 11: 87.8</title></circle>
+<circle cx="291.3" cy="171.7" r="2" fill="#d62728"><title>bolt-174-b at 12: 89.4</title></circle>
+<circle cx="312.7" cy="171.9" r="2" fill="#d62728"><title>bolt-174-b at 13: 88.3</title></circle>
+<circle cx="334.1" cy="171.9" r="2" fill="#d62728"><title>bolt-174-b at 14: 88.4</title></circle>
+<circle cx="355.5" cy="173.0" r="2" fill="#d62728"><title>bolt-174-b at 15: 81.4</title></circle>
+<circle cx="376.9" cy="172.6" r="2" fill="#d62728"><title>bolt-174-b at 16: 83.8</title></circle>
+<circle cx="398.3" cy="172.8" r="2" fill="#d62728"><title>bolt-174-b at 17: 82.3</title></circle>
+<circle cx="419.7" cy="172.8" r="2" fill="#d62728"><title>bolt-174-b at 18: 82.4</title></circle>
+<circle cx="441.0" cy="172.4" r="2" fill="#d62728"><title>bolt-174-b at 19: 84.8</title></circle>
+<circle cx="462.4" cy="172.5" r="2" fill="#d62728"><title>bolt-174-b at 20: 84.3</title></circle>
+<circle cx="483.8" cy="169.5" r="2" fill="#d62728"><title>bolt-174-b at 21: 103</title></circle>
+<circle cx="505.2" cy="172.4" r="2" fill="#d62728"><title>bolt-174-b at 22: 84.9</title></circle>
+<circle cx="526.6" cy="172.6" r="2" fill="#d62728"><title>bolt-174-b at 23: 83.5</title></circle>
+<circle cx="548.0" cy="172.7" r="2" fill="#d62728"><title>bolt-174-b at 24: 83.1</title></circle>
+<polyline fill="none" stroke="#2ca02c" stroke-width="1.5" points="56.0,74.9 77.4,74.8 98.8,72.8 120.2,73.3 141.6,77.3 163.0,76.6 184.3,56.7 205.7,75.6 227.1,74.3 248.5,76.6 269.9,75.4 291.3,76.2 312.7,76.7 334.1,77.6 355.5,77.0 376.9,57.5 398.3,79.9 419.7,77.6 441.0,77.8 462.4,67.1 483.8,75.6 505.2,74.1 526.6,77.3 548.0,79.3"><title>pi-node</title></polyline>
+<circle cx="56.0" cy="74.9" r="2" fill="#2ca02c"><title>pi-node at 1: 695</title></circle>
+<circle cx="77.4" cy="74.8" r="2" fill="#2ca02c"><title>pi-node at 2: 695</title></circle>
+<circle cx="98.8" cy="72.8" r="2" fill="#2ca02c"><title>pi-node at 3: 708</title></circle>
+<circle cx="120.2" cy="73.3" r="2" fill="#2ca02c"><title>pi-node at 4: 704</title></circle>
+<circle cx="141.6" cy="77.3" r="2" fill="#2ca02c"><title>pi-node at 5: 680</title></circle>
+<circle cx="163.0" cy="76.6" r="2" fill="#2ca02c"><title>pi-node at 6: 684</title></circle>
+<circle cx="184.3" cy="56.7" r="2" fill="#2ca02c"><title>pi-node at 7: 808</title></circle>
+<circle cx="205.7" cy="75.6" r="2" fill="#2ca02c"><title>pi-node at 8: 690</title></circle>
+<circle cx="227.1" cy="74.3" r="2" fill="#2ca02c"><title>pi-node at 9: 698</title></circle>
+<circle cx="248.5" cy="76.6" r="2" fill="#2ca02c"><title>pi-node at 10: 684</title></circle>
+<circle cx="269.9" cy="75.4" r="2" fill="#2ca02c"><title>pi-node at 11: 691</title></circle>
+<circle cx="291.3" cy="76.2" r="2" fill="#2ca02c"><title>pi-node at 12: 686</title></circle>
+<circle cx="312.7" cy="76.7" r="2" fill="#2ca02c"><title>pi-node at 13: 683</title></circle>
+<circle cx="334.1" cy="77.6" r="2" fill="#2ca02c"><title>pi-node at 14: 677</title></circle>
+<circle cx="355.5" cy="77.0" r="2" fill="#2ca02c"><title>pi-node at 15: 681</title></circle>
+<circle cx="376.9" cy="57.5" r="2" fill="#2ca02c"><title>pi-node at 16: 803</title></circle>
+<circle cx="398.3" cy="79.9" r="2" fill="#2ca02c"><title>pi-node at 17: 663</title></circle>
+<circle cx="419.7" cy="77.6" r="2" fill="#2ca02c"><title>pi-node at 18: 678</title></circle>
+<circle cx="441.0" cy="77.8" r="2" fill="#2ca02c"><title>pi-node at 19: 676</title></circle>
+<circle cx="462.4" cy="67.1" r="2" fill="#2ca02c"><title>pi-node at 20: 743</title></circle>
+<circle cx="483.8" cy="75.6" r="2" fill="#2ca02c"><title>pi-node at 21: 690</title></circle>
+<circle cx="505.2" cy="74.1" r="2" fill="#2ca02c"><title>pi-node at 22: 699</title></circle>
+<circle cx="526.6" cy="77.3" r="2" fill="#2ca02c"><title>pi-node at 23: 679</title></circle>
+<circle cx="548.0" cy="79.3" r="2" fill="#2ca02c"><title>pi-node at 24: 667</title></circle>
+<polyline fill="none" stroke="#2ca02c" stroke-width="1.5" stroke-dasharray="4 3" points="56.0,74.9 77.4,76.4 98.8,75.3 120.2,77.9 141.6,76.1 163.0,76.3 184.3,78.2 205.7,77.2 227.1,77.5 248.5,70.3 269.9,78.2 291.3,77.2 312.7,78.7 334.1,76.5 355.5,76.5 376.9,76.6 398.3,77.4 419.7,76.4 441.0,72.8 462.4,76.2 483.8,75.6 505.2,67.1 526.6,76.1 548.0,78.3"><title>pi-node-b</title></polyline>
+<circle cx="56.0" cy="74.9" r="2" fill="#2ca02c"><title>pi-node-b at 1: 694</title></circle>
+<circle cx="77.4" cy="76.4" r="2" fill="#2ca02c"><title>pi-node-b at 2: 685</title></circle>
+<circle cx="98.8" cy="75.3" r="2" fill="#2ca02c"><title>pi-node-b at 3: 692</title></circle>
+<circle cx="120.2" cy="77.9" r="2" fill="#2ca02c"><title>pi-node-b at 4: 676</title></circle>
+<circle cx="141.6" cy="76.1" r="2" fill="#2ca02c"><title>pi-node-b at 5: 687</title></circle>
+<circle cx="163.0" cy="76.3" r="2" fill="#2ca02c"><title>pi-node-b at 6: 686</title></circle>
+<circle cx="184.3" cy="78.2" r="2" fill="#2ca02c"><title>pi-node-b at 7: 674</title></circle>
+<circle cx="205.7" cy="77.2" r="2" fill="#2ca02c"><title>pi-node-b at 8: 680</title></circle>
+<circle cx="227.1" cy="77.5" r="2" fill="#2ca02c"><title>pi-node-b at 9: 678</title></circle>
+<circle cx="248.5" cy="70.3" r="2" fill="#2ca02c"><title>pi-node-b at 10: 723</title></circle>
+<circle cx="269.9" cy="78.2" r="2" fill="#2ca02c"><title>pi-node-b at 11: 674</title></circle>
+<circle cx="291.3" cy="77.2" r="2" fill="#2ca02c"><title>pi-node-b at 12: 680</title></circle>
+<circle cx="312.7" cy="78.7" r="2" fill="#2ca02c"><title>pi-node-b at 13: 671</title></circle>
+<circle cx="334.1" cy="76.5" r="2" fill="#2ca02c"><title>pi-node-b at 14: 684</title></circle>
+<circle cx="355.5" cy="76.5" r="2" fill="#2ca02c"><title>pi-node-b at 15: 685</title></circle>
+<circle cx="376.9" cy="76.6" r="2" fill="#2ca02c"><title>pi-node-b at 16: 684</title></circle>
+<circle cx="398.3" cy="77.4" r="2" fill="#2ca02c"><title>pi-node-b at 17: 678</title></circle>
+<circle cx="419.7" cy="76.4" r="2" fill="#2ca02c"><title>pi-node-b at 18: 685</title></circle>
+<circle cx="441.0" cy="72.8" r="2" fill="#2ca02c"><title>pi-node-b at 19: 707</title></circle>
+<circle cx="462.4" cy="76.2" r="2" fill="#2ca02c"><title>pi-node-b at 20: 686</title></circle>
+<circle cx="483.8" cy="75.6" r="2" fill="#2ca02c"><title>pi-node-b at 21: 690</title></circle>
+<circle cx="505.2" cy="67.1" r="2" fill="#2ca02c"><title>pi-node-b at 22: 743</title></circle>
+<circle cx="526.6" cy="76.1" r="2" fill="#2ca02c"><title>pi-node-b at 23: 687</title></circle>
+<circle cx="548.0" cy="78.3" r="2" fill="#2ca02c"><title>pi-node-b at 24: 673</title></circle>
+<polyline fill="none" stroke="#9467bd" stroke-width="1.5" points="56.0,173.6 77.4,172.3 98.8,168.7 120.2,152.9 141.6,171.8 163.0,174.0 184.3,172.3 205.7,173.9 227.1,174.8 248.5,173.8 269.9,173.3 291.3,172.9 312.7,174.6 334.1,174.1 355.5,173.0 376.9,173.2 398.3,172.1 419.7,173.3 441.0,174.7 462.4,174.4 483.8,172.7 505.2,173.4 526.6,170.3 548.0,173.6"><title>pig-095-go</title></polyline>
+<circle cx="56.0" cy="173.6" r="2" fill="#9467bd"><title>pig-095-go at 1: 77.7</title></circle>
+<circle cx="77.4" cy="172.3" r="2" fill="#9467bd"><title>pig-095-go at 2: 85.7</title></circle>
+<circle cx="98.8" cy="168.7" r="2" fill="#9467bd"><title>pig-095-go at 3: 108</title></circle>
+<circle cx="120.2" cy="152.9" r="2" fill="#9467bd"><title>pig-095-go at 4: 207</title></circle>
+<circle cx="141.6" cy="171.8" r="2" fill="#9467bd"><title>pig-095-go at 5: 88.7</title></circle>
+<circle cx="163.0" cy="174.0" r="2" fill="#9467bd"><title>pig-095-go at 6: 74.9</title></circle>
+<circle cx="184.3" cy="172.3" r="2" fill="#9467bd"><title>pig-095-go at 7: 85.4</title></circle>
+<circle cx="205.7" cy="173.9" r="2" fill="#9467bd"><title>pig-095-go at 8: 75.8</title></circle>
+<circle cx="227.1" cy="174.8" r="2" fill="#9467bd"><title>pig-095-go at 9: 70.1</title></circle>
+<circle cx="248.5" cy="173.8" r="2" fill="#9467bd"><title>pig-095-go at 10: 76.2</title></circle>
+<circle cx="269.9" cy="173.3" r="2" fill="#9467bd"><title>pig-095-go at 11: 79.5</title></circle>
+<circle cx="291.3" cy="172.9" r="2" fill="#9467bd"><title>pig-095-go at 12: 81.9</title></circle>
+<circle cx="312.7" cy="174.6" r="2" fill="#9467bd"><title>pig-095-go at 13: 71.5</title></circle>
+<circle cx="334.1" cy="174.1" r="2" fill="#9467bd"><title>pig-095-go at 14: 74.3</title></circle>
+<circle cx="355.5" cy="173.0" r="2" fill="#9467bd"><title>pig-095-go at 15: 81.4</title></circle>
+<circle cx="376.9" cy="173.2" r="2" fill="#9467bd"><title>pig-095-go at 16: 79.9</title></circle>
+<circle cx="398.3" cy="172.1" r="2" fill="#9467bd"><title>pig-095-go at 17: 86.7</title></circle>
+<circle cx="419.7" cy="173.3" r="2" fill="#9467bd"><title>pig-095-go at 18: 79.1</title></circle>
+<circle cx="441.0" cy="174.7" r="2" fill="#9467bd"><title>pig-095-go at 19: 70.4</title></circle>
+<circle cx="462.4" cy="174.4" r="2" fill="#9467bd"><title>pig-095-go at 20: 72.4</title></circle>
+<circle cx="483.8" cy="172.7" r="2" fill="#9467bd"><title>pig-095-go at 21: 83.3</title></circle>
+<circle cx="505.2" cy="173.4" r="2" fill="#9467bd"><title>pig-095-go at 22: 79</title></circle>
+<circle cx="526.6" cy="170.3" r="2" fill="#9467bd"><title>pig-095-go at 23: 97.8</title></circle>
+<circle cx="548.0" cy="173.6" r="2" fill="#9467bd"><title>pig-095-go at 24: 77.7</title></circle>
+<polyline fill="none" stroke="#9467bd" stroke-width="1.5" stroke-dasharray="4 3" points="56.0,174.2 77.4,173.4 98.8,173.7 120.2,172.6 141.6,172.3 163.0,174.1 184.3,172.2 205.7,172.4 227.1,172.5 248.5,171.2 269.9,174.2 291.3,174.0 312.7,171.9 334.1,172.5 355.5,173.8 376.9,171.7 398.3,173.1 419.7,172.7 441.0,173.4 462.4,173.5 483.8,172.6 505.2,170.9 526.6,169.4 548.0,171.4"><title>pig-095-go-b</title></polyline>
+<circle cx="56.0" cy="174.2" r="2" fill="#9467bd"><title>pig-095-go-b at 1: 73.6</title></circle>
+<circle cx="77.4" cy="173.4" r="2" fill="#9467bd"><title>pig-095-go-b at 2: 78.5</title></circle>
+<circle cx="98.8" cy="173.7" r="2" fill="#9467bd"><title>pig-095-go-b at 3: 76.7</title></circle>
+<circle cx="120.2" cy="172.6" r="2" fill="#9467bd"><title>pig-095-go-b at 4: 83.5</title></circle>
+<circle cx="141.6" cy="172.3" r="2" fill="#9467bd"><title>pig-095-go-b at 5: 85.7</title></circle>
+<circle cx="163.0" cy="174.1" r="2" fill="#9467bd"><title>pig-095-go-b at 6: 74.1</title></circle>
+<circle cx="184.3" cy="172.2" r="2" fill="#9467bd"><title>pig-095-go-b at 7: 86</title></circle>
+<circle cx="205.7" cy="172.4" r="2" fill="#9467bd"><title>pig-095-go-b at 8: 85.2</title></circle>
+<circle cx="227.1" cy="172.5" r="2" fill="#9467bd"><title>pig-095-go-b at 9: 84.6</title></circle>
+<circle cx="248.5" cy="171.2" r="2" fill="#9467bd"><title>pig-095-go-b at 10: 92.6</title></circle>
+<circle cx="269.9" cy="174.2" r="2" fill="#9467bd"><title>pig-095-go-b at 11: 74</title></circle>
+<circle cx="291.3" cy="174.0" r="2" fill="#9467bd"><title>pig-095-go-b at 12: 75</title></circle>
+<circle cx="312.7" cy="171.9" r="2" fill="#9467bd"><title>pig-095-go-b at 13: 88.4</title></circle>
+<circle cx="334.1" cy="172.5" r="2" fill="#9467bd"><title>pig-095-go-b at 14: 84.7</title></circle>
+<circle cx="355.5" cy="173.8" r="2" fill="#9467bd"><title>pig-095-go-b at 15: 76.3</title></circle>
+<circle cx="376.9" cy="171.7" r="2" fill="#9467bd"><title>pig-095-go-b at 16: 89.2</title></circle>
+<circle cx="398.3" cy="173.1" r="2" fill="#9467bd"><title>pig-095-go-b at 17: 80.9</title></circle>
+<circle cx="419.7" cy="172.7" r="2" fill="#9467bd"><title>pig-095-go-b at 18: 82.9</title></circle>
+<circle cx="441.0" cy="173.4" r="2" fill="#9467bd"><title>pig-095-go-b at 19: 78.9</title></circle>
+<circle cx="462.4" cy="173.5" r="2" fill="#9467bd"><title>pig-095-go-b at 20: 78.1</title></circle>
+<circle cx="483.8" cy="172.6" r="2" fill="#9467bd"><title>pig-095-go-b at 21: 83.7</title></circle>
+<circle cx="505.2" cy="170.9" r="2" fill="#9467bd"><title>pig-095-go-b at 22: 94.6</title></circle>
+<circle cx="526.6" cy="169.4" r="2" fill="#9467bd"><title>pig-095-go-b at 23: 104</title></circle>
+<circle cx="548.0" cy="171.4" r="2" fill="#9467bd"><title>pig-095-go-b at 24: 91.2</title></circle>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.5" points="56.0,114.0 77.4,114.6 98.8,114.5 120.2,116.7 141.6,118.3 163.0,96.7 184.3,119.0 205.7,118.3 227.1,113.0 248.5,117.4 269.9,116.6 291.3,119.3 312.7,114.8 334.1,120.3 355.5,119.7 376.9,113.6 398.3,118.2 419.7,120.4 441.0,119.5 462.4,114.3 483.8,119.3 505.2,115.3 526.6,115.7 548.0,116.8"><title>pig-095-ts</title></polyline>
+<circle cx="56.0" cy="114.0" r="2" fill="#ff7f0e"><title>pig-095-ts at 1: 450</title></circle>
+<circle cx="77.4" cy="114.6" r="2" fill="#ff7f0e"><title>pig-095-ts at 2: 446</title></circle>
+<circle cx="98.8" cy="114.5" r="2" fill="#ff7f0e"><title>pig-095-ts at 3: 447</title></circle>
+<circle cx="120.2" cy="116.7" r="2" fill="#ff7f0e"><title>pig-095-ts at 4: 433</title></circle>
+<circle cx="141.6" cy="118.3" r="2" fill="#ff7f0e"><title>pig-095-ts at 5: 423</title></circle>
+<circle cx="163.0" cy="96.7" r="2" fill="#ff7f0e"><title>pig-095-ts at 6: 558</title></circle>
+<circle cx="184.3" cy="119.0" r="2" fill="#ff7f0e"><title>pig-095-ts at 7: 419</title></circle>
+<circle cx="205.7" cy="118.3" r="2" fill="#ff7f0e"><title>pig-095-ts at 8: 423</title></circle>
+<circle cx="227.1" cy="113.0" r="2" fill="#ff7f0e"><title>pig-095-ts at 9: 457</title></circle>
+<circle cx="248.5" cy="117.4" r="2" fill="#ff7f0e"><title>pig-095-ts at 10: 429</title></circle>
+<circle cx="269.9" cy="116.6" r="2" fill="#ff7f0e"><title>pig-095-ts at 11: 434</title></circle>
+<circle cx="291.3" cy="119.3" r="2" fill="#ff7f0e"><title>pig-095-ts at 12: 417</title></circle>
+<circle cx="312.7" cy="114.8" r="2" fill="#ff7f0e"><title>pig-095-ts at 13: 445</title></circle>
+<circle cx="334.1" cy="120.3" r="2" fill="#ff7f0e"><title>pig-095-ts at 14: 410</title></circle>
+<circle cx="355.5" cy="119.7" r="2" fill="#ff7f0e"><title>pig-095-ts at 15: 414</title></circle>
+<circle cx="376.9" cy="113.6" r="2" fill="#ff7f0e"><title>pig-095-ts at 16: 453</title></circle>
+<circle cx="398.3" cy="118.2" r="2" fill="#ff7f0e"><title>pig-095-ts at 17: 424</title></circle>
+<circle cx="419.7" cy="120.4" r="2" fill="#ff7f0e"><title>pig-095-ts at 18: 410</title></circle>
+<circle cx="441.0" cy="119.5" r="2" fill="#ff7f0e"><title>pig-095-ts at 19: 416</title></circle>
+<circle cx="462.4" cy="114.3" r="2" fill="#ff7f0e"><title>pig-095-ts at 20: 448</title></circle>
+<circle cx="483.8" cy="119.3" r="2" fill="#ff7f0e"><title>pig-095-ts at 21: 417</title></circle>
+<circle cx="505.2" cy="115.3" r="2" fill="#ff7f0e"><title>pig-095-ts at 22: 442</title></circle>
+<circle cx="526.6" cy="115.7" r="2" fill="#ff7f0e"><title>pig-095-ts at 23: 439</title></circle>
+<circle cx="548.0" cy="116.8" r="2" fill="#ff7f0e"><title>pig-095-ts at 24: 433</title></circle>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.5" stroke-dasharray="4 3" points="56.0,119.4 77.4,117.5 98.8,115.9 120.2,108.5 141.6,119.1 163.0,117.2 184.3,118.1 205.7,119.3 227.1,116.5 248.5,111.5 269.9,114.3 291.3,121.4 312.7,117.9 334.1,118.3 355.5,119.8 376.9,115.4 398.3,118.8 419.7,119.7 441.0,119.6 462.4,118.1 483.8,119.4 505.2,115.1 526.6,116.6 548.0,116.6"><title>pig-095-ts-b</title></polyline>
+<circle cx="56.0" cy="119.4" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 1: 416</title></circle>
+<circle cx="77.4" cy="117.5" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 2: 428</title></circle>
+<circle cx="98.8" cy="115.9" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 3: 438</title></circle>
+<circle cx="120.2" cy="108.5" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 4: 484</title></circle>
+<circle cx="141.6" cy="119.1" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 5: 418</title></circle>
+<circle cx="163.0" cy="117.2" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 6: 430</title></circle>
+<circle cx="184.3" cy="118.1" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 7: 424</title></circle>
+<circle cx="205.7" cy="119.3" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 8: 417</title></circle>
+<circle cx="227.1" cy="116.5" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 9: 435</title></circle>
+<circle cx="248.5" cy="111.5" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 10: 465</title></circle>
+<circle cx="269.9" cy="114.3" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 11: 448</title></circle>
+<circle cx="291.3" cy="121.4" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 12: 404</title></circle>
+<circle cx="312.7" cy="117.9" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 13: 426</title></circle>
+<circle cx="334.1" cy="118.3" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 14: 423</title></circle>
+<circle cx="355.5" cy="119.8" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 15: 414</title></circle>
+<circle cx="376.9" cy="115.4" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 16: 442</title></circle>
+<circle cx="398.3" cy="118.8" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 17: 420</title></circle>
+<circle cx="419.7" cy="119.7" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 18: 414</title></circle>
+<circle cx="441.0" cy="119.6" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 19: 415</title></circle>
+<circle cx="462.4" cy="118.1" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 20: 425</title></circle>
+<circle cx="483.8" cy="119.4" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 21: 416</title></circle>
+<circle cx="505.2" cy="115.1" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 22: 443</title></circle>
+<circle cx="526.6" cy="116.6" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 23: 434</title></circle>
+<circle cx="548.0" cy="116.6" r="2" fill="#ff7f0e"><title>pig-095-ts-b at 24: 434</title></circle>
+<polyline fill="none" stroke="#8c564b" stroke-width="1.5" points="56.0,172.6 77.4,173.3 98.8,171.7 120.2,171.7 141.6,172.1 163.0,172.0 184.3,172.5 205.7,174.3 227.1,171.5 248.5,172.9 269.9,173.5 291.3,170.9 312.7,173.0 334.1,172.7 355.5,173.4 376.9,170.4 398.3,172.8 419.7,171.6 441.0,173.6 462.4,174.3 483.8,174.2 505.2,169.0 526.6,173.2 548.0,170.0"><title>pig-096-go</title></polyline>
+<circle cx="56.0" cy="172.6" r="2" fill="#8c564b"><title>pig-096-go at 1: 83.7</title></circle>
+<circle cx="77.4" cy="173.3" r="2" fill="#8c564b"><title>pig-096-go at 2: 79.1</title></circle>
+<circle cx="98.8" cy="171.7" r="2" fill="#8c564b"><title>pig-096-go at 3: 89.5</title></circle>
+<circle cx="120.2" cy="171.7" r="2" fill="#8c564b"><title>pig-096-go at 4: 89.4</title></circle>
+<circle cx="141.6" cy="172.1" r="2" fill="#8c564b"><title>pig-096-go at 5: 86.9</title></circle>
+<circle cx="163.0" cy="172.0" r="2" fill="#8c564b"><title>pig-096-go at 6: 87.4</title></circle>
+<circle cx="184.3" cy="172.5" r="2" fill="#8c564b"><title>pig-096-go at 7: 84.5</title></circle>
+<circle cx="205.7" cy="174.3" r="2" fill="#8c564b"><title>pig-096-go at 8: 73.2</title></circle>
+<circle cx="227.1" cy="171.5" r="2" fill="#8c564b"><title>pig-096-go at 9: 90.4</title></circle>
+<circle cx="248.5" cy="172.9" r="2" fill="#8c564b"><title>pig-096-go at 10: 81.9</title></circle>
+<circle cx="269.9" cy="173.5" r="2" fill="#8c564b"><title>pig-096-go at 11: 78.3</title></circle>
+<circle cx="291.3" cy="170.9" r="2" fill="#8c564b"><title>pig-096-go at 12: 94.5</title></circle>
+<circle cx="312.7" cy="173.0" r="2" fill="#8c564b"><title>pig-096-go at 13: 81.1</title></circle>
+<circle cx="334.1" cy="172.7" r="2" fill="#8c564b"><title>pig-096-go at 14: 82.8</title></circle>
+<circle cx="355.5" cy="173.4" r="2" fill="#8c564b"><title>pig-096-go at 15: 78.9</title></circle>
+<circle cx="376.9" cy="170.4" r="2" fill="#8c564b"><title>pig-096-go at 16: 97.4</title></circle>
+<circle cx="398.3" cy="172.8" r="2" fill="#8c564b"><title>pig-096-go at 17: 82.3</title></circle>
+<circle cx="419.7" cy="171.6" r="2" fill="#8c564b"><title>pig-096-go at 18: 89.7</title></circle>
+<circle cx="441.0" cy="173.6" r="2" fill="#8c564b"><title>pig-096-go at 19: 77.5</title></circle>
+<circle cx="462.4" cy="174.3" r="2" fill="#8c564b"><title>pig-096-go at 20: 72.9</title></circle>
+<circle cx="483.8" cy="174.2" r="2" fill="#8c564b"><title>pig-096-go at 21: 73.5</title></circle>
+<circle cx="505.2" cy="169.0" r="2" fill="#8c564b"><title>pig-096-go at 22: 106</title></circle>
+<circle cx="526.6" cy="173.2" r="2" fill="#8c564b"><title>pig-096-go at 23: 79.8</title></circle>
+<circle cx="548.0" cy="170.0" r="2" fill="#8c564b"><title>pig-096-go at 24: 99.7</title></circle>
+<polyline fill="none" stroke="#8c564b" stroke-width="1.5" stroke-dasharray="4 3" points="56.0,172.6 77.4,174.4 98.8,167.9 120.2,173.3 141.6,171.8 163.0,170.4 184.3,174.0 205.7,171.8 227.1,172.0 248.5,172.4 269.9,174.0 291.3,174.9 312.7,174.2 334.1,174.3 355.5,174.1 376.9,171.3 398.3,173.1 419.7,170.5 441.0,172.6 462.4,173.7 483.8,169.7 505.2,171.8 526.6,173.9 548.0,173.4"><title>pig-096-go-b</title></polyline>
+<circle cx="56.0" cy="172.6" r="2" fill="#8c564b"><title>pig-096-go-b at 1: 83.7</title></circle>
+<circle cx="77.4" cy="174.4" r="2" fill="#8c564b"><title>pig-096-go-b at 2: 72.5</title></circle>
+<circle cx="98.8" cy="167.9" r="2" fill="#8c564b"><title>pig-096-go-b at 3: 113</title></circle>
+<circle cx="120.2" cy="173.3" r="2" fill="#8c564b"><title>pig-096-go-b at 4: 79.1</title></circle>
+<circle cx="141.6" cy="171.8" r="2" fill="#8c564b"><title>pig-096-go-b at 5: 88.6</title></circle>
+<circle cx="163.0" cy="170.4" r="2" fill="#8c564b"><title>pig-096-go-b at 6: 97.5</title></circle>
+<circle cx="184.3" cy="174.0" r="2" fill="#8c564b"><title>pig-096-go-b at 7: 74.8</title></circle>
+<circle cx="205.7" cy="171.8" r="2" fill="#8c564b"><title>pig-096-go-b at 8: 88.8</title></circle>
+<circle cx="227.1" cy="172.0" r="2" fill="#8c564b"><title>pig-096-go-b at 9: 87.3</title></circle>
+<circle cx="248.5" cy="172.4" r="2" fill="#8c564b"><title>pig-096-go-b at 10: 85.2</title></circle>
+<circle cx="269.9" cy="174.0" r="2" fill="#8c564b"><title>pig-096-go-b at 11: 74.9</title></circle>
+<circle cx="291.3" cy="174.9" r="2" fill="#8c564b"><title>pig-096-go-b at 12: 69.6</title></circle>
+<circle cx="312.7" cy="174.2" r="2" fill="#8c564b"><title>pig-096-go-b at 13: 73.9</title></circle>
+<circle cx="334.1" cy="174.3" r="2" fill="#8c564b"><title>pig-096-go-b at 14: 73</title></circle>
+<circle cx="355.5" cy="174.1" r="2" fill="#8c564b"><title>pig-096-go-b at 15: 74.4</title></circle>
+<circle cx="376.9" cy="171.3" r="2" fill="#8c564b"><title>pig-096-go-b at 16: 92.1</title></circle>
+<circle cx="398.3" cy="173.1" r="2" fill="#8c564b"><title>pig-096-go-b at 17: 80.7</title></circle>
+<circle cx="419.7" cy="170.5" r="2" fill="#8c564b"><title>pig-096-go-b at 18: 96.8</title></circle>
+<circle cx="441.0" cy="172.6" r="2" fill="#8c564b"><title>pig-096-go-b at 19: 83.7</title></circle>
+<circle cx="462.4" cy="173.7" r="2" fill="#8c564b"><title>pig-096-go-b at 20: 76.7</title></circle>
+<circle cx="483.8" cy="169.7" r="2" fill="#8c564b"><title>pig-096-go-b at 21: 102</title></circle>
+<circle cx="505.2" cy="171.8" r="2" fill="#8c564b"><title>pig-096-go-b at 22: 88.9</title></circle>
+<circle cx="526.6" cy="173.9" r="2" fill="#8c564b"><title>pig-096-go-b at 23: 75.7</title></circle>
+<circle cx="548.0" cy="173.4" r="2" fill="#8c564b"><title>pig-096-go-b at 24: 78.9</title></circle>
+<polyline fill="none" stroke="#e377c2" stroke-width="1.5" points="56.0,124.5 77.4,124.9 98.8,123.1 120.2,124.3 141.6,126.1 163.0,122.6 184.3,125.0 205.7,123.4 227.1,104.7 248.5,125.2 269.9,122.3 291.3,121.4 312.7,119.3 334.1,123.5 355.5,122.6 376.9,121.7 398.3,123.0 419.7,123.8 441.0,121.1 462.4,124.3 483.8,122.4 505.2,123.6 526.6,122.3 548.0,124.8"><title>pig-096-ts</title></polyline>
+<circle cx="56.0" cy="124.5" r="2" fill="#e377c2"><title>pig-096-ts at 1: 384</title></circle>
+<circle cx="77.4" cy="124.9" r="2" fill="#e377c2"><title>pig-096-ts at 2: 382</title></circle>
+<circle cx="98.8" cy="123.1" r="2" fill="#e377c2"><title>pig-096-ts at 3: 393</title></circle>
+<circle cx="120.2" cy="124.3" r="2" fill="#e377c2"><title>pig-096-ts at 4: 386</title></circle>
+<circle cx="141.6" cy="126.1" r="2" fill="#e377c2"><title>pig-096-ts at 5: 375</title></circle>
+<circle cx="163.0" cy="122.6" r="2" fill="#e377c2"><title>pig-096-ts at 6: 396</title></circle>
+<circle cx="184.3" cy="125.0" r="2" fill="#e377c2"><title>pig-096-ts at 7: 381</title></circle>
+<circle cx="205.7" cy="123.4" r="2" fill="#e377c2"><title>pig-096-ts at 8: 392</title></circle>
+<circle cx="227.1" cy="104.7" r="2" fill="#e377c2"><title>pig-096-ts at 9: 508</title></circle>
+<circle cx="248.5" cy="125.2" r="2" fill="#e377c2"><title>pig-096-ts at 10: 380</title></circle>
+<circle cx="269.9" cy="122.3" r="2" fill="#e377c2"><title>pig-096-ts at 11: 398</title></circle>
+<circle cx="291.3" cy="121.4" r="2" fill="#e377c2"><title>pig-096-ts at 12: 404</title></circle>
+<circle cx="312.7" cy="119.3" r="2" fill="#e377c2"><title>pig-096-ts at 13: 417</title></circle>
+<circle cx="334.1" cy="123.5" r="2" fill="#e377c2"><title>pig-096-ts at 14: 390</title></circle>
+<circle cx="355.5" cy="122.6" r="2" fill="#e377c2"><title>pig-096-ts at 15: 396</title></circle>
+<circle cx="376.9" cy="121.7" r="2" fill="#e377c2"><title>pig-096-ts at 16: 402</title></circle>
+<circle cx="398.3" cy="123.0" r="2" fill="#e377c2"><title>pig-096-ts at 17: 394</title></circle>
+<circle cx="419.7" cy="123.8" r="2" fill="#e377c2"><title>pig-096-ts at 18: 389</title></circle>
+<circle cx="441.0" cy="121.1" r="2" fill="#e377c2"><title>pig-096-ts at 19: 405</title></circle>
+<circle cx="462.4" cy="124.3" r="2" fill="#e377c2"><title>pig-096-ts at 20: 386</title></circle>
+<circle cx="483.8" cy="122.4" r="2" fill="#e377c2"><title>pig-096-ts at 21: 397</title></circle>
+<circle cx="505.2" cy="123.6" r="2" fill="#e377c2"><title>pig-096-ts at 22: 390</title></circle>
+<circle cx="526.6" cy="122.3" r="2" fill="#e377c2"><title>pig-096-ts at 23: 398</title></circle>
+<circle cx="548.0" cy="124.8" r="2" fill="#e377c2"><title>pig-096-ts at 24: 383</title></circle>
+<polyline fill="none" stroke="#e377c2" stroke-width="1.5" stroke-dasharray="4 3" points="56.0,125.5 77.4,122.6 98.8,119.7 120.2,119.8 141.6,102.0 163.0,126.4 184.3,124.3 205.7,122.1 227.1,124.5 248.5,121.9 269.9,122.6 291.3,125.7 312.7,123.6 334.1,104.4 355.5,124.5 376.9,123.9 398.3,124.3 419.7,124.6 441.0,123.3 462.4,119.4 483.8,126.1 505.2,124.1 526.6,120.7 548.0,122.5"><title>pig-096-ts-b</title></polyline>
+<circle cx="56.0" cy="125.5" r="2" fill="#e377c2"><title>pig-096-ts-b at 1: 378</title></circle>
+<circle cx="77.4" cy="122.6" r="2" fill="#e377c2"><title>pig-096-ts-b at 2: 397</title></circle>
+<circle cx="98.8" cy="119.7" r="2" fill="#e377c2"><title>pig-096-ts-b at 3: 415</title></circle>
+<circle cx="120.2" cy="119.8" r="2" fill="#e377c2"><title>pig-096-ts-b at 4: 414</title></circle>
+<circle cx="141.6" cy="102.0" r="2" fill="#e377c2"><title>pig-096-ts-b at 5: 525</title></circle>
+<circle cx="163.0" cy="126.4" r="2" fill="#e377c2"><title>pig-096-ts-b at 6: 373</title></circle>
+<circle cx="184.3" cy="124.3" r="2" fill="#e377c2"><title>pig-096-ts-b at 7: 385</title></circle>
+<circle cx="205.7" cy="122.1" r="2" fill="#e377c2"><title>pig-096-ts-b at 8: 399</title></circle>
+<circle cx="227.1" cy="124.5" r="2" fill="#e377c2"><title>pig-096-ts-b at 9: 385</title></circle>
+<circle cx="248.5" cy="121.9" r="2" fill="#e377c2"><title>pig-096-ts-b at 10: 400</title></circle>
+<circle cx="269.9" cy="122.6" r="2" fill="#e377c2"><title>pig-096-ts-b at 11: 396</title></circle>
+<circle cx="291.3" cy="125.7" r="2" fill="#e377c2"><title>pig-096-ts-b at 12: 377</title></circle>
+<circle cx="312.7" cy="123.6" r="2" fill="#e377c2"><title>pig-096-ts-b at 13: 390</title></circle>
+<circle cx="334.1" cy="104.4" r="2" fill="#e377c2"><title>pig-096-ts-b at 14: 510</title></circle>
+<circle cx="355.5" cy="124.5" r="2" fill="#e377c2"><title>pig-096-ts-b at 15: 385</title></circle>
+<circle cx="376.9" cy="123.9" r="2" fill="#e377c2"><title>pig-096-ts-b at 16: 388</title></circle>
+<circle cx="398.3" cy="124.3" r="2" fill="#e377c2"><title>pig-096-ts-b at 17: 386</title></circle>
+<circle cx="419.7" cy="124.6" r="2" fill="#e377c2"><title>pig-096-ts-b at 18: 384</title></circle>
+<circle cx="441.0" cy="123.3" r="2" fill="#e377c2"><title>pig-096-ts-b at 19: 392</title></circle>
+<circle cx="462.4" cy="119.4" r="2" fill="#e377c2"><title>pig-096-ts-b at 20: 416</title></circle>
+<circle cx="483.8" cy="126.1" r="2" fill="#e377c2"><title>pig-096-ts-b at 21: 374</title></circle>
+<circle cx="505.2" cy="124.1" r="2" fill="#e377c2"><title>pig-096-ts-b at 22: 387</title></circle>
+<circle cx="526.6" cy="120.7" r="2" fill="#e377c2"><title>pig-096-ts-b at 23: 408</title></circle>
+<circle cx="548.0" cy="122.5" r="2" fill="#e377c2"><title>pig-096-ts-b at 24: 397</title></circle>
+</svg>

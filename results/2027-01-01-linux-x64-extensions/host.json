@@ -1,0 +1,116 @@
+{
+ "generated_utc": "2027-01-01T03:57:28Z",
+ "kernel": "6.8.0-124-generic",
+ "machine": "x86_64",
+ "cpu_model": "Intel(R) Xeon(R) Platinum 8468",
+ "microcode": "0x2b000661",
+ "mitigations": {
+  "gather_data_sampling": "Not affected",
+  "indirect_target_selection": "Not affected",
+  "itlb_multihit": "Not affected",
+  "l1tf": "Not affected",
+  "mds": "Not affected",
+  "meltdown": "Not affected",
+  "mmio_stale_data": "Not affected",
+  "reg_file_data_sampling": "Not affected",
+  "retbleed": "Not affected",
+  "spec_rstack_overflow": "Not affected",
+  "spec_store_bypass": "Mitigation: Speculative Store Bypass disabled via prctl",
+  "spectre_v1": "Mitigation: usercopy/swapgs barriers and __user pointer sanitization",
+  "spectre_v2": "Mitigation: Enhanced / Automatic IBRS; IBPB: conditional; PBRSB-eIBRS: SW sequence; BHI: BHI_DIS_S",
+  "srbds": "Not affected",
+  "tsa": "Not affected",
+  "tsx_async_abort": "Not affected",
+  "vmscape": "Mitigation: IBPB before exit to userspace"
+ },
+ "cpu_mhz_max": 3800,
+ "turbo": {
+  "intel_no_turbo": "0",
+  "cpufreq_boost": null
+ },
+ "smt": {
+  "active": "1",
+  "siblings": {
+   "52": [
+    52,
+    148
+   ],
+   "53": [
+    53,
+    149
+   ],
+   "54": [
+    54,
+    150
+   ],
+   "55": [
+    55,
+    151
+   ]
+  }
+ },
+ "cstates": [
+  {
+   "name": "POLL",
+   "disabled": "0"
+  },
+  {
+   "name": "C1",
+   "disabled": "0"
+  },
+  {
+   "name": "C1E",
+   "disabled": "0"
+  },
+  {
+   "name": "C6",
+   "disabled": "0"
+  }
+ ],
+ "thp": "always [madvise] never",
+ "aslr": "2",
+ "numa": {
+  "node_of_cpu": {
+   "52": 1,
+   "53": 1,
+   "54": 1,
+   "55": 1,
+   "56": 1
+  },
+  "nodes": [
+   0,
+   1
+  ]
+ },
+ "irq": {
+  "default_smp_affinity": "ffffffff,ffffffff,ffffffff,ffffffff,ffffffff,ffffffff",
+  "irqbalance": false
+ },
+ "clocksource": "tsc",
+ "cgroup": {
+  "chain": [
+   {
+    "path": "/",
+    "cpu.max": "max 100000",
+    "cpuset.cpus.partition": "member"
+   }
+  ],
+  "mode": "v2"
+ },
+ "container_runtime": null,
+ "boot_id": "33e8da46517aa426",
+ "bench_cpus": [
+  52,
+  53,
+  54,
+  55
+ ],
+ "mock_cpus": [
+  56
+ ],
+ "memory_gib": 1511.5,
+ "unavailable": {
+  "container_runtime": "no docker on PATH or the daemon did not answer; the local backend runs processes directly"
+ },
+ "host_class": "B"
+}

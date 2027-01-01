@@ -1,0 +1,4 @@
+operator = "Michael Kinsy"
+hardware = "Shared Linux x86-64, dual Intel Xeon Platinum 8468, 4 CPUs pinned to each program and a separate mock CPU on NUMA node 1. SMT siblings not reserved. Network disabled in the container."
+independent = false
+notes = "PiG maintainer run on shared hardware. Published releases only (PiG 0.9.6 and 0.9.5 with ten TypeScript or packed Go SDK extensions). Provisional, not a ranking. Local scripted OpenAI Chat Completions; one warm-up, 24 measured rounds, all A/A copies. Runner container is python:3.12-slim with git and gcc in /usr/bin (on the measured programs PATH)."

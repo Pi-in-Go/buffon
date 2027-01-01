@@ -1,0 +1,97 @@
+{
+ "generated_utc": "2027-01-01T03:57:25Z",
+ "os": "Linux 6.8.0-124-generic",
+ "kernel": "6.8.0-124-generic",
+ "machine": "x86_64",
+ "cpu_model": "Intel(R) Xeon(R) Platinum 8468",
+ "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 intel_ppin cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect user_shstk avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts hwp hwp_act_window hwp_epp hwp_pkg_req vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm md_clear serialize tsxldtrk pconfig arch_lbr ibt amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities ibpb_exit_to_user",
+ "logical_cpus": 192,
+ "cpus_allowed": "52-56",
+ "pinned_cpus": "52-55",
+ "mock_cpus": "56",
+ "memory_gib": 1511.5,
+ "smt_active": true,
+ "governors": {
+  "52": "powersave",
+  "53": "powersave",
+  "54": "powersave",
+  "55": "powersave"
+ },
+ "fixed_clock": false,
+ "mhz": {
+  "52": 2099.978,
+  "53": 800.0,
+  "54": 800.0,
+  "55": 794.335
+ },
+ "turbo_disabled": "0",
+ "boost": null,
+ "cgroup": {
+  "cpu.max": "max 100000",
+  "memory.max": "max",
+  "cpuset.cpus.effective": "52-56",
+  "cpu.stat": {
+   "usage_usec": 910852,
+   "user_usec": 778583,
+   "system_usec": 132269,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  }
+ },
+ "container": "container",
+ "node": null,
+ "pod": null,
+ "load_average": [
+  13.625,
+  18.0791015625,
+  19.69970703125
+ ],
+ "python": "3.12.16",
+ "go": null,
+ "node_js": null,
+ "runner_commit": "06db254acac9c93236b3393decd8e4c2d6b29b20",
+ "runner_tree": "5b17f27fe2c5faae2a42f90ee693d160993ed12e",
+ "runner_dirty": false,
+ "runner_diff_sha256": null,
+ "load_before": [
+  13.625,
+  18.0791015625,
+  19.69970703125
+ ],
+ "idle_before": {
+  "52": 0.1409,
+  "53": 0.1271,
+  "54": 0.1367,
+  "55": 0.1342,
+  "148": 0.0878,
+  "149": 0.1047,
+  "150": 0.1074,
+  "151": 0.1044
+ },
+ "load_after": [
+  20.06298828125,
+  25.99951171875,
+  23.224609375
+ ],
+ "idle_after": {
+  "52": 0.057,
+  "53": 0.0644,
+  "54": 0.0606,
+  "55": 0.0642,
+  "148": 0.1171,
+  "149": 0.0906,
+  "150": 0.0671,
+  "151": 0.0574
+ },
+ "throttled_usec": 0,
+ "cpumon": {
+  "samples": 1141,
+  "pinned_busy_mean": 0.2230008461849206,
+  "pinned_busy_max": 0.5636363636363636,
+  "host_busy_mean": 0.1016847290145437
+ }
+}
