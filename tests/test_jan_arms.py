@@ -131,6 +131,36 @@ class Arms(unittest.TestCase):
         with self.assertRaisesRegex(overhead.Skip, "lists 10 extensions: it cannot load 50"):
             overhead.sweep_extensions(ctx, arm, 50)
 
+    def test_the_release_pig_arms_pin_published_archives_and_derive_ts_and_go_sets(self):
+        expected = {
+            "pig-095": ("0.9.5", "0529a6ddf72a20d13c813df8cdfcafb66640238c3bf22d1c479cf0f302a975fd", "1.9.0"),
+            "pig-096": ("0.9.6", "1f94b8cba88cba51cb620e077482bc95d82583877d52d1236f20112a0eb38a42", "1.10.0"),
+        }
+        for base_id, (ver, sha, pi_ver) in expected.items():
+            base = manifest.load_arm(base_id)
+            self.assertEqual(base.install_kind, "artifact")
+            self.assertFalse(base.runs_by_default)
+            self.assertEqual(base.version, ver)
+            self.assertEqual(base.spec["artifact"]["linux-x64"]["sha256"], sha)
+            self.assertEqual(base.spec["version_check"]["contains"], pi_ver)
+
+            ts = manifest.load_arm(f"{base_id}-ts")
+            self.assertEqual((ts.install_kind, ts.base), ("derive", base_id))
+            self.assertTrue(ts.loads_template())
+            self.assertFalse(ts.runs_by_default)
+            self.assertEqual(ts.extension_spec, {"default": False, "processes": 1, "host": "node"})
+            self.assertEqual(ts.env["PIG_HOME"], "{shared_dir}/pig-home")
+
+            go_arm = manifest.load_arm(f"{base_id}-go")
+            self.assertEqual((go_arm.install_kind, go_arm.base), ("derive", base_id))
+            self.assertFalse(go_arm.loads_template())
+            self.assertFalse(go_arm.runs_by_default)
+            self.assertEqual(go_arm.spec["runtime"]["go"], "1.27.5")
+            self.assertEqual(go_arm.env["PIG_HOME"], "{shared_dir}/pig-home")
+            self.assertNotIn("PIG_SDK_GO_ROOT", go_arm.env)
+            self.assertEqual(go_arm.extension_spec, {"default": False, "paths": ["fixtures/extensions-go-pigo/factory/bench-ext-*"], "processes": 1})
+            self.assertEqual([os.path.basename(p) for p in go_arm.extension_paths()], [f"bench-ext-{n:02d}" for n in range(1, 11)])
+
 
 class OfflineSource(unittest.TestCase):
     ENV = "BUFFON_SOURCE_REPO_PIG_JAN"

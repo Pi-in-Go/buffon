@@ -2566,6 +2566,417 @@
       },
       "version": "0.4.1"
     },
+    "pig-095": {
+      "files": {
+        "writer.py": "5319f83e14904789e6c0821d3925cb3ba601ce62e36a26730665d417b0c23bb6"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "35ab6939e09fa918da58b11dc9a2dabb89f295ab92ed8ca7dfaabb1d7e2b03cd",
+      "spec": {
+        "artifact": {
+          "linux-x64": {
+            "checksums": "https://github.com/Pi-in-Go/PiG/releases/download/v0.9.5/SHA256SUMS",
+            "exe": "pig-0.9.5-linux-amd64/pig",
+            "sha256": "0529a6ddf72a20d13c813df8cdfcafb66640238c3bf22d1c479cf0f302a975fd",
+            "url": "https://github.com/Pi-in-Go/PiG/releases/download/v0.9.5/pig-0.9.5-linux-amd64.tar.gz"
+          }
+        },
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{disk}/pig",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG 0.9.5",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-095",
+        "notes": "Official Linux x86-64 release. Stock binary targeting Pi 1.9.0; isolated agent home.",
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "node": "24.22.2"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.9.5",
+        "version_check": {
+          "contains": "1.9.0"
+        }
+      },
+      "version": "0.9.5"
+    },
+    "pig-095-go": {
+      "files": {
+        "prepare.py": "a4db5695ea3abc4e54cd1680795d2cf4de8d8e1b93f02b0386969f944f15262b"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "cc6f17887852eaec4d2aea6723003efa1babf9cc27152772375170e12658a103",
+      "spec": {
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "derive": {
+          "base": "pig-095"
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{shared_dir}/pig-home",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false,
+          "paths": [
+            "fixtures/extensions-go-pigo/factory/bench-ext-*"
+          ],
+          "processes": 1
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG 0.9.5, ten Go SDK extensions, packed cell",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-095-go",
+        "notes": "The ten bench extensions ported to the current Go SDK as conventional factories. PiG 0.9.5 stages its embedded Go SDK into PIG_HOME, compiles them into one generated runner, and runs it as one process; one registration socket per extension.",
+        "prepare": {
+          "script": "prepare.py"
+        },
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "go": "1.27.5",
+          "node": "24.22.2"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.9.5",
+        "version_check": {
+          "contains": "1.9.0"
+        }
+      },
+      "version": "0.9.5"
+    },
+    "pig-095-ts": {
+      "files": {
+        "prepare.py": "a4db5695ea3abc4e54cd1680795d2cf4de8d8e1b93f02b0386969f944f15262b"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "abb3b98a9cb9ec50ab667766407019f677c31379bea3e74139e7e13c69e56b3b",
+      "spec": {
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "derive": {
+          "base": "pig-095"
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{shared_dir}/pig-home",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false,
+          "host": "node",
+          "processes": 1
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG 0.9.5, ten TypeScript extensions, Node, packed cell",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-095-ts",
+        "notes": "Official PiG 0.9.5 release binary with the ten bench extensions as Pi-compatible TypeScript factories on Node. PiG packs conventional factories into one Node process (the default placement).",
+        "prepare": {
+          "script": "prepare.py"
+        },
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "node": "24.22.2"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.9.5",
+        "version_check": {
+          "contains": "1.9.0"
+        }
+      },
+      "version": "0.9.5"
+    },
     "pig-096": {
       "files": {
         "writer.py": "5319f83e14904789e6c0821d3925cb3ba601ce62e36a26730665d417b0c23bb6"
@@ -2677,6 +3088,281 @@
         },
         "name": "pig-096",
         "notes": "Official Linux x86-64 release. Stock binary targeting Pi 1.10.0; isolated agent home.",
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "node": "24.22.2"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.9.6",
+        "version_check": {
+          "contains": "1.10.0"
+        }
+      },
+      "version": "0.9.6"
+    },
+    "pig-096-go": {
+      "files": {
+        "prepare.py": "a4db5695ea3abc4e54cd1680795d2cf4de8d8e1b93f02b0386969f944f15262b"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "79065797538b224d3ba8e1c46ce731c4a88bc4e7547f5f71b5d8af4b94da4c68",
+      "spec": {
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "derive": {
+          "base": "pig-096"
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{shared_dir}/pig-home",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false,
+          "paths": [
+            "fixtures/extensions-go-pigo/factory/bench-ext-*"
+          ],
+          "processes": 1
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG 0.9.6, ten Go SDK extensions, packed cell",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-096-go",
+        "notes": "The ten bench extensions ported to the current Go SDK as conventional factories. PiG 0.9.6 stages its embedded Go SDK into PIG_HOME, compiles them into one generated runner, and runs it as one process; one registration socket per extension.",
+        "prepare": {
+          "script": "prepare.py"
+        },
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "go": "1.27.5",
+          "node": "24.22.2"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.9.6",
+        "version_check": {
+          "contains": "1.10.0"
+        }
+      },
+      "version": "0.9.6"
+    },
+    "pig-096-ts": {
+      "files": {
+        "prepare.py": "a4db5695ea3abc4e54cd1680795d2cf4de8d8e1b93f02b0386969f944f15262b"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "7bbac9263545aa2f7ff2a752e8396b9a941117e27f6cb7330f07d7bdecae9515",
+      "spec": {
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "derive": {
+          "base": "pig-096"
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{shared_dir}/pig-home",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false,
+          "host": "node",
+          "processes": 1
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG 0.9.6, ten TypeScript extensions, Node, packed cell",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-096-ts",
+        "notes": "Official PiG 0.9.6 release binary with the ten bench extensions as Pi-compatible TypeScript factories on Node. PiG packs conventional factories into one Node process (the default placement).",
+        "prepare": {
+          "script": "prepare.py"
+        },
         "relation": "pi-port",
         "renderer": {
           "pty": "fullscreen"

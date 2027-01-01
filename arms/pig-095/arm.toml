@@ -1,0 +1,55 @@
+name = "pig-095"
+label = "PiG 0.9.5"
+homepage = "https://github.com/Pi-in-Go/PiG"
+relation = "pi-port"
+licence = "MIT"
+licence_url = "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE"
+restrictions = ""
+version = "0.9.5"
+notes = "Official Linux x86-64 release. Stock binary targeting Pi 1.9.0; isolated agent home."
+
+[artifact.linux-x64]
+url = "https://github.com/Pi-in-Go/PiG/releases/download/v0.9.5/pig-0.9.5-linux-amd64.tar.gz"
+sha256 = "0529a6ddf72a20d13c813df8cdfcafb66640238c3bf22d1c479cf0f302a975fd"
+checksums = "https://github.com/Pi-in-Go/PiG/releases/download/v0.9.5/SHA256SUMS"
+exe = "pig-0.9.5-linux-amd64/pig"
+
+[runtime]
+node = "24.22.2"
+
+[endpoint]
+apis = ["openai-completions", "anthropic-messages", "openai-responses"]
+writer = "writer.py"
+
+[env]
+PI_OFFLINE = "1"
+PIG_OFFLINE = "1"
+PI_SKIP_VERSION_CHECK = "1"
+PI_TELEMETRY = "0"
+PIG_HOME = "{disk}/pig"
+PIG_CODING_AGENT_DIR = "{agent_dir}"
+
+[state]
+dirs = ["$HOME/.agent", "$PIG_HOME", "$XDG_CONFIG_HOME", "$XDG_DATA_HOME", "$XDG_CACHE_HOME", "$XDG_STATE_HOME"]
+
+[modes]
+version = ["--version"]
+print = ["--provider", "bench", "--model", "{model}", "--no-session", "{extensions}", "-p", "{prompt}"]
+print_session = ["--provider", "bench", "--model", "{model}", "--session", "{session}", "-p", "{prompt}"]
+rpc = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--no-session", "{extensions}"]
+rpc_session = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--session-dir", "{session_dir}", "{extensions}"]
+rpc_resume = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--session", "{session}", "{extensions}"]
+pty = ["--provider", "bench", "--model", "{model}", "--no-session", "{extensions}"]
+
+[capabilities]
+pi_extensions = "sidecar"
+pi_session_format = true
+exact_requests = true
+
+[renderer]
+pty = "fullscreen"
+[version_check]
+contains = "1.9.0"
+
+[extensions]
+default = false

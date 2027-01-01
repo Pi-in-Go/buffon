@@ -1,0 +1,17 @@
+name = "pig-095-ts"
+label = "PiG 0.9.5, ten TypeScript extensions, Node, packed cell"
+notes = "Official PiG 0.9.5 release binary with the ten bench extensions as Pi-compatible TypeScript factories on Node. PiG packs conventional factories into one Node process (the default placement)."
+
+[derive]
+base = "pig-095"
+
+[env]
+PIG_HOME = "{shared_dir}/pig-home"
+
+[extensions]
+default = false
+processes = 1
+host = "node"
+
+[prepare]
+script = "prepare.py"
