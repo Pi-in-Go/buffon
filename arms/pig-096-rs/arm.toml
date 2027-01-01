@@ -1,0 +1,20 @@
+name = "pig-096-rs"
+label = "PiG 0.9.6, ten Rust SDK extensions, packed cell"
+notes = "The ten bench extensions ported to the Rust SDK as conventional factories. PiG 0.9.6 stages its embedded Rust SDK, compiles the ten factories into one generated Cargo runner and runs it as one process; one registration socket per extension."
+
+[derive]
+base = "pig-096"
+
+[env]
+PIG_HOME = "{shared_dir}/pig-home"
+
+[runtime]                          # the pinned Rust toolchain on PATH: PiG's generated-cell cache key includes the toolchain it resolves
+rust = "1.90.0"
+
+[extensions]
+default = false
+paths = ["fixtures/extensions-rs-pigo/bench-ext-*"]
+processes = 1
+
+[prepare]
+script = "prepare.py"

@@ -3252,6 +3252,423 @@
       },
       "version": "0.9.6"
     },
+    "pig-096-lisp": {
+      "files": {
+        "prepare.py": "a4db5695ea3abc4e54cd1680795d2cf4de8d8e1b93f02b0386969f944f15262b"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "6639974879d95e804694d0bf2689b36ff12a3d283afd19aca6c1710048012f68",
+      "spec": {
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "derive": {
+          "base": "pig-096"
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{shared_dir}/pig-home",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false,
+          "paths": [
+            "fixtures/extensions-lisp-pigo/bench-ext-*"
+          ],
+          "processes": 1
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG 0.9.6, ten Common Lisp SDK extensions, packed cell",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-096-lisp",
+        "notes": "The ten bench extensions ported to the Common Lisp SDK as conventional factories. PiG 0.9.6 stages its embedded Lisp SDK, builds the ten factories into one cached SBCL image and runs it as one process; one registration socket per extension.",
+        "prepare": {
+          "script": "prepare.py"
+        },
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "node": "24.22.2",
+          "sbcl": "2.6.9"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.9.6",
+        "version_check": {
+          "contains": "1.10.0"
+        }
+      },
+      "version": "0.9.6"
+    },
+    "pig-096-py": {
+      "files": {
+        "prepare.py": "a4db5695ea3abc4e54cd1680795d2cf4de8d8e1b93f02b0386969f944f15262b"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "705029b7fe64e026779cd6cf952e43b2e857643de2c4f2a19eb72731b2a1e5bb",
+      "spec": {
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "derive": {
+          "base": "pig-096"
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{shared_dir}/pig-home",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false,
+          "paths": [
+            "fixtures/extensions-py-pigo/bench-ext-*"
+          ],
+          "processes": 1
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG 0.9.6, ten Python SDK extensions, packed cell",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-096-py",
+        "notes": "The ten bench extensions ported to the Python SDK as conventional factories. PiG 0.9.6 stages its embedded Python SDK, generates one packed runner and runs the ten factories in one Python process; one registration socket per extension.",
+        "prepare": {
+          "script": "prepare.py"
+        },
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "node": "24.22.2",
+          "python": "3.14.11"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.9.6",
+        "version_check": {
+          "contains": "1.10.0"
+        }
+      },
+      "version": "0.9.6"
+    },
+    "pig-096-rs": {
+      "files": {
+        "prepare.py": "a4db5695ea3abc4e54cd1680795d2cf4de8d8e1b93f02b0386969f944f15262b"
+      },
+      "held": null,
+      "licence": "MIT",
+      "manifest_sha256": "861c7251a530f6075840c9d3447b04c676cdb00a4efc489190255c68aa380f98",
+      "spec": {
+        "capabilities": {
+          "exact_requests": true,
+          "pi_extensions": "sidecar",
+          "pi_session_format": true
+        },
+        "derive": {
+          "base": "pig-096"
+        },
+        "endpoint": {
+          "apis": [
+            "openai-completions",
+            "anthropic-messages",
+            "openai-responses"
+          ],
+          "writer": "writer.py"
+        },
+        "env": {
+          "PIG_CODING_AGENT_DIR": "{agent_dir}",
+          "PIG_HOME": "{shared_dir}/pig-home",
+          "PIG_OFFLINE": "1",
+          "PI_OFFLINE": "1",
+          "PI_SKIP_VERSION_CHECK": "1",
+          "PI_TELEMETRY": "0"
+        },
+        "extensions": {
+          "default": false,
+          "paths": [
+            "fixtures/extensions-rs-pigo/bench-ext-*"
+          ],
+          "processes": 1
+        },
+        "homepage": "https://github.com/Pi-in-Go/PiG",
+        "label": "PiG 0.9.6, ten Rust SDK extensions, packed cell",
+        "licence": "MIT",
+        "licence_url": "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE",
+        "modes": {
+          "print": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}",
+            "-p",
+            "{prompt}"
+          ],
+          "print_session": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "-p",
+            "{prompt}"
+          ],
+          "pty": [
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--no-session",
+            "{extensions}"
+          ],
+          "rpc_resume": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session",
+            "{session}",
+            "{extensions}"
+          ],
+          "rpc_session": [
+            "--mode",
+            "rpc",
+            "--provider",
+            "bench",
+            "--model",
+            "{model}",
+            "--session-dir",
+            "{session_dir}",
+            "{extensions}"
+          ],
+          "version": [
+            "--version"
+          ]
+        },
+        "name": "pig-096-rs",
+        "notes": "The ten bench extensions ported to the Rust SDK as conventional factories. PiG 0.9.6 stages its embedded Rust SDK, compiles the ten factories into one generated Cargo runner and runs it as one process; one registration socket per extension.",
+        "prepare": {
+          "script": "prepare.py"
+        },
+        "relation": "pi-port",
+        "renderer": {
+          "pty": "fullscreen"
+        },
+        "restrictions": "",
+        "runtime": {
+          "node": "24.22.2",
+          "rust": "1.90.0"
+        },
+        "state": {
+          "dirs": [
+            "$HOME/.agent",
+            "$PIG_HOME",
+            "$XDG_CONFIG_HOME",
+            "$XDG_DATA_HOME",
+            "$XDG_CACHE_HOME",
+            "$XDG_STATE_HOME"
+          ]
+        },
+        "version": "0.9.6",
+        "version_check": {
+          "contains": "1.10.0"
+        }
+      },
+      "version": "0.9.6"
+    },
     "pig-096-ts": {
       "files": {
         "prepare.py": "a4db5695ea3abc4e54cd1680795d2cf4de8d8e1b93f02b0386969f944f15262b"
@@ -6236,6 +6653,53 @@
       "bin": "bin",
       "checksums": "https://nodejs.org/dist/v24.22.2/SHASUMS256.txt",
       "version": "24.22.2"
+    },
+    "python": {
+      "artifact": {
+        "linux-x64": {
+          "root": "python",
+          "sha256": "a4077fcbc4043af06bde0e6739bacc660dcbacb52d39d0f69287031f6113d018",
+          "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz"
+        }
+      },
+      "bin": "bin",
+      "checksums": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/SHA256SUMS",
+      "version": "3.14.11"
+    },
+    "rust": {
+      "artifact": {
+        "linux-x64": {
+          "root": "rust-1.90.0-x86_64-unknown-linux-gnu",
+          "sha256": "bff8974f2d3ee6c0e6ac926b533f65bbdd3697d2c2b925bdae5f45b9eed10a67",
+          "url": "https://static.rust-lang.org/dist/rust-1.90.0-x86_64-unknown-linux-gnu.tar.xz"
+        }
+      },
+      "bin": "bin",
+      "checksums": "https://static.rust-lang.org/dist/rust-1.90.0-x86_64-unknown-linux-gnu.tar.xz.sha256",
+      "install": [
+        "sh",
+        "{root}/install.sh",
+        "--prefix={dest}",
+        "--disable-ldconfig",
+        "--components=rustc,cargo,rust-std-x86_64-unknown-linux-gnu"
+      ],
+      "version": "1.90.0"
+    },
+    "sbcl": {
+      "artifact": {
+        "linux-x64": {
+          "root": "sbcl-2.6.9-x86-64-linux",
+          "sha256": "39fac28407405841003e4c2abfbe0d96abd93b7701e8b61cdd35e713943b46d6",
+          "url": "https://sourceforge.net/projects/sbcl/files/sbcl/2.6.9/sbcl-2.6.9-x86-64-linux-binary.tar.bz2/download"
+        }
+      },
+      "bin": "bin",
+      "install": [
+        "sh",
+        "{root}/install.sh",
+        "--prefix={dest}"
+      ],
+      "version": "2.6.9"
     }
   }
 }

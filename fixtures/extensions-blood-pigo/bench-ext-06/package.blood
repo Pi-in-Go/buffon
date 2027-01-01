@@ -1,0 +1,8 @@
+Package {
+    name: "bench_ext_06"
+    version: "0.1.0"
+    entry: "bench_ext_06.main"
+    deps: [
+        Dep { name: "pig_sdk", source: .Path { path: "../sdk-blood" } }
+    ]
+}

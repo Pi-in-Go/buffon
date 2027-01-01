@@ -1,0 +1,20 @@
+name = "pig-096-py"
+label = "PiG 0.9.6, ten Python SDK extensions, packed cell"
+notes = "The ten bench extensions ported to the Python SDK as conventional factories. PiG 0.9.6 stages its embedded Python SDK, generates one packed runner and runs the ten factories in one Python process; one registration socket per extension."
+
+[derive]
+base = "pig-096"
+
+[env]
+PIG_HOME = "{shared_dir}/pig-home"
+
+[runtime]                          # the pinned Python toolchain on PATH: PiG's generated-cell cache key includes the toolchain it resolves
+python = "3.14.11"
+
+[extensions]
+default = false
+paths = ["fixtures/extensions-py-pigo/bench-ext-*"]
+processes = 1
+
+[prepare]
+script = "prepare.py"

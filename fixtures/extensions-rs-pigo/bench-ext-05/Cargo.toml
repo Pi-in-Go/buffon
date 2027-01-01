@@ -1,0 +1,11 @@
+[package]
+name = "bench-ext-05"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[dependencies]
+# Pig resolves this dependency to the version-matched staged SDK at build time.
+pig-sdk = "0.1.0"
+benchext = { path = "../benchext" }

@@ -324,5 +324,143 @@ class GoEnv(unittest.TestCase):
         self.assertNotIn("GOPROXY", prepare_pig.go_env(self.ws, self.arm))
 
 
+TOOL_DESCRIPTION = "Return a fixed string. Used by the overhead bench only."
+EVENTS = ("session_start", "before_agent_start", "tool_call", "turn_end")
+PY_FIXTURES = os.path.join(ROOT, "fixtures", "extensions-py-pigo")
+RS_FIXTURES = os.path.join(ROOT, "fixtures", "extensions-rs-pigo")
+LISP_FIXTURES = os.path.join(ROOT, "fixtures", "extensions-lisp-pigo")
+BLOOD_PORTS = os.path.join(ROOT, "fixtures", "extensions-blood-pigo")
+
+
+class SdkPorts(unittest.TestCase):
+    """The TypeScript template is the oracle: every SDK port must register the same tool, command and four event handlers, and answer with the same reply and event count."""
+
+    def test_the_go_port_keeps_the_oracle_tool_command_reply_and_handlers(self):
+        body = read(os.path.join(GO_FIXTURES, "benchext", "benchext.go"))
+        self.assertIn('Name:        "bench_tool_" + nn', body)
+        self.assertIn(f'Description: "{TOOL_DESCRIPTION}"', body)
+        self.assertIn('fmt.Sprintf("bench %s ok", nn)', body)
+        self.assertIn('Details: map[string]any{"events": events.Load()}', body)
+        self.assertIn('ext.Command("bench-"+nn, "Bench command "+nn', body)
+        names = re.search(r'for _, name := range \[\]string\{([^}]*)\}', body).group(1)
+        self.assertEqual(set(re.findall(r'"([^"]+)"', names)), set(EVENTS))
+
+    def test_every_python_port_keeps_the_oracle_tool_command_reply_and_handlers(self):
+        bodies = set()
+        for i in range(1, 11):
+            n = f"{i:02d}"
+            text = read(os.path.join(PY_FIXTURES, f"bench-ext-{n}", f"bench_ext_{n}.py"))
+            bodies.add(text.replace(n, "NN"))
+            self.assertIn(f'ext.tool(\n        "bench_tool_{n}",\n        "{TOOL_DESCRIPTION}"', text)
+            self.assertIn('"content": "bench ' + n + ' ok", "details": {"events": events["count"]}', text)
+            self.assertIn('events["count"] += 1', text)
+            self.assertIn(f'ext.command("bench-{n}", "Bench command {n}"', text)
+            names = re.search(r"for name in \(([^)]*)\)", text).group(1)
+            self.assertEqual(set(re.findall(r'"([^"]+)"', names)), set(EVENTS), n)
+        self.assertEqual(len(bodies), 1, "the ten Python ports differ beyond their number")
+
+    def test_every_rust_port_keeps_the_oracle_tool_command_reply_and_handlers(self):
+        shared = read(os.path.join(RS_FIXTURES, "benchext", "src", "lib.rs"))
+        self.assertIn('format!("bench_tool_{nn}")', shared)
+        self.assertIn(f'"{TOOL_DESCRIPTION}"', shared)
+        self.assertIn('format!("bench {nn} ok")', shared)
+        self.assertIn('"details": {"events": tool_events.load(Ordering::SeqCst)}', shared)
+        self.assertIn('format!("bench-{nn}"), format!("Bench command {nn}")', shared)
+        loop = re.search(r'for name in \[([^\]]*)\]', shared).group(1)
+        self.assertIn("ext.on_before_agent_start", shared)
+        self.assertEqual(set(re.findall(r'"([^"]+)"', loop)) | {"before_agent_start"}, set(EVENTS))
+        self.assertEqual(shared.count("fetch_add(1, Ordering::SeqCst)"), 2)
+        wrappers = set()
+        for i in range(1, 11):
+            n = f"{i:02d}"
+            wrapper = read(os.path.join(RS_FIXTURES, f"bench-ext-{n}", "src", "lib.rs"))
+            self.assertIn(f'benchext::new("{n}")', wrapper)
+            manifest_text = read(os.path.join(RS_FIXTURES, f"bench-ext-{n}", "Cargo.toml"))
+            self.assertIn('pig-sdk = "0.1.0"', manifest_text)
+            self.assertIn('benchext = { path = "../benchext" }', manifest_text)
+            wrappers.add(wrapper.replace(n, "NN"))
+        self.assertEqual(len(wrappers), 1, "the ten Rust wrappers differ beyond their number")
+
+    def test_every_lisp_port_keeps_the_oracle_tool_command_reply_and_handlers(self):
+        bodies = set()
+        for i in range(1, 11):
+            n = f"{i:02d}"
+            directory = os.path.join(LISP_FIXTURES, f"bench-ext-{n}")
+            system = read(os.path.join(directory, f"bench-ext-{n}.asd"))
+            self.assertIn(f'(asdf:defsystem "bench-ext-{n}"', system)
+            self.assertIn(':depends-on ("pig-sdk")', system)
+            self.assertIn(f'(:file "bench-ext-{n}")', system)
+            text = read(os.path.join(directory, f"bench-ext-{n}.lisp"))
+            bodies.add(text.replace(n, "NN"))
+            self.assertIn(f'(:tool "bench_tool_{n}" "{TOOL_DESCRIPTION}"', text)
+            self.assertIn(f'"content" "bench {n} ok"', text)
+            self.assertIn('"details" (pig:obj "events" *events*)', text)
+            self.assertIn('(incf *events*)', text)
+            self.assertIn(f'(:command "bench-{n}" "Bench command {n}"', text)
+            names = re.findall(r":on\s+:([a-z-]+)", text)
+            self.assertEqual({name.replace("-", "_") for name in names}, set(EVENTS), n)
+            self.assertEqual(text.count("(incf *events*)"), len(EVENTS), n)
+        self.assertEqual(len(bodies), 1, "the ten Lisp ports differ beyond their number")
+
+    def test_every_bloodlang_port_keeps_the_oracle_tool_command_reply_and_handlers(self):
+        bodies = set()
+        for i in range(1, 11):
+            n = f"{i:02d}"
+            directory = os.path.join(BLOOD_PORTS, f"bench-ext-{n}")
+            package = read(os.path.join(directory, "package.blood"))
+            self.assertIn(f'name: "bench_ext_{n}"', package)
+            self.assertIn(f'entry: "bench_ext_{n}.main"', package)
+            self.assertIn('Dep { name: "pig_sdk"', package)
+            text = read(os.path.join(directory, "main.blood"))
+            bodies.add(text.replace(n, "NN"))
+            self.assertIn(f'ext.tool(\n            "bench_tool_{n}",\n            "{TOOL_DESCRIPTION}"', text)
+            self.assertIn(f'ext.command("bench-{n}", "Bench command {n}")', text)
+            self.assertIn('req.method == pig_sdk.METHOD_TOOL_CALL && req.tool == "bench_tool_' + n + '"', text)
+            self.assertIn('"bench ' + n + ' ok"', text)
+            self.assertIn('"{\\"events\\":${events}}"', text)
+            self.assertEqual(set(re.findall(r'ext\.on\("([^"]+)"\)', text)), set(EVENTS), n)
+            self.assertEqual(set(re.findall(r'req\.event == "([^"]+)"', text)), set(EVENTS), n)
+            self.assertIn("events = events + 1", text)
+        self.assertEqual(len(bodies), 1, "the ten Bloodlang ports differ beyond their number")
+
+
+class SdkArms(unittest.TestCase):
+    def test_the_python_rust_and_lisp_arms_derive_from_pig_096_and_load_their_own_ten(self):
+        expected = {
+            "pig-096-py": ("fixtures/extensions-py-pigo/bench-ext-*", "python", "3.14.11"),
+            "pig-096-rs": ("fixtures/extensions-rs-pigo/bench-ext-*", "rust", "1.90.0"),
+            "pig-096-lisp": ("fixtures/extensions-lisp-pigo/bench-ext-*", "sbcl", "2.6.9"),
+        }
+        runtimes = manifest.load_runtimes()
+        for arm_id, (glob_pattern, runtime, version) in expected.items():
+            arm = manifest.load_arm(arm_id)
+            self.assertEqual((arm.install_kind, arm.base), ("derive", "pig-096"), arm_id)
+            self.assertFalse(arm.runs_by_default, arm_id)
+            self.assertEqual(arm.env["PIG_HOME"], "{shared_dir}/pig-home", arm_id)
+            self.assertEqual(arm.spec["runtime"][runtime], version, arm_id)
+            self.assertEqual(runtimes[runtime]["version"], version, arm_id)
+            self.assertEqual(arm.extension_spec, {"default": False, "paths": [glob_pattern], "processes": 1}, arm_id)
+            own = arm.extension_paths()
+            self.assertEqual([os.path.basename(p) for p in own], [f"bench-ext-{n:02d}" for n in range(1, 11)], arm_id)
+            self.assertEqual(len(set(own)), 10, arm_id)
+            self.assertIn("warm_cache(ws, arm)", read(os.path.join(arm.dir, "prepare.py")), arm_id)
+
+    def test_the_new_runtimes_are_pinned_by_version_and_sha256(self):
+        runtimes = manifest.load_runtimes()
+        for name in ("python", "rust", "sbcl"):
+            spec = runtimes[name]
+            artifact = spec["artifact"]["linux-x64"]
+            self.assertRegex(artifact["sha256"], r"^[0-9a-f]{64}$", name)
+            self.assertTrue(artifact["url"].startswith("https://"), name)
+            self.assertTrue(spec["version"], name)
+        self.assertIn("install", runtimes["rust"])
+        self.assertIn("install", runtimes["sbcl"])
+
+    def test_the_bloodlang_fixture_has_no_arm_until_the_next_release(self):
+        # Bloodlang landed after PiG 0.9.6; the fixture is ready, but no published release can run it yet.
+        arms = manifest.load_all()
+        self.assertFalse([name for name, arm in arms.items() if any("extensions-blood-pigo" in p for p in arm.extension_spec.get("paths", []))])
+
+
 if __name__ == "__main__":
     unittest.main()

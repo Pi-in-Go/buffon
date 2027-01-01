@@ -70,7 +70,7 @@ def unpack(archive, dest):
         for base, _, files in os.walk(dest):
             for name in files:
                 os.chmod(os.path.join(base, name), os.stat(os.path.join(base, name)).st_mode | 0o111 if name in ("bun",) else os.stat(os.path.join(base, name)).st_mode)
-    elif archive.endswith((".tar.gz", ".tgz", ".tar.xz")):
+    elif archive.endswith((".tar.gz", ".tgz", ".tar.xz", ".tar.bz2")):
         with tarfile.open(archive) as t:
             t.extractall(dest, filter="data")
     else:
@@ -160,7 +160,13 @@ class Workspace:
             raise InstallError(f"runtime {name} has no pinned artifact for {self.platform}")
         dest = os.path.join(self.root, "runtimes", name)
         unpack(self.cache.get(art["url"], art["sha256"]), dest)
-        bindir = os.path.join(dest, art["root"], spec["bin"])
+        if spec.get("install"):   # an archive whose own installer lays out {dest}/bin (Rust, SBCL)
+            root = os.path.join(dest, art["root"])
+            argv = [part.replace("{root}", root).replace("{dest}", dest) for part in spec["install"]]
+            run(argv, cwd=root, env={"PATH": os.pathsep.join(["/usr/bin", "/bin"]), "HOME": dest}, timeout=1200)
+            bindir = os.path.join(dest, spec["bin"])
+        else:
+            bindir = os.path.join(dest, art["root"], spec["bin"])
         self.runtimes[name] = {"bin": bindir, "version": spec["version"], "artifact_sha256": art["sha256"], "url": art["url"]}
         return bindir
 

@@ -1,0 +1,20 @@
+name = "pig-096-lisp"
+label = "PiG 0.9.6, ten Common Lisp SDK extensions, packed cell"
+notes = "The ten bench extensions ported to the Common Lisp SDK as conventional factories. PiG 0.9.6 stages its embedded Lisp SDK, builds the ten factories into one cached SBCL image and runs it as one process; one registration socket per extension."
+
+[derive]
+base = "pig-096"
+
+[env]
+PIG_HOME = "{shared_dir}/pig-home"
+
+[runtime]                          # the pinned Common Lisp toolchain on PATH: PiG's generated-cell cache key includes the toolchain it resolves
+sbcl = "2.6.9"
+
+[extensions]
+default = false
+paths = ["fixtures/extensions-lisp-pigo/bench-ext-*"]
+processes = 1
+
+[prepare]
+script = "prepare.py"

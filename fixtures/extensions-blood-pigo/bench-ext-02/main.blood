@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: MIT
+// One of ten identical, trivial extensions for the Buffon overhead bench: a tool, a command and four event handlers.
+// Bloodlang SDK port of bench-ext-02.ts: same registrations, handlers, tool and replies.
+namespace bench_ext_02
+
+pub fn main() fails { pig_sdk.SdkError } {
+    provide { std.sys.Host, std.tasks.PoolTasks } {
+        let ext = pig_sdk.Extension.new("bench-ext-02", "0.1.0")
+        ext.tool(
+            "bench_tool_02",
+            "Return a fixed string. Used by the overhead bench only.",
+            "{\"type\":\"object\",\"properties\":{\"value\":{\"type\":\"string\"}},\"additionalProperties\":false}",
+            "Bench tool 02",
+        )
+        ext.command("bench-02", "Bench command 02")
+        let _ = ext.on("session_start")
+        let _ = ext.on("before_agent_start")
+        let _ = ext.on("tool_call")
+        let _ = ext.on("turn_end")
+        let events: u64 = 0
+        ext.run({ (mut _ctx: pig_sdk.Context, req: pig_sdk.RequestPayload) -> std.Result<pig_sdk.ResponsePayload, pig_sdk.SdkError> =>
+            try {
+                if req.method == pig_sdk.METHOD_TOOL_CALL && req.tool == "bench_tool_02" {
+                    pig_sdk.ResponsePayload.tool_result(pig_sdk.ToolResult.with_details(
+                        "bench 02 ok",
+                        "{\"events\":${events}}",
+                    ))
+                } else if req.method == pig_sdk.METHOD_EVENT
+                    && (req.event == "session_start" || req.event == "before_agent_start"
+                        || req.event == "tool_call" || req.event == "turn_end") {
+                    events = events + 1
+                    pig_sdk.ResponsePayload.empty()
+                } else {
+                    pig_sdk.ResponsePayload.empty()
+                }
+            }
+        )?
+    }
+}
