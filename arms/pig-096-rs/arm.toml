@@ -7,6 +7,7 @@ base = "pig-096"
 
 [env]
 PIG_HOME = "{shared_dir}/pig-home"
+CARGO_HOME = "{shared_dir}/cargo-home"
 
 [runtime]                          # the pinned Rust toolchain on PATH: PiG's generated-cell cache key includes the toolchain it resolves
 rust = "1.90.0"

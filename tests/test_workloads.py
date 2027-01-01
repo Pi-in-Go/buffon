@@ -92,7 +92,25 @@ class DialectRpc:
     wait_for = FakeRpc.wait_for
 
 
+class TimeoutRpc(DialectRpc):
+    def __init__(self, script):
+        super().__init__(script)
+        self.timeouts = []
+
+    def wait_for(self, predicate, timeout, start=0):
+        self.timeouts.append(timeout)
+        return super().wait_for(predicate, timeout, start)
+
+
 class Dialect(unittest.TestCase):
+    def test_wait_ready_keeps_60_by_default_and_accepts_the_untimed_warmup_limit(self):
+        rpc = TimeoutRpc([[{"type": "response", "id": "<id>", "success": True}]])
+        self.assertIsNotNone(overhead.wait_ready(rpc))
+        self.assertEqual(rpc.timeouts, [60])
+        rpc = TimeoutRpc([[{"type": "response", "id": "<id>", "success": True}]])
+        self.assertIsNotNone(overhead.wait_ready(rpc, timeout=600))
+        self.assertEqual(rpc.timeouts, [600])
+
     def test_get_state_answered_with_only_the_request_id_is_ready(self):
         self.assertIsNotNone(overhead.wait_ready(DialectRpc([[{"type": "response", "id": "<id>", "success": True}]])))
         self.assertIsNone(overhead.wait_ready(DialectRpc([[{"type": "response", "id": "elsewhere", "success": True}]])))

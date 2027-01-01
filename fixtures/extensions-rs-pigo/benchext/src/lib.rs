@@ -10,7 +10,7 @@ use serde_json::json;
 
 /// New returns extension bench-ext-<nn> with tool bench_tool_<nn>, command bench-<nn> and handlers for session_start, before_agent_start, tool_call and
 /// turn_end that count their events. The tool reports the count in its details, as the TypeScript original does.
-pub fn new(nn: &str) -> Extension {
+pub fn new(nn: &'static str) -> Extension {
     let events = Arc::new(AtomicU64::new(0));
     let mut ext = Extension::new(format!("bench-ext-{nn}"));
     let tool_events = Arc::clone(&events);
