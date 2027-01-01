@@ -153,6 +153,15 @@ def pins(raw, repo, result):
         if info.get("version") != entry["version"]:
             bad.append(f"{arm}: version {info.get('version')} is not the locked {entry['version']}")
         spec = entry.get("spec", {})
+        if "derive" in spec:   # a derived arm runs from a copy of its base's install tree, so what the lock pins is the base's artifact or source
+            base_id = spec["derive"]["base"]
+            if info.get("derived_from") != base_id:
+                bad.append(f"{arm}: derived from {info.get('derived_from')}, the lock derives it from {base_id}")
+            base_entry = lock["arms"].get(base_id)
+            if base_entry is None:
+                bad.append(f"{arm}: its base {base_id} is not in the lock")
+                continue
+            spec = base_entry.get("spec", {})
         arts = {a["sha256"] for a in spec.get("artifact", {}).values()}
         if arts and not info.get("artifact_sha256"):
             bad.append(f"{arm}: no artifact digest recorded, the lock pins {len(arts)} artifacts")

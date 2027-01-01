@@ -9,7 +9,7 @@ from contextlib import redirect_stderr, redirect_stdout
 
 from buffon import cli
 from buffon.submit import check, index, manifest, submission
-from tests.submit_fixtures import make_repo, sealed_dir, submit_raw
+from tests.submit_fixtures import LOCK, make_repo, sealed_dir, submit_raw
 from tests.telemetry_fixtures import write_dir
 
 
@@ -195,6 +195,30 @@ class Verify(unittest.TestCase):
             if text:
                 self.assertIn("arms", self.errors(r), text)
                 self.assertIn(text, msgs)
+
+    def test_a_derived_arm_is_held_to_the_pins_of_its_base(self):
+        """A derived arm installs nothing itself: its artifact, or its source commit and tree, is the one the lock pins for its base."""
+        lock = json.loads(json.dumps(LOCK))
+        for arm, digest, base in (("pi-node-ext", "m3" * 32, "pi-node"), ("other-ext", "m4" * 32, "other")):
+            lock["arms"][arm] = {"manifest_sha256": digest, "version": lock["arms"][base]["version"], "spec": {"derive": {"base": base}}}
+        self.repo = make_repo(lock)
+
+        def derived():
+            raw = submit_raw(self.repo)
+            raw["arms"]["pi-node-ext"] = dict(raw["arms"]["pi-node"], manifest_sha256="m3" * 32, derived_from="pi-node")
+            raw["arms"]["other-ext"] = dict(raw["arms"]["other"], manifest_sha256="m4" * 32, derived_from="other")
+            return raw
+        r, d = self.verify(derived())
+        self.assertTrue(r.accepted, check.text(r, d))
+        for mutate, text in ((lambda r: r["pi-node-ext"].update(artifact_sha256="ff" * 32), "pi-node-ext: artifact sha256 ffffffffffff is not a locked artifact"),
+                             (lambda r: r["pi-node-ext"].pop("artifact_sha256"), "pi-node-ext: no artifact digest recorded"),
+                             (lambda r: r["other-ext"].update(commit="9" * 40), "other-ext: built from"), (lambda r: r["other-ext"].pop("tree"), "other-ext: no source tree recorded"),
+                             (lambda r: r["pi-node-ext"].update(derived_from="other"), "pi-node-ext: derived from other"), (lambda r: r["pi-node-ext"].pop("derived_from"), "pi-node-ext: derived from None")):
+            raw = derived()
+            mutate(raw["arms"])
+            r, _ = self.verify(raw)
+            self.assertIn("arms", self.errors(r), text)
+            self.assertIn(text, " ".join(c["message"] for c in r.checks if c["id"] == "arms"))
 
     def test_a_pin_left_out_of_the_record_is_not_a_pass(self):
         """Review: each pin was compared only when the run recorded it, so a raw.json without the field (an arm built locally, or an edited and resealed run) was accepted."""
