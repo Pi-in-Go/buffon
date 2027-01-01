@@ -122,6 +122,7 @@ class CgroupMeterReadsTheTree(unittest.TestCase):
             with open(os.path.join(d, "cgroup.procs"), "w") as f:
                 f.write(f"{os.getpid()}\n")
             m = cgroup.CgroupMeter(d)
+            m._exec_seen = True
             cgroup.TEXT_CLOSED.clear()
             m._sample_rss()
             self.assertTrue(m.text.files)
