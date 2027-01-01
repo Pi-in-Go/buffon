@@ -101,6 +101,6 @@ bin = "bin"
 install = ["sh", "{root}/install.sh", "--prefix={dest}"]
 
 [sbcl.artifact.linux-x64]
-url = "https://sourceforge.net/projects/sbcl/files/sbcl/2.6.9/sbcl-2.6.9-x86-64-linux-binary.tar.bz2/download"
+url = "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.9/sbcl-2.6.9-x86-64-linux-binary.tar.bz2"
 sha256 = "39fac28407405841003e4c2abfbe0d96abd93b7701e8b61cdd35e713943b46d6"
 root = "sbcl-2.6.9-x86-64-linux"

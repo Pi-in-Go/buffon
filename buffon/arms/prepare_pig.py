@@ -3,6 +3,7 @@
 
 Every step writes only under the arm's install directory, so the A/A copy of an arm gets its own copy of the result and the tree digest covers it.
 """
+import glob
 import json
 import os
 import pathlib
@@ -111,6 +112,34 @@ def bun_slot(ws, arm, expect_sha256):
     piglet_record(arm, [], binary=arm.binary, runtime_slot=f"bun {version} (slot/bun)")
 
 
+def stage_extension_paths(ws, arm):
+    """Copy an arm's own extension sources into the workspace at the same relative path when they live in the checkout, so a container that mounts only the workspace sees them; absolute staged paths replace the manifest globs for this run."""
+    spec = getattr(arm, "extension_spec", None)
+    if not isinstance(spec, dict) or not spec.get("paths"):
+        return
+    root = manifest.ROOT
+    ws_root = os.path.realpath(ws.root)
+    staged, tops = [], set()
+    for pattern in spec["paths"]:
+        matches = sorted(glob.glob(pattern if os.path.isabs(pattern) else os.path.join(root, pattern)))
+        for path in matches:
+            if os.path.realpath(path).startswith(ws_root + os.sep):
+                staged.append(path)
+                continue
+            rel = os.path.relpath(path, root)
+            parts = rel.split(os.sep)
+            top = os.path.join(root, parts[0], parts[1]) if len(parts) > 2 and parts[0] == "fixtures" else os.path.dirname(path)
+            if top not in tops:
+                tops.add(top)
+                dst_top = os.path.join(ws.root, os.path.relpath(top, root))
+                if not os.path.isdir(dst_top):
+                    os.makedirs(os.path.dirname(dst_top), exist_ok=True)
+                    shutil.copytree(top, dst_top, symlinks=True)
+            staged.append(os.path.join(ws.root, rel))
+    if staged:
+        spec["paths"] = staged
+
+
 def warm_cache(ws, arm, scenario="rpc-ext10", extra_path=()):
     """Start the arm once with its extension set so PiG builds and caches what the set needs, then keep the cache under <install>/warm (laid into every sample's HOME by the
     harness). The arm's ready time is then a warm start: a first start compiles Go cells and materializes the Node runtime, which a user pays once."""
@@ -119,8 +148,10 @@ def warm_cache(ws, arm, scenario="rpc-ext10", extra_path=()):
 
     class Opts:
         timeout, rpc_turns, long_turns = 600, 1, 1
+        ready_timeout = 600   # this start compiles the cell and is not timed; measured samples keep overhead.READY_TIMEOUT_S
         api = arm.apis[0]
 
+    stage_extension_paths(ws, arm)
     saved = list(arm.path_dirs)
     arm.path_dirs = [*arm.path_dirs, *extra_path]
     started = time.monotonic()

@@ -18,22 +18,15 @@ pub fn main() fails { pig_sdk.SdkError } {
         let _ = ext.on("tool_call")
         let _ = ext.on("turn_end")
         let events: u64 = 0
-        ext.run({ (mut _ctx: pig_sdk.Context, req: pig_sdk.RequestPayload) -> std.Result<pig_sdk.ResponsePayload, pig_sdk.SdkError> =>
-            try {
-                if req.method == pig_sdk.METHOD_TOOL_CALL && req.tool == "bench_tool_02" {
-                    pig_sdk.ResponsePayload.tool_result(pig_sdk.ToolResult.with_details(
-                        "bench 02 ok",
-                        "{\"events\":${events}}",
-                    ))
-                } else if req.method == pig_sdk.METHOD_EVENT
-                    && (req.event == "session_start" || req.event == "before_agent_start"
-                        || req.event == "tool_call" || req.event == "turn_end") {
-                    events = events + 1
-                    pig_sdk.ResponsePayload.empty()
-                } else {
-                    pig_sdk.ResponsePayload.empty()
-                }
+        ext.run({ (mut ctx: pig_sdk.Context, req: pig_sdk.RequestPayload) -> std.Result<pig_sdk.ResponsePayload, pig_sdk.SdkError> =>
+            if req.method == pig_sdk.METHOD_TOOL_CALL && req.tool == "bench_tool_02" {
+                .Ok(pig_sdk.ResponsePayload.ok("{\"content\":\"bench 02 ok\",\"details\":{\"events\":${events}}}"))
+            } else if req.method == pig_sdk.METHOD_EVENT && (req.event == "session_start" || req.event == "before_agent_start" || req.event == "tool_call" || req.event == "turn_end") {
+                events = events + 1
+                .Ok(pig_sdk.ResponsePayload.empty())
+            } else {
+                .Ok(pig_sdk.ResponsePayload.empty())
             }
-        )?
+        })?
     }
 }

@@ -3532,11 +3532,11 @@
     },
     "pig-096-rs": {
       "files": {
-        "prepare.py": "a4db5695ea3abc4e54cd1680795d2cf4de8d8e1b93f02b0386969f944f15262b"
+        "prepare.py": "f03344aa0b7980c9fe88d5085ea6a57cf3b8371b80bb1c9f4863fa9dfb8d5a06"
       },
       "held": null,
       "licence": "MIT",
-      "manifest_sha256": "861c7251a530f6075840c9d3447b04c676cdb00a4efc489190255c68aa380f98",
+      "manifest_sha256": "36c3165047d94584647f57ce11a4ebd773d86764a54b8d9b245df3e436e30192",
       "spec": {
         "capabilities": {
           "exact_requests": true,
@@ -3555,6 +3555,7 @@
           "writer": "writer.py"
         },
         "env": {
+          "CARGO_HOME": "{shared_dir}/cargo-home",
           "PIG_CODING_AGENT_DIR": "{agent_dir}",
           "PIG_HOME": "{shared_dir}/pig-home",
           "PIG_OFFLINE": "1",
@@ -6690,7 +6691,7 @@
         "linux-x64": {
           "root": "sbcl-2.6.9-x86-64-linux",
           "sha256": "39fac28407405841003e4c2abfbe0d96abd93b7701e8b61cdd35e713943b46d6",
-          "url": "https://sourceforge.net/projects/sbcl/files/sbcl/2.6.9/sbcl-2.6.9-x86-64-linux-binary.tar.bz2/download"
+          "url": "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.9/sbcl-2.6.9-x86-64-linux-binary.tar.bz2"
         }
       },
       "bin": "bin",

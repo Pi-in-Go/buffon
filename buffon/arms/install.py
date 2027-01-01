@@ -62,7 +62,18 @@ class Cache:
         return path
 
 
+ARCHIVE_SUFFIXES = (".zip", ".tar.gz", ".tgz", ".tar.xz", ".tar.bz2")
+
+
+def is_archive(path):
+    """Whether a cached file is an archive Buffon knows how to unpack; a bare executable (omp) is copied instead."""
+    return os.path.basename(path).lower().endswith(ARCHIVE_SUFFIXES)
+
+
 def unpack(archive, dest):
+    """Unpack a recognised archive or fail hard; a silent no-op would leave the install tree without the files it later runs."""
+    if not is_archive(archive):
+        raise InstallError(f"{os.path.basename(archive)} is not a recognised archive (expected one of {', '.join(ARCHIVE_SUFFIXES)})")
     os.makedirs(dest, exist_ok=True)
     if archive.endswith(".zip"):
         with zipfile.ZipFile(archive) as z:
@@ -70,12 +81,9 @@ def unpack(archive, dest):
         for base, _, files in os.walk(dest):
             for name in files:
                 os.chmod(os.path.join(base, name), os.stat(os.path.join(base, name)).st_mode | 0o111 if name in ("bun",) else os.stat(os.path.join(base, name)).st_mode)
-    elif archive.endswith((".tar.gz", ".tgz", ".tar.xz", ".tar.bz2")):
+    else:
         with tarfile.open(archive) as t:
             t.extractall(dest, filter="data")
-    else:
-        return False
-    return True
 
 
 def tree_size(path):
@@ -270,7 +278,9 @@ class Workspace:
             arm.skip = f"no pinned artifact for {self.platform}"
             return
         path = self.cache.get(art["url"], art["sha256"])
-        if not unpack(path, dest):
+        if is_archive(path):
+            unpack(path, dest)
+        else:
             shutil.copy(path, os.path.join(dest, art["exe"]))  # the release asset is the executable itself
         arm.binary = os.path.join(dest, art["exe"])
         if not os.path.exists(arm.binary):

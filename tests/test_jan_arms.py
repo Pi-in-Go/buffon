@@ -11,7 +11,7 @@ import types
 import unittest
 from unittest import mock
 
-from buffon.arms import manifest, prepare_pig
+from buffon.arms import install, manifest, prepare_pig
 from buffon.arms.install import InstallError
 from buffon.fixtures import benchext
 from buffon.workloads import overhead
@@ -416,8 +416,9 @@ class SdkPorts(unittest.TestCase):
             self.assertIn(f'ext.tool(\n            "bench_tool_{n}",\n            "{TOOL_DESCRIPTION}"', text)
             self.assertIn(f'ext.command("bench-{n}", "Bench command {n}")', text)
             self.assertIn('req.method == pig_sdk.METHOD_TOOL_CALL && req.tool == "bench_tool_' + n + '"', text)
-            self.assertIn('"bench ' + n + ' ok"', text)
-            self.assertIn('"{\\"events\\":${events}}"', text)
+            self.assertIn("bench " + n + " ok", text)
+            self.assertIn('\\"details\\":{\\"events\\":${events}}', text)
+            self.assertIn("pig_sdk.ResponsePayload.ok(", text)
             self.assertEqual(set(re.findall(r'ext\.on\("([^"]+)"\)', text)), set(EVENTS), n)
             self.assertEqual(set(re.findall(r'req\.event == "([^"]+)"', text)), set(EVENTS), n)
             self.assertIn("events = events + 1", text)
@@ -460,6 +461,57 @@ class SdkArms(unittest.TestCase):
         # Bloodlang landed after PiG 0.9.6; the fixture is ready, but no published release can run it yet.
         arms = manifest.load_all()
         self.assertFalse([name for name, arm in arms.items() if any("extensions-blood-pigo" in p for p in arm.extension_spec.get("paths", []))])
+
+    def test_every_runtime_artifact_names_a_recognized_archive(self):
+        for name, spec in manifest.load_runtimes().items():
+            for plat, artifact in spec.get("artifact", {}).items():
+                path = os.path.basename(artifact["url"].split("?")[0])
+                self.assertTrue(install.is_archive(path) or spec.get("archive"), f"runtime {name} {plat}: {path} is not a recognized archive")
+
+    def test_an_unrecognized_archive_is_a_hard_error(self):
+        with tempfile.TemporaryDirectory() as root:
+            bogus = os.path.join(root, "download")
+            with open(bogus, "wb") as f:
+                f.write(b"not an archive\n")
+            with self.assertRaisesRegex(InstallError, "not a recognised archive"):
+                install.unpack(bogus, os.path.join(root, "out"))
+
+    def test_warm_cache_stages_own_extension_paths_inside_the_workspace(self):
+        root = tempfile.mkdtemp()
+        self.addCleanup(lambda: shutil.rmtree(root, ignore_errors=True))
+        ws = types.SimpleNamespace(root=root, work=os.path.join(root, "work"))
+        os.makedirs(ws.work)
+        arm = types.SimpleNamespace(id="x", apis=["openai-completions"], path_dirs=[], install_dir=os.path.join(root, "install"),
+                                    extension_spec={"default": False, "paths": ["fixtures/extensions-py-pigo/bench-ext-*"], "processes": 1})
+        seen = {}
+        def runner(ctx, a):
+            seen["paths"] = list(a.extension_spec["paths"])
+            return {"failure": "stop"}
+        with mock.patch.dict(overhead.RUNNERS, {"rpc-ext10": runner}):
+            with self.assertRaisesRegex(InstallError, "warm-up start failed"):
+                prepare_pig.warm_cache(ws, arm)
+        self.assertEqual(len(seen["paths"]), 10)
+        self.assertTrue(all(p.startswith(os.path.realpath(root) + os.sep) or p.startswith(root + os.sep) for p in seen["paths"]))
+        self.assertTrue(all(os.path.isdir(p) for p in seen["paths"]))
+
+    def test_warm_cache_gives_only_the_untimed_start_a_longer_ready_limit(self):
+        captured = {}
+
+        def runner(ctx, arm):
+            captured["ready_timeout"] = getattr(ctx.opts, "ready_timeout", None)
+            captured["timeout"] = ctx.opts.timeout
+            return {"failure": "stop"}
+
+        root = tempfile.mkdtemp()
+        self.addCleanup(lambda: shutil.rmtree(root, ignore_errors=True))
+        ws = types.SimpleNamespace(work=root)
+        arm = types.SimpleNamespace(id="pig-096-rs", apis=["openai-completions"], path_dirs=[], install_dir=os.path.join(root, "install"))
+        with mock.patch.dict(overhead.RUNNERS, {"rpc-ext10": runner}):
+            with self.assertRaisesRegex(InstallError, "warm-up start failed"):
+                prepare_pig.warm_cache(ws, arm)
+        self.assertEqual(overhead.READY_TIMEOUT_S, 60)
+        self.assertEqual(captured["ready_timeout"], 600)
+        self.assertEqual(captured["timeout"], 600)
 
 
 if __name__ == "__main__":
