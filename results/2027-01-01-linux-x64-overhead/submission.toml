@@ -1,0 +1,4 @@
+operator = "Michael Kinsy"
+hardware = "Shared Linux x86-64, dual Intel Xeon E5-2699 v3, 4 CPUs pinned to each program and a separate mock CPU. SMT siblings not reserved. Network disabled in the container."
+independent = false
+notes = "PiG maintainer run on shared hardware. Provisional, not a ranking. Candidate 57ba1ebc7f is an unreleased source build. Local scripted OpenAI Chat Completions; one warm-up, 12 measured rounds, all A/A copies."

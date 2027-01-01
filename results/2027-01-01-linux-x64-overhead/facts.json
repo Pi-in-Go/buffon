@@ -1,0 +1,94 @@
+{
+ "generated_utc": "2027-01-01T01:37:27Z",
+ "os": "Linux 5.15.0-208-generic",
+ "kernel": "5.15.0-208-generic",
+ "machine": "x86_64",
+ "cpu_model": "Intel(R) Xeon(R) CPU E5-2699 v3 @ 2.30GHz",
+ "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm cpuid_fault epb invpcid_single pti intel_ppin ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm xsaveopt cqm_llc cqm_occup_llc dtherm ida arat pln pts md_clear flush_l1d ibpb_exit_to_user",
+ "logical_cpus": 72,
+ "cpus_allowed": "4-8,40-44",
+ "pinned_cpus": "4-7",
+ "mock_cpus": "8",
+ "memory_gib": 755.7,
+ "smt_active": true,
+ "governors": {
+  "4": "schedutil",
+  "5": "schedutil",
+  "6": "schedutil",
+  "7": "schedutil"
+ },
+ "fixed_clock": false,
+ "mhz": {
+  "4": 1770.388,
+  "5": 1198.37,
+  "6": 1199.655,
+  "7": 1198.978
+ },
+ "turbo_disabled": "0",
+ "boost": null,
+ "cgroup": {
+  "cpu.max": "max 100000",
+  "memory.max": "max",
+  "cpuset.cpus.effective": "4-8,40-44",
+  "cpu.stat": {
+   "usage_usec": 2294772,
+   "user_usec": 2082885,
+   "system_usec": 211886,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0
+  }
+ },
+ "container": "container",
+ "node": null,
+ "pod": null,
+ "load_average": [
+  1.1376953125,
+  1.03076171875,
+  0.73779296875
+ ],
+ "python": "3.12.16",
+ "go": null,
+ "node_js": null,
+ "runner_commit": "de96bab8185d61957fbf239aa50f09ca902db458",
+ "runner_tree": "ffc3892d9b19e9d43918d4377ca5a221f07c86e2",
+ "runner_dirty": false,
+ "runner_diff_sha256": null,
+ "load_before": [
+  1.1376953125,
+  1.03076171875,
+  0.73779296875
+ ],
+ "idle_before": {
+  "4": 0.0,
+  "5": 0.0,
+  "6": 0.0,
+  "7": 0.0,
+  "40": 0.0,
+  "41": 0.0,
+  "42": 0.0,
+  "43": 0.0
+ },
+ "load_after": [
+  1.09326171875,
+  1.09912109375,
+  0.90869140625
+ ],
+ "idle_after": {
+  "4": 0.0,
+  "5": 0.0033,
+  "6": 0.0,
+  "7": 0.0,
+  "40": 0.0,
+  "41": 0.0,
+  "42": 0.0,
+  "43": 0.0
+ },
+ "throttled_usec": 0,
+ "cpumon": {
+  "samples": 388,
+  "pinned_busy_mean": 0.0921563489711889,
+  "pinned_busy_max": 0.33534843869002284,
+  "host_busy_mean": 0.012427439213048893
+ }
+}

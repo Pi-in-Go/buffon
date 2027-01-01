@@ -1,0 +1,7799 @@
+{
+ "trust": {
+  "badge": "Noisy",
+  "host_class": "B",
+  "reasons": [
+   "SMT siblings [40, 41, 42, 43, 44] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time",
+   "governor(s) ['schedutil'] scale the clock",
+   "turbo is on",
+   "other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition",
+   "calibration above the limit: the reference arm varies by 10.0% between identical runs (limit 5%)",
+   "no instruction counters (perf_event_open refused ([Errno 1] Operation not permitted): perf_event_paranoid is 4; instruction counts are unavailable and CPU time is the headline for this run): CPU time is the headline",
+   "the site profile does not claim dedicated hardware",
+   "a pinned CPU scales its clock with load: 4 (schedutil), 5 (schedutil), 6 (schedutil), 7 (schedutil)",
+   "the calibration gate failed (max CV 10.0% > 5%)",
+   "host class B (shared, provisional): SMT siblings [40, 41, 42, 43, 44] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition"
+  ],
+  "headline": "CPU time",
+  "headline_why": "perf_event_open refused ([Errno 1] Operation not permitted): perf_event_paranoid is 4; instruction counts are unavailable and CPU time is the headline for this run",
+  "strict_problems": [
+   "the run is not labelled quiet dedicated hardware",
+   "uncontained: the arms were not run in the container envelope"
+  ],
+  "rounds": 12
+ },
+ "provisional": true,
+ "reasons": [
+  "run 1: the site profile does not claim dedicated hardware",
+  "run 1: a pinned CPU scales its clock with load: 4 (schedutil), 5 (schedutil), 6 (schedutil), 7 (schedutil)",
+  "run 1: the calibration gate failed (max CV 10.0% > 5%)",
+  "run 1: host class B (shared, provisional): SMT siblings [40, 41, 42, 43, 44] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition"
+ ],
+ "reference": "pi-node",
+ "arms": [
+  "blood-jan-ext",
+  "bolt-174",
+  "pi-node",
+  "pig-jan-go-fused",
+  "pig-jan-go-packed",
+  "pig-jan-ts"
+ ],
+ "health": {
+  "notes": 10,
+  "summary": "10 notes: calibration_cv 10.0%, aa_cv_cpu 6.7%, aa_gap_max 42.5%, aa_floor_median 6.0%, aa_floor_max 61.0%, flagged_fraction 100.0%, clock_deviation 27.9%, hardware, calibration_ran, clock_policy",
+  "checks": [
+   {
+    "id": "calibration_cv",
+    "title": "Calibration: CV of the reference's CPU time between identical runs",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.10041664410078643,
+    "usual": 0.02,
+    "status": "note",
+    "meaning": "How much the reference's CPU time varied between identical calibration runs. Lower means a quieter host.",
+    "detail": ""
+   },
+   {
+    "id": "aa_cv_cpu",
+    "title": "A/A CV of CPU metrics, median over arms and cells",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.06727730468787296,
+    "usual": 0.02,
+    "status": "note",
+    "meaning": "How much CPU time varies from round to round for one harness. Lower means a quieter host.",
+    "detail": "overhead/print-ext10 chat wall_ms blood-jan-ext-b: 29.1%; overhead/print-ext10 chat teardown_ms blood-jan-ext: 28.2%; overhead/print-ext10 chat teardown_ms blood-jan-ext-b: 26.6%"
+   },
+   {
+    "id": "aa_gap_max",
+    "title": "A/A gap between a harness and its own copy, largest cell",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.42465041014643234,
+    "usual": 0.05,
+    "status": "note",
+    "meaning": "The largest gap between a harness and its identical copy, and the cell where it happened.",
+    "detail": "overhead/rpc-ext10 chat extensions_ready_ms bolt-174: 42.5%; overhead/rpc-ext10 chat ready_ms bolt-174: 42.0%; overhead/rpc-ext10 chat ready_cpu_ms bolt-174: 40.1%"
+   },
+   {
+    "id": "aa_floor_median",
+    "title": "A/A noise floor, median over scored cells",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.05995748580487498,
+    "usual": 0.03,
+    "status": "note",
+    "meaning": "The smallest difference the identical copies cannot tell from noise, in the usual cell. Smaller differences than this are not resolved.",
+    "detail": "overhead/print-ext10 chat teardown_ms: 61.0%; overhead/print-ext10 chat teardown_ms: 53.1%; overhead/rpc-ext10 chat extensions_ready_ms: 51.4%"
+   },
+   {
+    "id": "aa_floor_max",
+    "title": "A/A noise floor, worst scored cell",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.6104214243882914,
+    "usual": 0.15,
+    "status": "note",
+    "meaning": "The same floor in the noisiest cell. Comparisons in that cell resolve only larger differences.",
+    "detail": "overhead/print-ext10 chat teardown_ms: 61.0%; overhead/print-ext10 chat teardown_ms: 53.1%; overhead/rpc-ext10 chat extensions_ready_ms: 51.4%"
+   },
+   {
+    "id": "flagged_fraction",
+    "title": "Measured samples with at least one host flag",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 1.0,
+    "usual": 0.05,
+    "status": "note",
+    "meaning": "Share of samples where the host showed a disturbance: throttling, foreign CPU, steal, a clock change, swap or a memory event.",
+    "detail": ""
+   },
+   {
+    "id": "clock_deviation",
+    "title": "Effective clock: largest deviation of a sample's mean MHz from the run median",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.2791201237326,
+    "usual": 0.02,
+    "status": "note",
+    "meaning": "How far a sample's mean CPU clock moved from the run median. A moving clock changes CPU time for the same work.",
+    "detail": ""
+   },
+   {
+    "id": "hardware",
+    "title": "Quiet dedicated hardware by the runner's own detection",
+    "kind": "pass",
+    "unit": null,
+    "value": false,
+    "usual": null,
+    "status": "note",
+    "meaning": "On shared hardware other work can disturb the numbers.",
+    "detail": "run 1 not on quiet dedicated hardware: the site profile does not claim dedicated hardware; a pinned CPU scales its clock with load: 4 (schedutil), 5 (schedutil), 6 (schedutil), 7 (schedutil)"
+   },
+   {
+    "id": "calibration_ran",
+    "title": "Calibration ran and the reference stayed within its 5% limit",
+    "kind": "pass",
+    "unit": null,
+    "value": false,
+    "usual": null,
+    "status": "note",
+    "meaning": "Calibration shows the host's noise before the run. Above 5% the run is labelled Noisy.",
+    "detail": "run 1: no calibration, or it failed its CV gate"
+   },
+   {
+    "id": "clock_policy",
+    "title": "The pinned CPUs have a fixed clock policy",
+    "kind": "pass",
+    "unit": null,
+    "value": false,
+    "usual": null,
+    "status": "note",
+    "meaning": "A clock that scales with load changes CPU time for the same work.",
+    "detail": "run 1: a pinned CPU scales its clock with load"
+   },
+   {
+    "id": "aa_significant_fraction",
+    "title": "A/A pairs with a significant gap (paired p < 0.05, before Holm) that is also larger than 1%",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.022727272727272728,
+    "usual": 0.05,
+    "status": "ok",
+    "meaning": "Share of harness and copy pairs that differ by more than 1% and also pass a significance test. A gap under 1% on a steady counter is not counted. About 5% can happen by chance.",
+    "detail": ""
+   },
+   {
+    "id": "aa_gap_median",
+    "title": "A/A gap between a harness and its own copy, median over cells",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.006496101017430034,
+    "usual": 0.01,
+    "status": "ok",
+    "meaning": "The usual gap between a harness and its identical copy. A real difference between two harnesses should be larger than this.",
+    "detail": ""
+   },
+   {
+    "id": "outlier_fraction",
+    "title": "Measured values flagged by the MAD rule",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.009331597222222222,
+    "usual": 0.02,
+    "status": "ok",
+    "meaning": "Share of measured values far from the median of their cell. Outliers are counted and never removed.",
+    "detail": ""
+   },
+   {
+    "id": "throttled_samples",
+    "title": "Measured samples with CFS throttling (arm cgroup, every ancestor, session)",
+    "kind": "threshold",
+    "unit": "count",
+    "value": 0,
+    "usual": 0,
+    "status": "ok",
+    "meaning": "Samples where the kernel held the process back for a CPU quota. Their time then describes the quota, not the harness.",
+    "detail": ""
+   },
+   {
+    "id": "steal_share",
+    "title": "Steal: share of the pinned CPUs' capacity taken by a hypervisor",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.0,
+    "usual": 0.001,
+    "status": "ok",
+    "meaning": "Share of the pinned CPUs' time that a hypervisor took away. It only matters on virtual machines.",
+    "detail": ""
+   },
+   {
+    "id": "foreign_cpu_p95",
+    "title": "Foreign CPU on the pinned CPUs during a sample, p95 over samples, as a share of the sample's CPU time",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.0,
+    "usual": 0.01,
+    "status": "ok",
+    "meaning": "CPU time that other processes used on the pinned cores during a sample, as a share of the sample's own CPU time (95th percentile).",
+    "detail": ""
+   },
+   {
+    "id": "gate_slow_fraction",
+    "title": "Samples that waited more than 1 s for the host to quiet down",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.0,
+    "usual": 0.01,
+    "status": "ok",
+    "meaning": "Share of samples that had to wait for the quiet-host gate. A busy host makes the gate wait.",
+    "detail": ""
+   },
+   {
+    "id": "gate_gave_up",
+    "title": "Samples for which the host never quieted down",
+    "kind": "threshold",
+    "unit": "count",
+    "value": 0,
+    "usual": 0,
+    "status": "ok",
+    "meaning": "Samples that did not start because the host stayed busy. They are not in the numbers.",
+    "detail": ""
+   },
+   {
+    "id": "infra_failed_fraction",
+    "title": "Infrastructure failures (envelope OOM, no process started, runner fault) over measured samples",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.0,
+    "usual": 0.0,
+    "status": "ok",
+    "meaning": "Share of samples that failed because of the host or the runner. They are never charged to a harness.",
+    "detail": ""
+   },
+   {
+    "id": "arm_failed_fraction",
+    "title": "Arm failures over measured samples (a swarm ladder's designed stops are results and not counted)",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.0,
+    "usual": 0.02,
+    "status": "ok",
+    "meaning": "Share of samples where the harness itself failed. A scale sample that stopped because the kernel's limit was reached (stop_cause oom, pids or timeout) is a result and is in neither the failures nor the samples counted; a scale error stop is a failure.",
+    "detail": ""
+   },
+   {
+    "id": "drift",
+    "title": "Drift: median absolute change over the run of an arm's value, over cells",
+    "kind": "threshold",
+    "unit": "fraction",
+    "value": 0.012677325643037385,
+    "usual": 0.02,
+    "status": "ok",
+    "meaning": "How much a harness's value moved from the start of the run to the end. Drift means the host changed during the run.",
+    "detail": ""
+   },
+   {
+    "id": "reference_changepoint",
+    "title": "No change point in the reference arm's per-round series",
+    "kind": "pass",
+    "unit": null,
+    "value": true,
+    "usual": null,
+    "status": "ok",
+    "meaning": "The host's speed did not shift during the run. A shift moves every comparison the same way.",
+    "detail": "no change point in 12 rounds"
+   },
+   {
+    "id": "rounds",
+    "title": "At least 12 measured rounds",
+    "kind": "pass",
+    "unit": null,
+    "value": true,
+    "usual": null,
+    "status": "ok",
+    "meaning": "With fewer rounds the intervals are wide.",
+    "detail": "12 measured rounds"
+   },
+   {
+    "id": "aa_copies",
+    "title": "Every arm has an A/A copy",
+    "kind": "pass",
+    "unit": null,
+    "value": true,
+    "usual": null,
+    "status": "ok",
+    "meaning": "Without a copy there is no noise floor for that harness.",
+    "detail": "every arm has its copy"
+   },
+   {
+    "id": "egress",
+    "title": "No harness connected outside the loopback",
+    "kind": "pass",
+    "unit": null,
+    "value": true,
+    "usual": null,
+    "status": "ok",
+    "meaning": "A harness that talks to the network is not measured alone.",
+    "detail": "no connection outside the loopback"
+   },
+   {
+    "id": "integrity",
+    "title": "Every executable and install tree unchanged during the run",
+    "kind": "pass",
+    "unit": null,
+    "value": true,
+    "usual": null,
+    "status": "ok",
+    "meaning": "A changed executable means the arm is not what the lock names.",
+    "detail": "every executable and install tree unchanged"
+   },
+   {
+    "id": "telemetry",
+    "title": "Telemetry recorded for every measured sample",
+    "kind": "pass",
+    "unit": null,
+    "value": true,
+    "usual": null,
+    "status": "ok",
+    "meaning": "Telemetry is how the other checks see the host.",
+    "detail": "every ok sample has telemetry"
+   },
+   {
+    "id": "cpu_quota",
+    "title": "No CPU quota (cpu.max) on the arm cgroup or any ancestor",
+    "kind": "pass",
+    "unit": null,
+    "value": true,
+    "usual": null,
+    "status": "ok",
+    "meaning": "A quota can throttle a sample.",
+    "detail": "no ancestor of the arm cgroup has a CPU quota"
+   }
+  ],
+  "thresholds_sha256": "bb1caaa044ec28a8b258fb9a98912a3cc5948a3e74bc9d2caec584214f080737"
+ },
+ "noise": {
+  "by_metric": [
+   {
+    "metric": "cpu_ms",
+    "cells": 2,
+    "aa_gap_median": 0.05203670322959114,
+    "aa_gap_max": 0.17496135414611325,
+    "aa_floor_median": 0.14278146257741287,
+    "aa_floor_max": 0.34321084089193643,
+    "cv_median": 0.06727730468787296,
+    "cv_max": 0.22024458419615325,
+    "outliers": 0,
+    "values": 288,
+    "drift_median": 0.029052567773791386,
+    "drift_max": 0.2263028356696792
+   },
+   {
+    "metric": "extensions_ready_cpu_ms",
+    "cells": 1,
+    "aa_gap_median": 0.021397006677002173,
+    "aa_gap_max": 0.4001181662977278,
+    "aa_floor_median": 0.19684537636674787,
+    "aa_floor_max": 0.4789484260489645,
+    "cv_median": 0.11685546408261868,
+    "cv_max": 0.24458172933252603,
+    "outliers": 6,
+    "values": 144,
+    "drift_median": 0.047906421387179834,
+    "drift_max": 0.08430374761109269
+   },
+   {
+    "metric": "extensions_ready_ms",
+    "cells": 1,
+    "aa_gap_median": 0.015112970471845233,
+    "aa_gap_max": 0.42465041014643234,
+    "aa_floor_median": 0.13651056557851493,
+    "aa_floor_max": 0.5136700709597302,
+    "cv_median": 0.11657793568131002,
+    "cv_max": 0.24522507492154283,
+    "outliers": 5,
+    "values": 144,
+    "drift_median": 0.028945481501563435,
+    "drift_max": 0.1161534090016709
+   },
+   {
+    "metric": "extensions_ready_rss_mib",
+    "cells": 1,
+    "aa_gap_median": 0.0029162579774361097,
+    "aa_gap_max": 0.004270310665100863,
+    "aa_floor_median": 0.009539581983222144,
+    "aa_floor_max": 0.02007378472222223,
+    "cv_median": 0.007260603544647257,
+    "cv_max": 0.013974016676028633,
+    "outliers": 2,
+    "values": 144,
+    "drift_median": 0.0037507204589240775,
+    "drift_max": 0.007353671487619091
+   },
+   {
+    "metric": "first_request_cpu_ms",
+    "cells": 1,
+    "aa_gap_median": 0.09588061562327144,
+    "aa_gap_max": 0.1485834723614312,
+    "aa_floor_median": 0.22703531066371413,
+    "aa_floor_max": 0.35045554631536413,
+    "cv_median": 0.139199033010234,
+    "cv_max": 0.2232971745146896,
+    "outliers": 0,
+    "values": 144,
+    "drift_median": 0.06771103691175906,
+    "drift_max": 0.24737961948194567
+   },
+   {
+    "metric": "first_request_ms",
+    "cells": 1,
+    "aa_gap_median": 0.058455954781269415,
+    "aa_gap_max": 0.14801635180732076,
+    "aa_floor_median": 0.26044733342751736,
+    "aa_floor_max": 0.35534176384032623,
+    "cv_median": 0.14813971324748482,
+    "cv_max": 0.23675533497448525,
+    "outliers": 0,
+    "values": 144,
+    "drift_median": 0.07496564754236212,
+    "drift_max": 0.21245793302883795
+   },
+   {
+    "metric": "peak_mem_mib",
+    "cells": 2,
+    "aa_gap_median": 0.0036378457723614255,
+    "aa_gap_max": 0.02345257533026568,
+    "aa_floor_median": 0.016142229408051975,
+    "aa_floor_max": 0.06525376464026765,
+    "cv_median": 0.012636700082134222,
+    "cv_max": 0.0393381159943138,
+    "outliers": 5,
+    "values": 288,
+    "drift_median": 0.011235010369868903,
+    "drift_max": 0.029389585906520185
+   },
+   {
+    "metric": "peak_rss_mib",
+    "cells": 2,
+    "aa_gap_median": 0.004525857219995322,
+    "aa_gap_max": 0.04643778527485609,
+    "aa_floor_median": 0.024218793016922775,
+    "aa_floor_max": 0.1883606131462718,
+    "cv_median": 0.01852926167043353,
+    "cv_max": 0.10440520526200918,
+    "outliers": 4,
+    "values": 288,
+    "drift_median": 0.00917544910419037,
+    "drift_max": 0.04046233324614178
+   },
+   {
+    "metric": "ready_cpu_ms",
+    "cells": 1,
+    "aa_gap_median": 0.02091065352077892,
+    "aa_gap_max": 0.4006452990152245,
+    "aa_floor_median": 0.1968752411644572,
+    "aa_floor_max": 0.47925219353633647,
+    "cv_median": 0.11710343469067408,
+    "cv_max": 0.24504012242420098,
+    "outliers": 6,
+    "values": 144,
+    "drift_median": 0.04686737976083326,
+    "drift_max": 0.08457111588906445
+   },
+   {
+    "metric": "ready_ms",
+    "cells": 1,
+    "aa_gap_median": 0.007629191114488676,
+    "aa_gap_max": 0.4196006666239793,
+    "aa_floor_median": 0.11598786911059808,
+    "aa_floor_max": 0.49634258555267863,
+    "cv_median": 0.1217065772872534,
+    "cv_max": 0.24630039922866218,
+    "outliers": 1,
+    "values": 144,
+    "drift_median": 0.05394216172820471,
+    "drift_max": 0.11821907923490414
+   },
+   {
+    "metric": "ready_rss_mib",
+    "cells": 1,
+    "aa_gap_median": 0.0023957229085990184,
+    "aa_gap_max": 0.004400742625317977,
+    "aa_floor_median": 0.010665915759878762,
+    "aa_floor_max": 0.02007378472222223,
+    "cv_median": 0.0071680411769312865,
+    "cv_max": 0.013406361478302086,
+    "outliers": 3,
+    "values": 144,
+    "drift_median": 0.003698297201454757,
+    "drift_max": 0.005962777051960851
+   },
+   {
+    "metric": "request_bytes",
+    "cells": 2,
+    "aa_gap_median": 0.0,
+    "aa_gap_max": 0.0,
+    "aa_floor_median": 0.0,
+    "aa_floor_max": 0.0,
+    "cv_median": 0.0,
+    "cv_max": 0.0,
+    "outliers": 0,
+    "values": 288,
+    "drift_median": 0.0,
+    "drift_max": 0.0
+   },
+   {
+    "metric": "request_bytes_per_turn",
+    "cells": 2,
+    "aa_gap_median": 0.0,
+    "aa_gap_max": 0.0,
+    "aa_floor_median": 0.0,
+    "aa_floor_max": 0.0,
+    "cv_median": 0.0,
+    "cv_max": 0.0,
+    "outliers": 0,
+    "values": 288,
+    "drift_median": 0.0,
+    "drift_max": 0.0
+   },
+   {
+    "metric": "requests",
+    "cells": 2,
+    "aa_gap_median": 0.0,
+    "aa_gap_max": 0.0,
+    "aa_floor_median": 0.0,
+    "aa_floor_max": 0.0,
+    "cv_median": 0.0,
+    "cv_max": 0.0,
+    "outliers": 0,
+    "values": 288,
+    "drift_median": 0.0,
+    "drift_max": 0.0
+   },
+   {
+    "metric": "side_requests",
+    "cells": 2,
+    "aa_gap_median": NaN,
+    "aa_gap_max": NaN,
+    "aa_floor_median": NaN,
+    "aa_floor_max": NaN,
+    "cv_median": NaN,
+    "cv_max": NaN,
+    "outliers": 0,
+    "values": 288,
+    "drift_median": NaN,
+    "drift_max": NaN
+   },
+   {
+    "metric": "teardown_ms",
+    "cells": 2,
+    "aa_gap_median": 0.06342177415254119,
+    "aa_gap_max": 0.25017354541249737,
+    "aa_floor_median": 0.28678973936977636,
+    "aa_floor_max": 0.6104214243882914,
+    "cv_median": 0.12099981895773,
+    "cv_max": 0.28194553589910126,
+    "outliers": 1,
+    "values": 288,
+    "drift_median": 0.0830484004339242,
+    "drift_max": 0.14432938586274424
+   },
+   {
+    "metric": "turn_cpu_mean_ms",
+    "cells": 1,
+    "aa_gap_median": 0.010826129066675905,
+    "aa_gap_max": 0.038880658288154235,
+    "aa_floor_median": 0.0536573834418862,
+    "aa_floor_max": 0.1294697983860449,
+    "cv_median": 0.03208310951514835,
+    "cv_max": 0.1099507049955807,
+    "outliers": 2,
+    "values": 144,
+    "drift_median": 0.012019096091801861,
+    "drift_max": 0.0718430445860399
+   },
+   {
+    "metric": "turn_cpu_ms",
+    "cells": 1,
+    "aa_gap_median": 0.011068379281603036,
+    "aa_gap_max": 0.0265532732836391,
+    "aa_floor_median": 0.049905605794873686,
+    "aa_floor_max": 0.13494525770619692,
+    "cv_median": 0.04329198387576977,
+    "cv_max": 0.13312056930221702,
+    "outliers": 2,
+    "values": 144,
+    "drift_median": 0.028793342288354524,
+    "drift_max": 0.05988613707157389
+   },
+   {
+    "metric": "turn_extension_cpu_ms",
+    "cells": 1,
+    "aa_gap_median": 0.0009920634920634885,
+    "aa_gap_max": 0.001984126984126977,
+    "aa_floor_median": 0.01142027645033653,
+    "aa_floor_max": 0.012820512820512777,
+    "cv_median": 0.011249163556514499,
+    "cv_max": 0.01869142633982574,
+    "outliers": 0,
+    "values": 144,
+    "drift_median": 0.016486710963455147,
+    "drift_max": 0.026190476190476188
+   },
+   {
+    "metric": "turn_harness_added_ms",
+    "cells": 1,
+    "aa_gap_median": 0.01334342287372492,
+    "aa_gap_max": 0.04741990094262549,
+    "aa_floor_median": 0.07315520342113752,
+    "aa_floor_max": 0.16757486594356186,
+    "cv_median": 0.06955479568270301,
+    "cv_max": 0.15833371802306115,
+    "outliers": 1,
+    "values": 144,
+    "drift_median": 0.029039423664702704,
+    "drift_max": 0.07383146228143624
+   },
+   {
+    "metric": "turn_host_cpu_ms",
+    "cells": 1,
+    "aa_gap_median": 0.004672897196261683,
+    "aa_gap_max": 0.04347826086956519,
+    "aa_floor_median": 0.06398550724637683,
+    "aa_floor_max": 0.19999999999999996,
+    "cv_median": 0.04341955976520714,
+    "cv_max": 0.13402165539697336,
+    "outliers": 4,
+    "values": 144,
+    "drift_median": 0.010024191799892734,
+    "drift_max": 0.03928571428571429
+   },
+   {
+    "metric": "turn_turn_gap_ms",
+    "cells": 1,
+    "aa_gap_median": 0.0077062969594881015,
+    "aa_gap_max": 0.03269182916997737,
+    "aa_floor_median": 0.05605808657087703,
+    "aa_floor_max": 0.1825712071959702,
+    "cv_median": 0.06233787584234095,
+    "cv_max": 0.1305400607906769,
+    "outliers": 1,
+    "values": 144,
+    "drift_median": 0.012216228071693588,
+    "drift_max": 0.09350281984465293
+   },
+   {
+    "metric": "turn_wall_ms",
+    "cells": 1,
+    "aa_gap_median": 0.02039377631294559,
+    "aa_gap_max": 0.04588670232183978,
+    "aa_floor_median": 0.08414185341220976,
+    "aa_floor_max": 0.13898835517041747,
+    "cv_median": 0.060187342808357844,
+    "cv_max": 0.14234532889023307,
+    "outliers": 0,
+    "values": 144,
+    "drift_median": 0.027383160162751437,
+    "drift_max": 0.04709325062208214
+   },
+   {
+    "metric": "wall_ms",
+    "cells": 1,
+    "aa_gap_median": 0.055272584162648186,
+    "aa_gap_max": 0.13703649671012652,
+    "aa_floor_median": 0.23209774450657758,
+    "aa_floor_max": 0.3514642678436344,
+    "cv_median": 0.16384798544963886,
+    "cv_max": 0.29144082310829095,
+    "outliers": 0,
+    "values": 144,
+    "drift_median": 0.054108929205679376,
+    "drift_max": 0.1713397636640822
+   }
+  ],
+  "runs": [
+   {
+    "index": 1,
+    "rounds": 12,
+    "warmup_rounds": 1,
+    "hardware": "provisional",
+    "samples": {
+     "measured": 288,
+     "ok": 288,
+     "failed": 0,
+     "warmup": 24,
+     "with_telemetry": 288,
+     "infra_failed": 0,
+     "arm_failed": 0,
+     "stopped": 0
+    },
+    "failed": [],
+    "flag_counts": {
+     "throttled": 0,
+     "foreign_busy": 0,
+     "steal": 0,
+     "clock_moved": 288,
+     "gate_waited": 0,
+     "swap": 0,
+     "thermal": 0,
+     "memory_events": 0
+    },
+    "flagged_samples": 288,
+    "flagged_rounds": [
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      1
+     ],
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      2
+     ],
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      3
+     ],
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      4
+     ],
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      5
+     ],
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      6
+     ],
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      7
+     ],
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      8
+     ],
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      9
+     ],
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      10
+     ],
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      11
+     ],
+     [
+      "overhead/print-ext10",
+      "openai-completions",
+      12
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      1
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      2
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      3
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      4
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      5
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      6
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      7
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      8
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      9
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      10
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      11
+     ],
+     [
+      "overhead/rpc-ext10",
+      "openai-completions",
+      12
+     ]
+    ],
+    "flagged": [
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 1,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 2,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 3,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 4,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 5,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 6,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 7,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 8,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 9,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 10,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 11,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/print-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-ts-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-packed-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pig-jan-go-fused-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "bolt-174-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "blood-jan-ext-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     },
+     {
+      "arm": "pi-node-b",
+      "scenario": "overhead/rpc-ext10",
+      "api": "openai-completions",
+      "round": 12,
+      "flags": [
+       "clock_moved"
+      ]
+     }
+    ],
+    "throttled_samples": 0,
+    "throttled_us_total": 0,
+    "throttle_events": [],
+    "facts_throttled_us": 0,
+    "gate": {
+     "passed": 288,
+     "waited": 0,
+     "gave_up": 0,
+     "disabled": 0,
+     "waited_ms_total": 0,
+     "waited_ms_max": 0,
+     "slow": 0
+    },
+    "sources": [
+     "cgroup_throttle",
+     "cpufreq",
+     "loadavg",
+     "meminfo",
+     "pressure",
+     "proc_stat",
+     "schedstat",
+     "vmstat"
+    ],
+    "steal_share": 0.0,
+    "foreign_p95": 0.0,
+    "clock_deviation": 0.2791201237326,
+    "clock_median_mhz": 1454.75,
+    "cpu_quota_limited": [],
+    "fixed_clock": false,
+    "collector_cpu_ms_median": 18.570999999999998,
+    "collector_cpu_ms_max": 59.291999999999994,
+    "calibration": {
+     "metric": "cpu_ms",
+     "max_cv": 0.10041664410078643,
+     "gate": 0.05,
+     "passed": false,
+     "runs": 12,
+     "arm": "pi-node"
+    },
+    "host": {
+     "load_before": [
+      1.00146484375,
+      1.06884765625,
+      0.91064453125
+     ],
+     "load_after": [
+      1.44287109375,
+      1.74169921875,
+      1.435546875
+     ],
+     "idle_before": {
+      "4": 0.0033,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0033,
+      "40": 0.0067,
+      "41": 0.0,
+      "42": 0.0,
+      "43": 0.0033
+     },
+     "idle_after": {
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "40": 0.0033,
+      "41": 0.0,
+      "42": 0.0,
+      "43": 0.0
+     },
+     "cpumon": {
+      "samples": 592,
+      "pinned_busy_mean": 0.1846069671172592,
+      "pinned_busy_max": 0.3827812678469446,
+      "host_busy_mean": 0.0240795386036735
+     }
+    }
+   }
+  ],
+  "discarded": [
+   [
+    "warm-up round (kept in the raw data, excluded from the statistics by rule)",
+    24,
+    1
+   ]
+  ],
+  "dropped": [],
+  "sensitivity": null
+ },
+ "cells": [
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#cpu_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#cpu_ms",
+   "scenario": "overhead/print-ext10",
+   "api": "openai-completions",
+   "metric": "cpu_ms",
+   "kind": "CPU",
+   "unit": "ms of CPU time",
+   "mde": 0.08931381280307044,
+   "aa": {
+    "blood-jan-ext": 0.19798791402258312,
+    "bolt-174": 0.2950628976925911,
+    "pi-node": 0.08099534943492058,
+    "pig-jan-go-fused": 0.24770975207344226,
+    "pig-jan-go-packed": 0.19017342559930406,
+    "pig-jan-ts": 0.1803382707638337
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.04161912779320051,
+     "ci": [
+      0.03691689962470409,
+      0.04808905758507416
+     ],
+     "floor": 0.19798791402258312,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 63.066878999999986,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.03740741705982229,
+      "high": 0.04713556016473028,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.08936927921435682,
+     "ci": [
+      0.08155697666011202,
+      0.11492777829253834
+     ],
+     "floor": 0.2950628976925911,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 135.4243065,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.08219823678580108,
+      "high": 0.11062460237470668,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.06955662755589723,
+     "ci": [
+      0.0655702680585537,
+      0.08338936620437666
+     ],
+     "floor": 0.24770975207344226,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 105.401522,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.06638575068690318,
+      "high": 0.08136447696397316,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.12828669865437164,
+     "ci": [
+      0.12322385767088241,
+      0.14163058678878393
+     ],
+     "floor": 0.19017342559930406,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 194.39719499999995,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.12379990285923091,
+      "high": 0.13928403293734504,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.5554360400259233,
+     "ci": [
+      0.5120119225392967,
+      0.605723225147381
+     ],
+     "floor": 0.1803382707638337,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 841.6711109999999,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.5197103585477809,
+      "high": 0.5976516494844142,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#first_request_cpu_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#first_request_cpu_ms",
+   "scenario": "overhead/print-ext10",
+   "api": "openai-completions",
+   "metric": "first_request_cpu_ms",
+   "kind": "CPU",
+   "unit": "ms of CPU time",
+   "mde": 0.0860729489356635,
+   "aa": {
+    "blood-jan-ext": 0.19255176911318164,
+    "bolt-174": 0.3004419772447717,
+    "pi-node": 0.08532645045822185,
+    "pig-jan-go-fused": 0.21650666181910266,
+    "pig-jan-go-packed": 0.2408717312877578,
+    "pig-jan-ts": 0.19073118287939667
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.039017601107351016,
+     "ci": [
+      0.0353205668317249,
+      0.045070541662301934
+     ],
+     "floor": 0.19255176911318164,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 56.834578500000006,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.035560078532993186,
+      "high": 0.04427980249653391,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.0895553711640145,
+     "ci": [
+      0.08168214818076998,
+      0.11491351583586208
+     ],
+     "floor": 0.3004419772447717,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 130.44989000000004,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.08220229920623004,
+      "high": 0.1109091992204172,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.06142430899140914,
+     "ci": [
+      0.05711170989887022,
+      0.0710588174623243
+     ],
+     "floor": 0.21650666181910266,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 89.473074,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.05793679310438412,
+      "high": 0.0697763427885764,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.11152222553230688,
+     "ci": [
+      0.10582836221198996,
+      0.12400820673052805
+     ],
+     "floor": 0.2408717312877578,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 162.4476775,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.10665647251742419,
+      "high": 0.12214127681719113,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.5287895933382799,
+     "ci": [
+      0.48604206382882287,
+      0.580920232629503
+     ],
+     "floor": 0.19073118287939667,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 770.2558025000001,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.49401350627310925,
+      "high": 0.5729708705475375,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#first_request_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#first_request_ms",
+   "scenario": "overhead/print-ext10",
+   "api": "openai-completions",
+   "metric": "first_request_ms",
+   "kind": "wall",
+   "unit": "ms",
+   "mde": 0.12999700248581117,
+   "aa": {
+    "blood-jan-ext": 0.2024893748156562,
+    "bolt-174": 0.3040536467648822,
+    "pi-node": 0.13390458915443743,
+    "pig-jan-go-fused": 0.2579654889363222,
+    "pig-jan-go-packed": 0.2291834900756125,
+    "pig-jan-ts": 0.23374467779286054
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.05295161928997235,
+     "ci": [
+      0.04732264960757113,
+      0.06405444471709107
+     ],
+     "floor": 0.2024893748156562,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 53.9091085,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.04753371157042979,
+      "high": 0.06326508555140598,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.12094676196772709,
+     "ci": [
+      0.1105520673539278,
+      0.16371314220713035
+     ],
+     "floor": 0.3040536467648822,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 123.1337625,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.11161708928591321,
+      "high": 0.15489535074308458,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.07159117843474665,
+     "ci": [
+      0.06604913512431525,
+      0.08674632895048875
+     ],
+     "floor": 0.2579654889363222,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 72.8857145,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.06689903665203131,
+      "high": 0.08373385211161152,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.1318561835912721,
+     "ci": [
+      0.11525514866915225,
+      0.15415430634613037
+     ],
+     "floor": 0.2291834900756125,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 134.240452,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.11911260026058594,
+      "high": 0.1509564634449524,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.5478166404753585,
+     "ci": [
+      0.49913886109276256,
+      0.6384009227080354
+     ],
+     "floor": 0.23374467779286054,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 557.7224475,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.5037505686097276,
+      "high": 0.6256821192266028,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#peak_mem_mib",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#peak_mem_mib",
+   "scenario": "overhead/print-ext10",
+   "api": "openai-completions",
+   "metric": "peak_mem_mib",
+   "kind": "memory",
+   "unit": "MiB",
+   "mde": 0.007231460065695771,
+   "aa": {
+    "blood-jan-ext": 0.016285984760168376,
+    "bolt-174": 0.011771680767620932,
+    "pi-node": 0.015536895481191356,
+    "pig-jan-go-fused": 0.04635894049299109,
+    "pig-jan-go-packed": 0.03539963992253139,
+    "pig-jan-ts": 0.008416975107404799
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.12012801036037157,
+     "ci": [
+      0.11821252273317745,
+      0.12090661196307508
+     ],
+     "floor": 0.016285984760168376,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 18.841796875,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.11853956281170136,
+      "high": 0.12079403597428263,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.3428759993026673,
+     "ci": [
+      0.33864945726083623,
+      0.3454563645914105
+     ],
+     "floor": 0.015536895481191356,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 53.779296875,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.33937920254075377,
+      "high": 0.3451704900808045,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.3232137075685503,
+     "ci": [
+      0.3174344138664293,
+      0.3273212592925211
+     ],
+     "floor": 0.04635894049299109,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 50.6953125,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.3188319796264016,
+      "high": 0.32639824377588184,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.38310960575797576,
+     "ci": [
+      0.3755524282151939,
+      0.39369585899554355
+     ],
+     "floor": 0.03539963992253139,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 60.08984375,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.3763029325982353,
+      "high": 0.39228960041812366,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 1.0592981844444997,
+     "ci": [
+      1.0496211558460853,
+      1.0670561595336094
+     ],
+     "floor": 0.015536895481191356,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 166.1484375,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.0508604300915982,
+      "high": 1.0652536051715564,
+      "p": 0.96825,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#peak_rss_mib",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#peak_rss_mib",
+   "scenario": "overhead/print-ext10",
+   "api": "openai-completions",
+   "metric": "peak_rss_mib",
+   "kind": "memory",
+   "unit": "MiB",
+   "mde": 0.0071864170232804545,
+   "aa": {
+    "blood-jan-ext": 0.17257472129898038,
+    "bolt-174": 0.026774767093229568,
+    "pi-node": 0.017216517528763756,
+    "pig-jan-go-fused": 0.07642434153165172,
+    "pig-jan-go-packed": 0.10137623593056598,
+    "pig-jan-ts": 0.007953804061013538
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.1126976473933415,
+     "ci": [
+      0.09548005835373241,
+      0.11769066356976068
+     ],
+     "floor": 0.17257472129898038,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 17.8046875,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.09578913532626165,
+      "high": 0.11711800751136588,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.3300448763119831,
+     "ci": [
+      0.3278704660662434,
+      0.3348128893030556
+     ],
+     "floor": 0.026774767093229568,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 52.142578125,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.32842582106455265,
+      "high": 0.33429459570802594,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.31147622049969714,
+     "ci": [
+      0.30486483824905214,
+      0.3226159393261221
+     ],
+     "floor": 0.07642434153165172,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 49.208984375,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.30774326512586486,
+      "high": 0.3202161066191924,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.37809838173299215,
+     "ci": [
+      0.3595791764022302,
+      0.39325280716232774
+     ],
+     "floor": 0.10137623593056598,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 59.734375,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.3617709516519334,
+      "high": 0.3903831185678457,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 1.052615312341604,
+     "ci": [
+      1.044555670052505,
+      1.0646585140170555
+     ],
+     "floor": 0.017216517528763756,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 166.298828125,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.0459343935157241,
+      "high": 1.0633821174542881,
+      "p": 0.8175,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#request_bytes",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#request_bytes",
+   "scenario": "overhead/print-ext10",
+   "api": "openai-completions",
+   "metric": "request_bytes",
+   "kind": "wire",
+   "unit": "bytes",
+   "mde": 0.0,
+   "aa": {
+    "blood-jan-ext": 0.0,
+    "bolt-174": 0.0,
+    "pi-node": 0.0,
+    "pig-jan-go-fused": 0.0,
+    "pig-jan-go-packed": 0.0,
+    "pig-jan-ts": 0.0
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 1.2780020181634713,
+     "ci": [
+      1.2780020181634713,
+      1.2780020181634713
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 10132.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "bolt-174": {
+     "ratio": 1.2578203834510595,
+     "ci": [
+      1.2578203834510595,
+      1.2578203834510595
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 9972.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-go-fused": {
+     "ratio": 1.0280020181634713,
+     "ci": [
+      1.0280020181634713,
+      1.0280020181634713
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 8150.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.991422805247225,
+     "ci": [
+      0.991422805247225,
+      0.991422805247225
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 7860.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-ts": {
+     "ratio": 0.990539858728557,
+     "ci": [
+      0.990539858728557,
+      0.990539858728557
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 7853.0,
+     "not_compared": null,
+     "equivalence": null
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#request_bytes_per_turn",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#request_bytes_per_turn",
+   "scenario": "overhead/print-ext10",
+   "api": "openai-completions",
+   "metric": "request_bytes_per_turn",
+   "kind": "wire",
+   "unit": "bytes per turn",
+   "mde": 0.0,
+   "aa": {
+    "blood-jan-ext": 0.0,
+    "bolt-174": 0.0,
+    "pi-node": 0.0,
+    "pig-jan-go-fused": 0.0,
+    "pig-jan-go-packed": 0.0,
+    "pig-jan-ts": 0.0
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 1.2780020181634713,
+     "ci": [
+      1.2780020181634713,
+      1.2780020181634713
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 10132.0,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.0,
+      "low": 1.2780020181634713,
+      "high": 1.2780020181634713,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 1.2578203834510595,
+     "ci": [
+      1.2578203834510595,
+      1.2578203834510595
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 9972.0,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.0,
+      "low": 1.2578203834510595,
+      "high": 1.2578203834510595,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 1.0280020181634713,
+     "ci": [
+      1.0280020181634713,
+      1.0280020181634713
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 8150.0,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.0,
+      "low": 1.0280020181634713,
+      "high": 1.0280020181634713,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.991422805247225,
+     "ci": [
+      0.991422805247225,
+      0.991422805247225
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 7860.0,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.0,
+      "low": 0.991422805247225,
+      "high": 0.991422805247225,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.990539858728557,
+     "ci": [
+      0.990539858728557,
+      0.990539858728557
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 7853.0,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.0,
+      "low": 0.990539858728557,
+      "high": 0.990539858728557,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#requests",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#requests",
+   "scenario": "overhead/print-ext10",
+   "api": "openai-completions",
+   "metric": "requests",
+   "kind": "wire",
+   "unit": "count",
+   "mde": 0.0,
+   "aa": {
+    "blood-jan-ext": 0.0,
+    "bolt-174": 0.0,
+    "pi-node": 0.0,
+    "pig-jan-go-fused": 0.0,
+    "pig-jan-go-packed": 0.0,
+    "pig-jan-ts": 0.0
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "floor": 0.0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 1.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "bolt-174": {
+     "ratio": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "floor": 0.0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 1.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-go-fused": {
+     "ratio": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "floor": 0.0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 1.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-go-packed": {
+     "ratio": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "floor": 0.0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 1.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-ts": {
+     "ratio": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "floor": 0.0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 1.0,
+     "not_compared": null,
+     "equivalence": null
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#side_requests",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#side_requests",
+   "scenario": "overhead/print-ext10",
+   "api": "openai-completions",
+   "metric": "side_requests",
+   "kind": "wire",
+   "unit": "count",
+   "mde": null,
+   "aa": {
+    "blood-jan-ext": null,
+    "bolt-174": null,
+    "pi-node": null,
+    "pig-jan-go-fused": null,
+    "pig-jan-go-packed": null,
+    "pig-jan-ts": null
+   },
+   "comparisons": {}
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#teardown_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#teardown_ms",
+   "scenario": "overhead/print-ext10",
+   "api": "openai-completions",
+   "metric": "teardown_ms",
+   "kind": "wall",
+   "unit": "ms",
+   "mde": 0.3044334086684579,
+   "aa": {
+    "blood-jan-ext": 0.4764958990231392,
+    "bolt-174": 0.3001735465370851,
+    "pi-node": 0.35724831750621766,
+    "pig-jan-go-fused": 0.4258246774331697,
+    "pig-jan-go-packed": 0.14732083405636193,
+    "pig-jan-ts": 0.14721051012199987
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.11397139173898548,
+     "ci": [
+      0.08637461045526587,
+      0.16054071602387782
+     ],
+     "floor": 0.4764958990231392,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 5.520666,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.08731637502236919,
+      "high": 0.14932849993707628,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.09139749756242642,
+     "ci": [
+      0.07965317358240016,
+      0.11917307832548873
+     ],
+     "floor": 0.35724831750621766,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 4.427208,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.08054320752783897,
+      "high": 0.11289417678003777,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.30181356465688775,
+     "ci": [
+      0.27513812454505504,
+      0.37904994846499923
+     ],
+     "floor": 0.4258246774331697,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 14.6195625,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.28546581440525964,
+      "high": 0.36451210656729555,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.45855107130970707,
+     "ci": [
+      0.4139863852850812,
+      0.5834895094386474
+     ],
+     "floor": 0.35724831750621766,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 22.2117785,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.4228777443758394,
+      "high": 0.5465691049148352,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.889274832090278,
+     "ci": [
+      0.8488247429048489,
+      1.0500337802119482
+     ],
+     "floor": 0.35724831750621766,
+     "p": 0.42724609375,
+     "p_holm": 0.42724609375,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 43.0756285,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.8524209077902436,
+      "high": 0.9992879280784964,
+      "p": 0.915,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#wall_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/print-ext10@openai-completions#wall_ms",
+   "scenario": "overhead/print-ext10",
+   "api": "openai-completions",
+   "metric": "wall_ms",
+   "kind": "wall",
+   "unit": "ms",
+   "mde": 0.13440162313112655,
+   "aa": {
+    "blood-jan-ext": 0.20956203368066886,
+    "bolt-174": 0.30118864749741875,
+    "pi-node": 0.12838654020364343,
+    "pig-jan-go-fused": 0.2858561383293589,
+    "pig-jan-go-packed": 0.16482222661006835,
+    "pig-jan-ts": 0.20787365373820885
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.05789009650880904,
+     "ci": [
+      0.05065158136148116,
+      0.06904736015742934
+     ],
+     "floor": 0.20956203368066886,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 61.899936999999994,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.05088657206883085,
+      "high": 0.06710686203856743,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.12078101258416667,
+     "ci": [
+      0.11033135458287728,
+      0.1623833743119148
+     ],
+     "floor": 0.30118864749741875,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 129.1470825,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.11142510350177585,
+      "high": 0.153767222637247,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.08344797774082935,
+     "ci": [
+      0.0774033833190411,
+      0.10923287737918495
+     ],
+     "floor": 0.2858561383293589,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 89.2281215,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.07819094450683851,
+      "high": 0.10493147740040457,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.1498731111855636,
+     "ci": [
+      0.13667660178710175,
+      0.17654505318598462
+     ],
+     "floor": 0.16482222661006835,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 160.25428699999998,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.13851755178028674,
+      "high": 0.17383396818848743,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.5667033699916025,
+     "ci": [
+      0.5178027307967109,
+      0.6578040756518331
+     ],
+     "floor": 0.20787365373820885,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 605.956891,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.5272579389828412,
+      "high": 0.6481869905783327,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#cpu_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#cpu_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "cpu_ms",
+   "kind": "CPU",
+   "unit": "ms of CPU time",
+   "mde": 0.07464749867908305,
+   "aa": {
+    "blood-jan-ext": 0.0781070553150866,
+    "bolt-174": 0.24019107987753288,
+    "pi-node": 0.0842864685347258,
+    "pig-jan-go-fused": 0.05985107988032194,
+    "pig-jan-go-packed": 0.01662707332995945,
+    "pig-jan-ts": 0.018522280556664578
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.27193198430333215,
+     "ci": [
+      0.2542510970922069,
+      0.28993463705323
+     ],
+     "floor": 0.0842864685347258,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 598.212509,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.25485233311621003,
+      "high": 0.28530768078475716,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.11308335144209286,
+     "ci": [
+      0.10314119515158958,
+      0.14143031850809246
+     ],
+     "floor": 0.24019107987753288,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 248.7676305,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.10488637820334945,
+      "high": 0.13907825148294847,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.5335903594157753,
+     "ci": [
+      0.5054330996123145,
+      0.5550963116160925
+     ],
+     "floor": 0.0842864685347258,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 1173.8245080000002,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.5095894140120265,
+      "high": 0.551070293426662,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 1.7938130729996962,
+     "ci": [
+      1.7244958763489742,
+      1.8653485014054856
+     ],
+     "floor": 0.0842864685347258,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 3946.1390385000004,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.7288205777286445,
+      "high": 1.8597479813595497,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 2.1006956289275402,
+     "ci": [
+      2.0181593479734192,
+      2.1895092213654848
+     ],
+     "floor": 0.0842864685347258,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 4621.237939499999,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 2.0205381055599245,
+      "high": 2.186597158104688,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#extensions_ready_cpu_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#extensions_ready_cpu_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "extensions_ready_cpu_ms",
+   "kind": "CPU",
+   "unit": "ms of CPU time",
+   "mde": 0.08209811648669642,
+   "aa": {
+    "blood-jan-ext": 0.3414715738701021,
+    "bolt-174": 0.39133131229507956,
+    "pi-node": 0.07028685770464732,
+    "pig-jan-go-fused": 0.21257661225519786,
+    "pig-jan-go-packed": 0.14568340550625627,
+    "pig-jan-ts": 0.10414899623729063
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.039183198061069256,
+     "ci": [
+      0.03755436096724046,
+      0.05874402649505947
+     ],
+     "floor": 0.3414715738701021,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 53.72764050000001,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.03778430228239648,
+      "high": 0.05800623883817608,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.08878559310923614,
+     "ci": [
+      0.0837854898753861,
+      0.1339840357639412
+     ],
+     "floor": 0.39133131229507956,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 121.74198800000002,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.08483599755685596,
+      "high": 0.13298223706982973,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.056160551675815476,
+     "ci": [
+      0.05288390570544086,
+      0.05860102845092028
+     ],
+     "floor": 0.21257661225519786,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 77.0068315,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.053383136737477375,
+      "high": 0.0579641297150334,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.10658100064039593,
+     "ci": [
+      0.1028202161847664,
+      0.12052693517787269
+     ],
+     "floor": 0.14568340550625627,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 146.142887,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.10441243433964634,
+      "high": 0.11953010294872382,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.5803268687345586,
+     "ci": [
+      0.5589777908908683,
+      0.6008057274957465
+     ],
+     "floor": 0.10414899623729063,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 795.7388605000001,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.5624918611826792,
+      "high": 0.5984387335739021,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#extensions_ready_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#extensions_ready_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "extensions_ready_ms",
+   "kind": "wall",
+   "unit": "ms",
+   "mde": 0.11370845655718445,
+   "aa": {
+    "blood-jan-ext": 0.3092231383684723,
+    "bolt-174": 0.41453721248265396,
+    "pi-node": 0.09999062063665601,
+    "pig-jan-go-fused": 0.07512992326066999,
+    "pig-jan-go-packed": 0.14810831932623786,
+    "pig-jan-ts": 0.10740279608494213
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.06186140941223487,
+     "ci": [
+      0.05785954664573715,
+      0.08787640063409059
+     ],
+     "floor": 0.3092231383684723,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 58.709075,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.059597919321413756,
+      "high": 0.08654429962944057,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.12344848006690697,
+     "ci": [
+      0.11575721601974186,
+      0.18874534348303226
+     ],
+     "floor": 0.41453721248265396,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 117.157791,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.11694719767867312,
+      "high": 0.18758265912850478,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.09511427797064219,
+     "ci": [
+      0.09240576785737876,
+      0.10068017196694146
+     ],
+     "floor": 0.09999062063665601,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 90.26744350000001,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.09336321855372269,
+      "high": 0.09937741905209634,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.14733577301569517,
+     "ci": [
+      0.13462318620544167,
+      0.16031256912796452
+     ],
+     "floor": 0.14810831932623786,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 139.827835,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.13524182903645515,
+      "high": 0.15891364740619215,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.6843560051821669,
+     "ci": [
+      0.6574737980660432,
+      0.7198397168032624
+     ],
+     "floor": 0.10740279608494213,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 649.482584,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.6613034527186288,
+      "high": 0.7139474527614854,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#extensions_ready_rss_mib",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#extensions_ready_rss_mib",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "extensions_ready_rss_mib",
+   "kind": "memory",
+   "unit": "MiB",
+   "mde": 0.009122884380842597,
+   "aa": {
+    "blood-jan-ext": 0.01987496264287841,
+    "bolt-174": 0.004279633646101932,
+    "pi-node": 0.01153067347424259,
+    "pig-jan-go-fused": 0.006442302153981886,
+    "pig-jan-go-packed": 0.011595491776579942,
+    "pig-jan-ts": 0.0074539065116606285
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.11913058961184311,
+     "ci": [
+      0.11764855288724077,
+      0.12056418432421312
+     ],
+     "floor": 0.01987496264287841,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 18.294921875,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.11802411354733683,
+      "high": 0.12026846327916067,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.3416848959658137,
+     "ci": [
+      0.34049473376615125,
+      0.34542789549475417
+     ],
+     "floor": 0.01153067347424259,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 52.47265625,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.34060070132642173,
+      "high": 0.34471317670569546,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.3298188940326601,
+     "ci": [
+      0.32923807950806133,
+      0.33341904957827606
+     ],
+     "floor": 0.01153067347424259,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 50.650390625,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.32928284829092386,
+      "high": 0.3325447438798601,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.38198860456834716,
+     "ci": [
+      0.37871110658450885,
+      0.38637258763292637
+     ],
+     "floor": 0.011595491776579942,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 58.662109375,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.3791068743149899,
+      "high": 0.3855173832544744,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 1.1097573383527497,
+     "ci": [
+      1.1017799743358447,
+      1.1198022085009351
+     ],
+     "floor": 0.01153067347424259,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 170.42578125,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.1018702037912282,
+      "high": 1.1170468875386907,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#peak_mem_mib",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#peak_mem_mib",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "peak_mem_mib",
+   "kind": "memory",
+   "unit": "MiB",
+   "mde": 0.03556572657673323,
+   "aa": {
+    "blood-jan-ext": 0.02107745577824584,
+    "bolt-174": 0.006794968055952953,
+    "pi-node": 0.032699132864819014,
+    "pig-jan-go-fused": 0.06321304743554262,
+    "pig-jan-go-packed": 0.015740598745392843,
+    "pig-jan-ts": 0.014319261287422702
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.0954573959394842,
+     "ci": [
+      0.09445559089796918,
+      0.09645031227765041
+     ],
+     "floor": 0.032699132864819014,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 19.02734375,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.09469745082904238,
+      "high": 0.09626468083420808,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.29509289017794155,
+     "ci": [
+      0.2931986281962344,
+      0.29848883959517536
+     ],
+     "floor": 0.032699132864819014,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 58.8203125,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.2935503727515218,
+      "high": 0.29796975900159217,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.4620894410911656,
+     "ci": [
+      0.44706527701590787,
+      0.47555927860451364
+     ],
+     "floor": 0.06321304743554262,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 92.107421875,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.44842256261114766,
+      "high": 0.47274071154035674,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.4179568080269656,
+     "ci": [
+      0.4147777277972267,
+      0.4237893635708717
+     ],
+     "floor": 0.032699132864819014,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 83.310546875,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.415492263723268,
+      "high": 0.4223326929551801,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 1.422954064435212,
+     "ci": [
+      1.411695620259359,
+      1.4401378463488543
+     ],
+     "floor": 0.032699132864819014,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 283.634765625,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.4148619461794407,
+      "high": 1.4368554539084781,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#peak_rss_mib",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#peak_rss_mib",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "peak_rss_mib",
+   "kind": "memory",
+   "unit": "MiB",
+   "mde": 0.03556572657673323,
+   "aa": {
+    "blood-jan-ext": 0.02107745577824584,
+    "bolt-174": 0.006779686985378769,
+    "pi-node": 0.032699132864819014,
+    "pig-jan-go-fused": 0.06389394049986691,
+    "pig-jan-go-packed": 0.012408689792002745,
+    "pig-jan-ts": 0.014652726158211121
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.0954573959394842,
+     "ci": [
+      0.09445559089796918,
+      0.09645031227765041
+     ],
+     "floor": 0.032699132864819014,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 19.02734375,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.09469745082904238,
+      "high": 0.09626468083420808,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.29509289017794155,
+     "ci": [
+      0.29335495910969545,
+      0.29889714601944817
+     ],
+     "floor": 0.032699132864819014,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 58.8203125,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.293697282099344,
+      "high": 0.29832397818009326,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.4620894410911656,
+     "ci": [
+      0.44706527701590787,
+      0.47555927860451364
+     ],
+     "floor": 0.06389394049986691,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 92.107421875,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.44842256261114766,
+      "high": 0.47274071154035674,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.4234831857019675,
+     "ci": [
+      0.42099142603725237,
+      0.4293942480996787
+     ],
+     "floor": 0.032699132864819014,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 84.412109375,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.4216979017435118,
+      "high": 0.42813156881901887,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 1.4378576467821589,
+     "ci": [
+      1.4274235380474676,
+      1.4583193044304925
+     ],
+     "floor": 0.032699132864819014,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 286.60546875,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.4288415246225965,
+      "high": 1.4548361310951239,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#ready_cpu_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#ready_cpu_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "ready_cpu_ms",
+   "kind": "CPU",
+   "unit": "ms of CPU time",
+   "mde": 0.08207145044997899,
+   "aa": {
+    "blood-jan-ext": 0.3431496784736095,
+    "bolt-174": 0.3915366854441679,
+    "pi-node": 0.07043588013660362,
+    "pig-jan-go-fused": 0.21395932876925117,
+    "pig-jan-go-packed": 0.14425462022740923,
+    "pig-jan-ts": 0.1042354640352864
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.03911245887759442,
+     "ci": [
+      0.03748048792161065,
+      0.05871697754069716
+     ],
+     "floor": 0.3431496784736095,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 53.555497500000016,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.037656340254538526,
+      "high": 0.057989843842749265,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.08877777449236825,
+     "ci": [
+      0.08384730857085648,
+      0.13391231911889898
+     ],
+     "floor": 0.3915366854441679,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 121.5607,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.08483814882099247,
+      "high": 0.13291365417482306,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.05602194476669909,
+     "ci": [
+      0.05275552807403422,
+      0.05848921368069926
+     ],
+     "floor": 0.21395932876925117,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 76.70914099999999,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.053282446809402285,
+      "high": 0.057799836836900584,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.10635242782417534,
+     "ci": [
+      0.10261727088798765,
+      0.12033942964923502
+     ],
+     "floor": 0.14425462022740923,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 145.625137,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.10427032643921993,
+      "high": 0.11917399255408563,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.5796642006954785,
+     "ci": [
+      0.5586011344132662,
+      0.5995791643050984
+     ],
+     "floor": 0.1042354640352864,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 793.7165175,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.5625835955089867,
+      "high": 0.5978532931837777,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#ready_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#ready_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "ready_ms",
+   "kind": "wall",
+   "unit": "ms",
+   "mde": 0.11418773804901128,
+   "aa": {
+    "blood-jan-ext": 0.32345684424284116,
+    "bolt-174": 0.40302385437343696,
+    "pi-node": 0.10041827472259002,
+    "pig-jan-go-fused": 0.07724844812492739,
+    "pig-jan-go-packed": 0.11022202553511701,
+    "pig-jan-ts": 0.10925772985326801
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.05764810046832643,
+     "ci": [
+      0.05358269954230011,
+      0.08199856363678776
+     ],
+     "floor": 0.32345684424284116,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 54.4086545,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.05493203199687264,
+      "high": 0.0806206259281643,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.12109273734751053,
+     "ci": [
+      0.1145470423131755,
+      0.18638446064924977
+     ],
+     "floor": 0.40302385437343696,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 114.288118,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.1156478311769137,
+      "high": 0.18532578269565386,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.0931090407373203,
+     "ci": [
+      0.09048576323925228,
+      0.0984880711905725
+     ],
+     "floor": 0.10041827472259002,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 87.87692200000001,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.09132772452395778,
+      "high": 0.09727481284030749,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.12681888009518882,
+     "ci": [
+      0.11478246632207453,
+      0.14005458605119636
+     ],
+     "floor": 0.11022202553511701,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 119.692489,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.117153233061,
+      "high": 0.13779160927745507,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.6586484148924018,
+     "ci": [
+      0.6271339690639919,
+      0.6958415207425154
+     ],
+     "floor": 0.10925772985326801,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 621.6366845,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.6312841575139789,
+      "high": 0.6922968595483107,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#ready_rss_mib",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#ready_rss_mib",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "ready_rss_mib",
+   "kind": "memory",
+   "unit": "MiB",
+   "mde": 0.009296028608747514,
+   "aa": {
+    "blood-jan-ext": 0.01987496264287841,
+    "bolt-174": 0.004279633646101932,
+    "pi-node": 0.012379624556191389,
+    "pig-jan-go-fused": 0.0077274165526281585,
+    "pig-jan-go-packed": 0.015677962142445052,
+    "pig-jan-ts": 0.00883610857925971
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.11913058961184311,
+     "ci": [
+      0.11764855288724077,
+      0.12066658087762193
+     ],
+     "floor": 0.01987496264287841,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 18.294921875,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.11802411354733683,
+      "high": 0.12028900105044708,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.3416848959658137,
+     "ci": [
+      0.34049473376615125,
+      0.34572127139364306
+     ],
+     "floor": 0.012379624556191389,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 52.47265625,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.34060070132642173,
+      "high": 0.344777228356947,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.32980617591697614,
+     "ci": [
+      0.32806952803898864,
+      0.33358641101531333
+     ],
+     "floor": 0.012379624556191389,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 50.6484375,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.3285754339459129,
+      "high": 0.3323209411402868,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.38198860456834716,
+     "ci": [
+      0.3779471363393062,
+      0.38600379583986144
+     ],
+     "floor": 0.015677962142445052,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 58.662109375,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.37850788876710934,
+      "high": 0.38532660749632847,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 1.1097573383527497,
+     "ci": [
+      1.1017799743358447,
+      1.121099304532175
+     ],
+     "floor": 0.012379624556191389,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 170.42578125,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.1018702037912282,
+      "high": 1.1170468875386907,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#request_bytes",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#request_bytes",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "request_bytes",
+   "kind": "wire",
+   "unit": "bytes",
+   "mde": 0.0,
+   "aa": {
+    "blood-jan-ext": 0.0,
+    "bolt-174": 0.0,
+    "pi-node": 0.0,
+    "pig-jan-go-fused": 0.0,
+    "pig-jan-go-packed": 0.0,
+    "pig-jan-ts": 0.0
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 1.0684975494338347,
+     "ci": [
+      1.0684975494338347,
+      1.0684975494338347
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 1264460.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "bolt-174": {
+     "ratio": 1.0694270745310124,
+     "ci": [
+      1.0694270745310124,
+      1.0694270745310124
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 1265560.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-go-fused": {
+     "ratio": 1.0104106810883895,
+     "ci": [
+      1.0104106810883895,
+      1.0104106810883895
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 1195720.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-go-packed": {
+     "ratio": 1.0010816292039886,
+     "ci": [
+      1.0010816292039886,
+      1.0010816292039886
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 1184680.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-ts": {
+     "ratio": 0.9984789589318912,
+     "ci": [
+      0.9984789589318912,
+      0.9984789589318912
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 1181600.0,
+     "not_compared": null,
+     "equivalence": null
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#request_bytes_per_turn",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#request_bytes_per_turn",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "request_bytes_per_turn",
+   "kind": "wire",
+   "unit": "bytes per turn",
+   "mde": 0.0,
+   "aa": {
+    "blood-jan-ext": 0.0,
+    "bolt-174": 0.0,
+    "pi-node": 0.0,
+    "pig-jan-go-fused": 0.0,
+    "pig-jan-go-packed": 0.0,
+    "pig-jan-ts": 0.0
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 1.0684975494338347,
+     "ci": [
+      1.0684975494338347,
+      1.0684975494338347
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 63223.0,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.0,
+      "low": 1.0684975494338347,
+      "high": 1.0684975494338347,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 1.0694270745310124,
+     "ci": [
+      1.0694270745310124,
+      1.0694270745310124
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 63278.0,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.0,
+      "low": 1.0694270745310124,
+      "high": 1.0694270745310124,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 1.0104106810883895,
+     "ci": [
+      1.0104106810883895,
+      1.0104106810883895
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 59786.0,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.0,
+      "low": 1.0104106810883895,
+      "high": 1.0104106810883895,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 1.0010816292039886,
+     "ci": [
+      1.0010816292039886,
+      1.0010816292039886
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 59234.0,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.0,
+      "low": 1.0010816292039886,
+      "high": 1.0010816292039886,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.9984789589318912,
+     "ci": [
+      0.9984789589318912,
+      0.9984789589318912
+     ],
+     "floor": 0.0,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 59080.0,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.0,
+      "low": 0.9984789589318912,
+      "high": 0.9984789589318912,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#requests",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#requests",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "requests",
+   "kind": "wire",
+   "unit": "count",
+   "mde": 0.0,
+   "aa": {
+    "blood-jan-ext": 0.0,
+    "bolt-174": 0.0,
+    "pi-node": 0.0,
+    "pig-jan-go-fused": 0.0,
+    "pig-jan-go-packed": 0.0,
+    "pig-jan-ts": 0.0
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "floor": 0.0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 40.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "bolt-174": {
+     "ratio": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "floor": 0.0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 40.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-go-fused": {
+     "ratio": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "floor": 0.0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 40.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-go-packed": {
+     "ratio": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "floor": 0.0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 40.0,
+     "not_compared": null,
+     "equivalence": null
+    },
+    "pig-jan-ts": {
+     "ratio": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "floor": 0.0,
+     "p": 1.0,
+     "p_holm": 1.0,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 40.0,
+     "not_compared": null,
+     "equivalence": null
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#side_requests",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#side_requests",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "side_requests",
+   "kind": "wire",
+   "unit": "count",
+   "mde": null,
+   "aa": {
+    "blood-jan-ext": null,
+    "bolt-174": null,
+    "pi-node": null,
+    "pig-jan-go-fused": null,
+    "pig-jan-go-packed": null,
+    "pig-jan-ts": null
+   },
+   "comparisons": {}
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#teardown_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#teardown_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "teardown_ms",
+   "kind": "wall",
+   "unit": "ms",
+   "mde": 0.14112188492346125,
+   "aa": {
+    "blood-jan-ext": 0.11289235250735631,
+    "bolt-174": 0.2417474893378329,
+    "pi-node": 0.15986518471733271,
+    "pig-jan-go-fused": 0.26244648565052037,
+    "pig-jan-go-packed": 0.384036960935657,
+    "pig-jan-ts": 0.17753870249186382
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.16890331805555742,
+     "ci": [
+      0.15493743834265689,
+      0.19336767020269544
+     ],
+     "floor": 0.15986518471733271,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 5.110235,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.15676723304724663,
+      "high": 0.19011256279599892,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.2673437428189438,
+     "ci": [
+      0.2401615051888887,
+      0.30088260101875847
+     ],
+     "floor": 0.2417474893378329,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 8.088588000000001,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.24252671268342735,
+      "high": 0.296027093527382,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 0.3191899174446149,
+     "ci": [
+      0.29617269824562226,
+      0.38004201318084413
+     ],
+     "floor": 0.26244648565052037,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 9.657214,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.3014798490812335,
+      "high": 0.3737252577210584,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 0.4397784156476869,
+     "ci": [
+      0.3670305242766777,
+      0.5169016580012631
+     ],
+     "floor": 0.384036960935657,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 13.3056655,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.37716174380168194,
+      "high": 0.5057297121915015,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 0.9678668943087834,
+     "ci": [
+      0.8662447669595976,
+      1.1145700418094375
+     ],
+     "floor": 0.17753870249186382,
+     "p": 0.953125,
+     "p_holm": 0.953125,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 29.283186,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.8817433820229735,
+      "high": 1.0873847049889238,
+      "p": 0.28075,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_cpu_mean_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_cpu_mean_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "turn_cpu_mean_ms",
+   "kind": "wall",
+   "unit": "ms",
+   "mde": 0.08506802409626882,
+   "aa": {
+    "blood-jan-ext": 0.04305130465160302,
+    "bolt-174": 0.08740574709345979,
+    "pi-node": 0.12174831764505183,
+    "pig-jan-go-fused": 0.06139920343461012,
+    "pig-jan-go-packed": 0.01083347821345555,
+    "pig-jan-ts": 0.0072631427525264095
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.8073944144650321,
+     "ci": [
+      0.7632234622307307,
+      0.8984185305399703
+     ],
+     "floor": 0.12174831764505183,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 28.224991388888885,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.7742603242004767,
+      "high": 0.8859082846293451,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.16025172723637035,
+     "ci": [
+      0.15101298419629797,
+      0.18220269113520662
+     ],
+     "floor": 0.12174831764505183,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 5.602099222222223,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.15210766450660498,
+      "high": 0.1786357001163605,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 1.5576408158446131,
+     "ci": [
+      1.5247784614048483,
+      1.7095142183589076
+     ],
+     "floor": 0.12174831764505183,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 54.45219563888888,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.5325127454367042,
+      "high": 1.7047924559401966,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 5.691406713324111,
+     "ci": [
+      5.512009370844496,
+      6.248790247882354
+     ],
+     "floor": 0.12174831764505183,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 198.96088280555557,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 5.5338752161774805,
+      "high": 6.225683801576297,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 5.5464358720433875,
+     "ci": [
+      5.372671449414824,
+      6.095330416480521
+     ],
+     "floor": 0.12174831764505183,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 193.8929746388889,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 5.379695220605962,
+      "high": 6.0783997282662705,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_cpu_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_cpu_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "turn_cpu_ms",
+   "kind": "CPU",
+   "unit": "ms of CPU time",
+   "mde": 0.09047571453229562,
+   "aa": {
+    "blood-jan-ext": 0.01786339333304327,
+    "bolt-174": 0.06635903231007047,
+    "pi-node": 0.12658441867434755,
+    "pig-jan-go-fused": 0.10777972974819267,
+    "pig-jan-go-packed": 0.030724043142961566,
+    "pig-jan-ts": 0.012434946635481083
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.9289385880400042,
+     "ci": [
+      0.9016008644650522,
+      1.021387981018681
+     ],
+     "floor": 0.12658441867434755,
+     "p": 0.04248046875,
+     "p_holm": 0.04248046875,
+     "verdict": "no measurable difference",
+     "n": 12,
+     "arm_median": 28.782510499999987,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.9047290022656591,
+      "high": 1.0144103128561561,
+      "p": 0.69425,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.17238205344555435,
+     "ci": [
+      0.1651042553862617,
+      0.19325098256336118
+     ],
+     "floor": 0.12658441867434755,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 5.341137000000003,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.16686240475141514,
+      "high": 0.18934263121857411,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 1.7232581366978528,
+     "ci": [
+      1.6618022229799503,
+      1.8826736725877578
+     ],
+     "floor": 0.12658441867434755,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 53.39394450000002,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.6684087823542597,
+      "high": 1.8477036455927396,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 6.500816768531975,
+     "ci": [
+      6.2840158821481955,
+      7.177062978553389
+     ],
+     "floor": 0.12658441867434755,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 201.42324724999992,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 6.3122654633484245,
+      "high": 7.064771495013209,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 6.403278502497006,
+     "ci": [
+      6.2031928599616295,
+      7.065494329028052
+     ],
+     "floor": 0.12658441867434755,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 198.4010925,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 6.264324277599732,
+      "high": 7.008195276760107,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_extension_cpu_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_extension_cpu_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "turn_extension_cpu_ms",
+   "kind": "CPU",
+   "unit": "ms of CPU time",
+   "mde": null,
+   "aa": {
+    "blood-jan-ext": null,
+    "bolt-174": null,
+    "pi-node": null,
+    "pig-jan-go-fused": null,
+    "pig-jan-go-packed": 0.009970172319849915,
+    "pig-jan-ts": 0.012739025777429714
+   },
+   "comparisons": {}
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_harness_added_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_harness_added_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "turn_harness_added_ms",
+   "kind": "wall",
+   "unit": "ms",
+   "mde": 0.11729684983214304,
+   "aa": {
+    "blood-jan-ext": 0.058956594698502514,
+    "bolt-174": 0.12212331189436144,
+    "pi-node": 0.08211551948820214,
+    "pig-jan-go-fused": 0.15492883351018724,
+    "pig-jan-go-packed": 0.04658246281927119,
+    "pig-jan-ts": 0.022483411355215283
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 1.8484016211258711,
+     "ci": [
+      1.7644291893115716,
+      2.122110052126345
+     ],
+     "floor": 0.08211551948820214,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 6.30266275,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.7821232553145177,
+      "high": 2.0482971472400253,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.21896886194556076,
+     "ci": [
+      0.20148986575414585,
+      0.25061671383354794
+     ],
+     "floor": 0.12212331189436144,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 0.746638,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.20719108994563898,
+      "high": 0.24486354150769593,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 4.808686427458928,
+     "ci": [
+      4.607907967355734,
+      5.2982635960228635
+     ],
+     "floor": 0.15492883351018724,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 16.3966145,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 4.642183489884593,
+      "high": 5.213922624047983,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 17.797053382234672,
+     "ci": [
+      17.12879175797131,
+      19.503194034280543
+     ],
+     "floor": 0.08211551948820214,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 60.684228000000004,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 17.237325609129886,
+      "high": 19.092387917173948,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 16.234576637877268,
+     "ci": [
+      15.661681959114432,
+      17.86401816193237
+     ],
+     "floor": 0.08211551948820214,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 55.35650925,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 15.751780720053643,
+      "high": 17.382188080834474,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_host_cpu_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_host_cpu_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "turn_host_cpu_ms",
+   "kind": "CPU",
+   "unit": "ms of CPU time",
+   "mde": 0.10674865120026912,
+   "aa": {
+    "blood-jan-ext": 0.06765864847381486,
+    "bolt-174": 0.1823215567939546,
+    "pi-node": 0.11355469954686231,
+    "pig-jan-go-fused": 0.056352936551131744,
+    "pig-jan-go-packed": 0.01600034134644119,
+    "pig-jan-ts": 0.010471299867295437
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 0.6369047619047619,
+     "ci": [
+      0.5930232558139535,
+      0.6948051948051948
+     ],
+     "floor": 0.11355469954686231,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 26.75,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.6,
+      "high": 0.6835443037974683,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.13690476190476192,
+     "ci": [
+      0.11834319526627218,
+      0.15584415584415584
+     ],
+     "floor": 0.1823215567939546,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 5.75,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.11931818181818182,
+      "high": 0.1518987341772152,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 1.2916666666666667,
+     "ci": [
+      1.25,
+      1.396103896103896
+     ],
+     "floor": 0.11355469954686231,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 54.25,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.263157894736842,
+      "high": 1.3670886075949367,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 1.4880952380952381,
+     "ci": [
+      1.4367816091954022,
+      1.62987012987013
+     ],
+     "floor": 0.11355469954686231,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 62.5,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.447674418604651,
+      "high": 1.5949367088607596,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 1.7023809523809523,
+     "ci": [
+      1.6379310344827587,
+      1.8506493506493507
+     ],
+     "floor": 0.11355469954686231,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 71.5,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.653179190751445,
+      "high": 1.8101265822784811,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_turn_gap_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_turn_gap_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "turn_turn_gap_ms",
+   "kind": "wall",
+   "unit": "ms",
+   "mde": 0.15327567100200576,
+   "aa": {
+    "blood-jan-ext": 0.0515771341033979,
+    "bolt-174": 0.05750047440674669,
+    "pi-node": 0.16769105707282755,
+    "pig-jan-go-fused": 0.15891161540198664,
+    "pig-jan-go-packed": 0.023092030966340205,
+    "pig-jan-ts": 0.039244338629642626
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 1.3712435238623506,
+     "ci": [
+      1.3167166072993945,
+      1.569477277970888
+     ],
+     "floor": 0.16769105707282755,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 13.65603325,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.3262070836824824,
+      "high": 1.5584380610822695,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.2767262052273411,
+     "ci": [
+      0.26212452827962407,
+      0.32691559272558907
+     ],
+     "floor": 0.16769105707282755,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 2.75587975,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.26420591237721797,
+      "high": 0.31905717399592415,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 2.64629509096817,
+     "ci": [
+      2.3798247038599016,
+      2.9089951305776416
+     ],
+     "floor": 0.16769105707282755,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 26.3541035,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 2.426350180429892,
+      "high": 2.8706798310471515,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 6.8517684690669665,
+     "ci": [
+      6.5739954914233305,
+      7.862616586079145
+     ],
+     "floor": 0.16769105707282755,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 68.23585775000001,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 6.601073733865217,
+      "high": 7.78888482365077,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 7.368758125923549,
+     "ci": [
+      7.055772922265396,
+      8.5433411570781
+     ],
+     "floor": 0.16769105707282755,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 73.3844895,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 7.116998966851096,
+      "high": 8.458880775784378,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_wall_ms",
+   "rerun": "python3 -m buffon rerun 2027-01-01-linux-x64-extensions::overhead/rpc-ext10@openai-completions#turn_wall_ms",
+   "scenario": "overhead/rpc-ext10",
+   "api": "openai-completions",
+   "metric": "turn_wall_ms",
+   "kind": "wall",
+   "unit": "ms",
+   "mde": 0.12115493069673511,
+   "aa": {
+    "blood-jan-ext": 0.10028042439688495,
+    "bolt-174": 0.13014046068180563,
+    "pi-node": 0.10286338075694902,
+    "pig-jan-go-fused": 0.060909596174373644,
+    "pig-jan-go-packed": 0.03111187659144637,
+    "pig-jan-ts": 0.0354672223581939
+   },
+   "comparisons": {
+    "blood-jan-ext": {
+     "ratio": 1.7504863011125327,
+     "ci": [
+      1.6111966501292878,
+      1.952019870483786
+     ],
+     "floor": 0.10286338075694902,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 43.039664,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 1.6454382601817106,
+      "high": 1.938798358215021,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "bolt-174": {
+     "ratio": 0.46691628779923594,
+     "ci": [
+      0.4315080413703658,
+      0.5252198695072425
+     ],
+     "floor": 0.13014046068180563,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "win",
+     "n": 12,
+     "arm_median": 11.48019275,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 0.43950109181728486,
+      "high": 0.5119783745956421,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-fused": {
+     "ratio": 2.8651093561711765,
+     "ci": [
+      2.7826352210241954,
+      3.163649514227741
+     ],
+     "floor": 0.10286338075694902,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 70.44519225,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 2.804888771344253,
+      "high": 3.1551592115372973,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-go-packed": {
+     "ratio": 6.086708467784308,
+     "ci": [
+      5.840583841586178,
+      6.689274324266793
+     ],
+     "floor": 0.10286338075694902,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 149.65549124999998,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 5.898617509941115,
+      "high": 6.608882232012859,
+      "p": 1.0,
+      "equivalent": false
+     }
+    },
+    "pig-jan-ts": {
+     "ratio": 6.405212333276851,
+     "ci": [
+      6.1779159121271485,
+      7.188095318758818
+     ],
+     "floor": 0.10286338075694902,
+     "p": 0.00048828125,
+     "p_holm": 0.00244140625,
+     "verdict": "loss",
+     "n": 12,
+     "arm_median": 157.486629,
+     "not_compared": null,
+     "equivalence": {
+      "margin": 0.05,
+      "low": 6.264266571409251,
+      "high": 7.124966467782995,
+      "p": 1.0,
+      "equivalent": false
+     }
+    }
+   }
+  }
+ ],
+ "grade_inputs": {
+  "method_version": 1,
+  "method_sha256": "c585418aa13158fcbc72dbf434744400c46ef512a9eb699898aead4cb3a53701",
+  "reference": "pi-node",
+  "provisional": true,
+  "reasons": [
+   "run 1: the site profile does not claim dedicated hardware",
+   "run 1: a pinned CPU scales its clock with load: 4 (schedutil), 5 (schedutil), 6 (schedutil), 7 (schedutil)",
+   "run 1: the calibration gate failed (max CV 10.0% > 5%)",
+   "run 1: host class B (shared, provisional): SMT siblings [40, 41, 42, 43, 44] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition"
+  ],
+  "notes": 10,
+  "arms": {
+   "pi-node": {
+    "label": "Pi on Node",
+    "cost": "npm ci --ignore-scripts; 125.6 MB + node 202 MB; linux-x64",
+    "relation": "pi-reference",
+    "claims": [
+     "pi-extensions",
+     "pi-sessions",
+     "pi-rpc"
+    ]
+   },
+   "pig-jan-ts": {
+    "label": "pig-jan, ten TypeScript extensions, Node, packed cell",
+    "cost": "source build (cross-built into the bundle); 64.4 MB; linux-x64",
+    "relation": "pi-port",
+    "claims": [
+     "pi-extensions",
+     "pi-sessions",
+     "pi-rpc"
+    ]
+   },
+   "pig-jan-go-packed": {
+    "label": "PiG #836 57ba1ebc7f, ten Go SDK extensions, packed cell",
+    "cost": "source build (cross-built into the bundle); 64.4 MB; linux-x64",
+    "relation": "pi-port",
+    "claims": [
+     "pi-extensions",
+     "pi-sessions",
+     "pi-rpc"
+    ]
+   },
+   "pig-jan-go-fused": {
+    "label": "PiG #836 57ba1ebc7f, ten Go SDK extensions fused into a Piglet Binary",
+    "cost": "source build (cross-built into the bundle); 65.5 MB; linux-x64",
+    "relation": "pi-port",
+    "claims": [
+     "pi-extensions",
+     "pi-sessions",
+     "pi-rpc"
+    ]
+   },
+   "bolt-174": {
+    "label": "Pi-Bolt 1.7.4",
+    "cost": "release archive; 168.7 MB; linux-x64",
+    "relation": "pi-fork",
+    "claims": [
+     "pi-extensions",
+     "pi-sessions",
+     "pi-rpc"
+    ]
+   },
+   "blood-jan-ext": {
+    "label": "pi-blood 0.1.14-alpha (ext10)",
+    "cost": "release archive; 17.3 MB; linux-x64",
+    "relation": "pi-port",
+    "claims": [
+     "pi-extensions",
+     "pi-sessions",
+     "pi-rpc"
+    ]
+   }
+  },
+  "cells": [
+   {
+    "family": "ext10",
+    "kind": "cpu",
+    "direction": "lower",
+    "scenario": "overhead/print-ext10",
+    "api": "openai-completions",
+    "metric": "cpu_ms",
+    "arms": {
+     "blood-jan-ext": {
+      "ratio": 0.04161912779320051,
+      "ci": [
+       0.03691689962470409,
+       0.04808905758507416
+      ],
+      "floor": 0.19798791402258312,
+      "n": 12
+     },
+     "bolt-174": {
+      "ratio": 0.08936927921435682,
+      "ci": [
+       0.08155697666011202,
+       0.11492777829253834
+      ],
+      "floor": 0.2950628976925911,
+      "n": 12
+     },
+     "pig-jan-go-fused": {
+      "ratio": 0.06955662755589723,
+      "ci": [
+       0.0655702680585537,
+       0.08338936620437666
+      ],
+      "floor": 0.24770975207344226,
+      "n": 12
+     },
+     "pig-jan-go-packed": {
+      "ratio": 0.12828669865437164,
+      "ci": [
+       0.12322385767088241,
+       0.14163058678878393
+      ],
+      "floor": 0.19017342559930406,
+      "n": 12
+     },
+     "pig-jan-ts": {
+      "ratio": 0.5554360400259233,
+      "ci": [
+       0.5120119225392967,
+       0.605723225147381
+      ],
+      "floor": 0.1803382707638337,
+      "n": 12
+     }
+    },
+    "values": {
+     "blood-jan-ext": {
+      "0:1": 78.879865,
+      "0:2": 62.929323999999994,
+      "0:3": 67.99672599999998,
+      "0:4": 53.39577699999997,
+      "0:5": 66.934539,
+      "0:6": 56.22195199999999,
+      "0:7": 63.20443399999998,
+      "0:8": 57.004228999999995,
+      "0:9": 92.05211,
+      "0:10": 57.52826400000001,
+      "0:11": 58.922205000000005,
+      "0:12": 71.67557
+     },
+     "bolt-174": {
+      "0:1": 125.94913299999999,
+      "0:2": 130.187785,
+      "0:3": 184.07112300000003,
+      "0:4": 140.66082799999998,
+      "0:5": 158.31635899999998,
+      "0:6": 113.78305299999997,
+      "0:7": 178.06427699999998,
+      "0:8": 157.146505,
+      "0:9": 125.25984100000002,
+      "0:10": 177.54083599999998,
+      "0:11": 124.47179599999997,
+      "0:12": 101.46044499999999
+     },
+     "pi-node": {
+      "0:1": 1372.439582,
+      "0:2": 1579.9510989999999,
+      "0:3": 1512.716583,
+      "0:4": 1595.4703539999998,
+      "0:5": 1344.978231,
+      "0:6": 1570.2943420000001,
+      "0:7": 1323.936453,
+      "0:8": 1517.9513979999997,
+      "0:9": 1529.798673,
+      "0:10": 1580.2683719999998,
+      "0:11": 1411.334622,
+      "0:12": 1462.988971
+     },
+     "pig-jan-go-fused": {
+      "0:1": 134.22839599999998,
+      "0:2": 121.271352,
+      "0:3": 120.84537399999998,
+      "0:4": 106.01702099999999,
+      "0:5": 86.00292399999998,
+      "0:6": 102.90100100000001,
+      "0:7": 97.84812299999999,
+      "0:8": 104.786023,
+      "0:9": 119.74596999999999,
+      "0:10": 100.37292899999997,
+      "0:11": 122.15362799999998,
+      "0:12": 88.97461399999999
+     },
+     "pig-jan-go-packed": {
+      "0:1": 194.39210299999996,
+      "0:2": 194.40228699999994,
+      "0:3": 186.99647099999999,
+      "0:4": 216.54457999999994,
+      "0:5": 213.88065499999993,
+      "0:6": 179.43777900000003,
+      "0:7": 192.60334999999998,
+      "0:8": 184.77460599999998,
+      "0:9": 220.10601799999995,
+      "0:10": 199.87547099999995,
+      "0:11": 191.55833300000003,
+      "0:12": 200.47191099999998
+     },
+     "pig-jan-ts": {
+      "0:1": 854.8781589999999,
+      "0:2": 804.0094250000001,
+      "0:3": 875.8934579999999,
+      "0:4": 703.259577,
+      "0:5": 763.017116,
+      "0:6": 785.603401,
+      "0:7": 828.4640629999999,
+      "0:8": 908.6551719999999,
+      "0:9": 812.1597439999999,
+      "0:10": 964.931375,
+      "0:11": 864.199862,
+      "0:12": 860.2763970000001
+     }
+    }
+   },
+   {
+    "family": "ext10",
+    "kind": "memory",
+    "direction": "lower",
+    "scenario": "overhead/print-ext10",
+    "api": "openai-completions",
+    "metric": "peak_rss_mib",
+    "arms": {
+     "blood-jan-ext": {
+      "ratio": 0.1126976473933415,
+      "ci": [
+       0.09548005835373241,
+       0.11769066356976068
+      ],
+      "floor": 0.17257472129898038,
+      "n": 12
+     },
+     "bolt-174": {
+      "ratio": 0.3300448763119831,
+      "ci": [
+       0.3278704660662434,
+       0.3348128893030556
+      ],
+      "floor": 0.026774767093229568,
+      "n": 12
+     },
+     "pig-jan-go-fused": {
+      "ratio": 0.31147622049969714,
+      "ci": [
+       0.30486483824905214,
+       0.3226159393261221
+      ],
+      "floor": 0.07642434153165172,
+      "n": 12
+     },
+     "pig-jan-go-packed": {
+      "ratio": 0.37809838173299215,
+      "ci": [
+       0.3595791764022302,
+       0.39325280716232774
+      ],
+      "floor": 0.10137623593056598,
+      "n": 12
+     },
+     "pig-jan-ts": {
+      "ratio": 1.052615312341604,
+      "ci": [
+       1.044555670052505,
+       1.0646585140170555
+      ],
+      "floor": 0.017216517528763756,
+      "n": 12
+     }
+    },
+    "values": {
+     "blood-jan-ext": {
+      "0:1": 17.7578125,
+      "0:2": 18.42578125,
+      "0:3": 17.8515625,
+      "0:4": 14.99609375,
+      "0:5": 18.23828125,
+      "0:6": 15.34375,
+      "0:7": 18.60546875,
+      "0:8": 15.03515625,
+      "0:9": 18.859375,
+      "0:10": 14.94921875,
+      "0:11": 15.1328125,
+      "0:12": 18.8984375
+     },
+     "bolt-174": {
+      "0:1": 51.7578125,
+      "0:2": 51.796875,
+      "0:3": 52.42578125,
+      "0:4": 52.109375,
+      "0:5": 52.4296875,
+      "0:6": 53.94140625,
+      "0:7": 53.95703125,
+      "0:8": 51.7734375,
+      "0:9": 51.984375,
+      "0:10": 52.72265625,
+      "0:11": 52.17578125,
+      "0:12": 52.10546875
+     },
+     "pi-node": {
+      "0:1": 157.9921875,
+      "0:2": 156.19140625,
+      "0:3": 156.703125,
+      "0:4": 157.98046875,
+      "0:5": 159.1328125,
+      "0:6": 156.14453125,
+      "0:7": 159.2890625,
+      "0:8": 155.90234375,
+      "0:9": 159.7734375,
+      "0:10": 160.4609375,
+      "0:11": 158.1953125,
+      "0:12": 156.19921875
+     },
+     "pig-jan-go-fused": {
+      "0:1": 49.16015625,
+      "0:2": 50.49609375,
+      "0:3": 49.2578125,
+      "0:4": 54.53515625,
+      "0:5": 48.99609375,
+      "0:6": 46.359375,
+      "0:7": 47.74609375,
+      "0:8": 52.86328125,
+      "0:9": 50.6796875,
+      "0:10": 47.515625,
+      "0:11": 49.48046875,
+      "0:12": 49.0625
+     },
+     "pig-jan-go-packed": {
+      "0:1": 58.3203125,
+      "0:2": 60.12890625,
+      "0:3": 54.4765625,
+      "0:4": 60.05078125,
+      "0:5": 59.41796875,
+      "0:6": 61.77734375,
+      "0:7": 53.77734375,
+      "0:8": 62.234375,
+      "0:9": 56.80859375,
+      "0:10": 61.71484375,
+      "0:11": 57.23046875,
+      "0:12": 61.42578125
+     },
+     "pig-jan-ts": {
+      "0:1": 166.29296875,
+      "0:2": 165.83984375,
+      "0:3": 175.49609375,
+      "0:4": 164.26171875,
+      "0:5": 166.87109375,
+      "0:6": 163.55078125,
+      "0:7": 165.5859375,
+      "0:8": 166.0234375,
+      "0:9": 168.109375,
+      "0:10": 166.51953125,
+      "0:11": 173.31640625,
+      "0:12": 166.3046875
+     }
+    }
+   },
+   {
+    "family": "ext10",
+    "kind": "cpu",
+    "direction": "lower",
+    "scenario": "overhead/rpc-ext10",
+    "api": "openai-completions",
+    "metric": "cpu_ms",
+    "arms": {
+     "blood-jan-ext": {
+      "ratio": 0.27193198430333215,
+      "ci": [
+       0.2542510970922069,
+       0.28993463705323
+      ],
+      "floor": 0.0842864685347258,
+      "n": 12
+     },
+     "bolt-174": {
+      "ratio": 0.11308335144209286,
+      "ci": [
+       0.10314119515158958,
+       0.14143031850809246
+      ],
+      "floor": 0.24019107987753288,
+      "n": 12
+     },
+     "pig-jan-go-fused": {
+      "ratio": 0.5335903594157753,
+      "ci": [
+       0.5054330996123145,
+       0.5550963116160925
+      ],
+      "floor": 0.0842864685347258,
+      "n": 12
+     },
+     "pig-jan-go-packed": {
+      "ratio": 1.7938130729996962,
+      "ci": [
+       1.7244958763489742,
+       1.8653485014054856
+      ],
+      "floor": 0.0842864685347258,
+      "n": 12
+     },
+     "pig-jan-ts": {
+      "ratio": 2.1006956289275402,
+      "ci": [
+       2.0181593479734192,
+       2.1895092213654848
+      ],
+      "floor": 0.0842864685347258,
+      "n": 12
+     }
+    },
+    "values": {
+     "blood-jan-ext": {
+      "0:1": 563.1926139999999,
+      "0:2": 582.520203,
+      "0:3": 635.3113299999999,
+      "0:4": 603.320795,
+      "0:5": 644.90743,
+      "0:6": 596.1739459999999,
+      "0:7": 552.9844919999999,
+      "0:8": 652.969157,
+      "0:9": 630.7855519999999,
+      "0:10": 557.673732,
+      "0:11": 563.54542,
+      "0:12": 600.251072
+     },
+     "bolt-174": {
+      "0:1": 244.764886,
+      "0:2": 303.37087799999995,
+      "0:3": 241.863745,
+      "0:4": 252.77037499999997,
+      "0:5": 219.60711599999996,
+      "0:6": 218.30100799999997,
+      "0:7": 305.363231,
+      "0:8": 211.895129,
+      "0:9": 237.22162699999993,
+      "0:10": 312.83975,
+      "0:11": 297.040616,
+      "0:12": 317.74948799999993
+     },
+     "pi-node": {
+      "0:1": 2289.4660299999996,
+      "0:2": 2292.7773480000005,
+      "0:3": 2271.4992119999997,
+      "0:4": 2114.6321519999997,
+      "0:5": 2183.417778,
+      "0:6": 2392.2449730000003,
+      "0:7": 2188.459024,
+      "0:8": 2023.215435,
+      "0:9": 2355.480844,
+      "0:10": 2106.6224509999997,
+      "0:11": 2211.26255,
+      "0:12": 2017.968607
+     },
+     "pig-jan-go-fused": {
+      "0:1": 1193.092818,
+      "0:2": 1147.501076,
+      "0:3": 1194.016901,
+      "0:4": 1178.212899,
+      "0:5": 1154.783488,
+      "0:6": 1183.734581,
+      "0:7": 1200.8584440000002,
+      "0:8": 1157.171912,
+      "0:9": 1149.953645,
+      "0:10": 1169.4361170000002,
+      "0:11": 1239.060445,
+      "0:12": 1139.065216
+     },
+     "pig-jan-go-packed": {
+      "0:1": 3977.0131829999996,
+      "0:2": 3976.809951,
+      "0:3": 3899.788546,
+      "0:4": 4091.9312349999996,
+      "0:5": 4020.9445489999994,
+      "0:6": 3935.7807199999997,
+      "0:7": 3956.4973570000006,
+      "0:8": 3843.398824,
+      "0:9": 3964.1679660000004,
+      "0:10": 3918.24844,
+      "0:11": 3888.584576,
+      "0:12": 3929.5850320000004
+     },
+     "pig-jan-ts": {
+      "0:1": 4625.953355000001,
+      "0:2": 4588.780387,
+      "0:3": 4611.958731,
+      "0:4": 4623.848653999999,
+      "0:5": 4615.306719,
+      "0:6": 4714.201670999999,
+      "0:7": 4637.478474,
+      "0:8": 4618.627224999999,
+      "0:9": 4656.475625,
+      "0:10": 4597.3022,
+      "0:11": 4579.380284,
+      "0:12": 4654.799387
+     }
+    }
+   },
+   {
+    "family": "ext10",
+    "kind": "memory",
+    "direction": "lower",
+    "scenario": "overhead/rpc-ext10",
+    "api": "openai-completions",
+    "metric": "peak_rss_mib",
+    "arms": {
+     "blood-jan-ext": {
+      "ratio": 0.0954573959394842,
+      "ci": [
+       0.09445559089796918,
+       0.09645031227765041
+      ],
+      "floor": 0.032699132864819014,
+      "n": 12
+     },
+     "bolt-174": {
+      "ratio": 0.29509289017794155,
+      "ci": [
+       0.29335495910969545,
+       0.29889714601944817
+      ],
+      "floor": 0.032699132864819014,
+      "n": 12
+     },
+     "pig-jan-go-fused": {
+      "ratio": 0.4620894410911656,
+      "ci": [
+       0.44706527701590787,
+       0.47555927860451364
+      ],
+      "floor": 0.06389394049986691,
+      "n": 12
+     },
+     "pig-jan-go-packed": {
+      "ratio": 0.4234831857019675,
+      "ci": [
+       0.42099142603725237,
+       0.4293942480996787
+      ],
+      "floor": 0.032699132864819014,
+      "n": 12
+     },
+     "pig-jan-ts": {
+      "ratio": 1.4378576467821589,
+      "ci": [
+       1.4274235380474676,
+       1.4583193044304925
+      ],
+      "floor": 0.032699132864819014,
+      "n": 12
+     }
+    },
+    "values": {
+     "blood-jan-ext": {
+      "0:1": 18.890625,
+      "0:2": 19.12109375,
+      "0:3": 19.08203125,
+      "0:4": 18.5703125,
+      "0:5": 19.05078125,
+      "0:6": 19.00390625,
+      "0:7": 18.96875,
+      "0:8": 19.14453125,
+      "0:9": 19.16796875,
+      "0:10": 18.6953125,
+      "0:11": 18.80859375,
+      "0:12": 19.22265625
+     },
+     "bolt-174": {
+      "0:1": 59.07421875,
+      "0:2": 58.71875,
+      "0:3": 58.91796875,
+      "0:4": 58.6953125,
+      "0:5": 58.8125,
+      "0:6": 59.2265625,
+      "0:7": 58.5625,
+      "0:8": 58.21484375,
+      "0:9": 58.828125,
+      "0:10": 58.796875,
+      "0:11": 59.00390625,
+      "0:12": 59.21484375
+     },
+     "pi-node": {
+      "0:1": 187.84765625,
+      "0:2": 188.0234375,
+      "0:3": 199.265625,
+      "0:4": 202.94921875,
+      "0:5": 200.0625,
+      "0:6": 197.640625,
+      "0:7": 198.18359375,
+      "0:8": 200.75390625,
+      "0:9": 199.73046875,
+      "0:10": 201.19921875,
+      "0:11": 196.8203125,
+      "0:12": 199.390625
+     },
+     "pig-jan-go-fused": {
+      "0:1": 94.85546875,
+      "0:2": 87.62109375,
+      "0:3": 91.328125,
+      "0:4": 93.640625,
+      "0:5": 95.1484375,
+      "0:6": 84.9375,
+      "0:7": 88.31640625,
+      "0:8": 92.5234375,
+      "0:9": 93.35546875,
+      "0:10": 91.69140625,
+      "0:11": 96.92578125,
+      "0:12": 89.140625
+     },
+     "pig-jan-go-packed": {
+      "0:1": 84.28125,
+      "0:2": 84.234375,
+      "0:3": 84.83203125,
+      "0:4": 86.8046875,
+      "0:5": 84.51171875,
+      "0:6": 84.3125,
+      "0:7": 83.43359375,
+      "0:8": 84.953125,
+      "0:9": 83.05078125,
+      "0:10": 84.046875,
+      "0:11": 86.73046875,
+      "0:12": 85.6171875
+     },
+     "pig-jan-ts": {
+      "0:1": 290.2890625,
+      "0:2": 287.9296875,
+      "0:3": 281.48046875,
+      "0:4": 286.3515625,
+      "0:5": 289.4453125,
+      "0:6": 287.3203125,
+      "0:7": 285.5703125,
+      "0:8": 289.7421875,
+      "0:9": 282.65625,
+      "0:10": 286.2734375,
+      "0:11": 286.859375,
+      "0:12": 284.14453125
+     }
+    }
+   }
+  ],
+  "failures": {
+   "pig-jan-ts": {
+    "ext10": [
+     0,
+     24
+    ]
+   },
+   "pig-jan-go-packed": {
+    "ext10": [
+     0,
+     24
+    ]
+   },
+   "pig-jan-go-fused": {
+    "ext10": [
+     0,
+     24
+    ]
+   },
+   "bolt-174": {
+    "ext10": [
+     0,
+     24
+    ]
+   },
+   "blood-jan-ext": {
+    "ext10": [
+     0,
+     24
+    ]
+   },
+   "pi-node": {
+    "ext10": [
+     0,
+     24
+    ]
+   }
+  },
+  "skips": {},
+  "reliability": {},
+  "faithfulness": {},
+  "correctness": {},
+  "trust": {
+   "badge": "Noisy",
+   "host_class": "B",
+   "reasons": [
+    "SMT siblings [40, 41, 42, 43, 44] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time",
+    "governor(s) ['schedutil'] scale the clock",
+    "turbo is on",
+    "other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition",
+    "calibration above the limit: the reference arm varies by 10.0% between identical runs (limit 5%)",
+    "no instruction counters (perf_event_open refused ([Errno 1] Operation not permitted): perf_event_paranoid is 4; instruction counts are unavailable and CPU time is the headline for this run): CPU time is the headline",
+    "the site profile does not claim dedicated hardware",
+    "a pinned CPU scales its clock with load: 4 (schedutil), 5 (schedutil), 6 (schedutil), 7 (schedutil)",
+    "the calibration gate failed (max CV 10.0% > 5%)",
+    "host class B (shared, provisional): SMT siblings [40, 41, 42, 43, 44] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition"
+   ],
+   "headline": "CPU time",
+   "headline_why": "perf_event_open refused ([Errno 1] Operation not permitted): perf_event_paranoid is 4; instruction counts are unavailable and CPU time is the headline for this run",
+   "strict_problems": [
+    "the run is not labelled quiet dedicated hardware",
+    "uncontained: the arms were not run in the container envelope"
+   ],
+   "rounds": 12
+  }
+ },
+ "races": []
+}

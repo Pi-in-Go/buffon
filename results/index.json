@@ -225,6 +225,107 @@
     "overhead/print-write",
     "streaming/print-prose"
    ]
+  },
+  {
+   "aa_floor_median": 0.10334103886499255,
+   "arms": {
+    "blood-jan": "0.1.14-alpha",
+    "bloodborne-053": "0.5.3",
+    "bolt-174": "1.7.4",
+    "pi-node": "1.12.0",
+    "pig-096": "0.9.6",
+    "pig-jan": "57ba1ebc7f+1.12.0"
+   },
+   "calibration_cv": 0.0989515972051779,
+   "cpu_model": "Intel(R) Xeon(R) CPU E5-2699 v3 @ 2.30GHz",
+   "finished_utc": "2027-01-01T01:44:41Z",
+   "hardware": "provisional",
+   "headline": false,
+   "id": "2027-01-01-linux-x64-overhead",
+   "independent": false,
+   "kernel": "5.15.0-208-generic",
+   "lock_sha256": "575c41413c328cda1e41d9d1ca3bbed5a77d3a8bceb7a77affeaf3d73a8cf759",
+   "manifest_sha256": "7faeab266c740a9af6bcede95c245be53861c1e55b8f2716f40dbd18a3076999",
+   "noted_checks": [
+    "calibration_cv",
+    "aa_cv_cpu",
+    "aa_gap_max",
+    "aa_floor_median",
+    "aa_floor_max",
+    "outlier_fraction",
+    "flagged_fraction",
+    "clock_deviation",
+    "hardware",
+    "calibration_ran",
+    "clock_policy"
+   ],
+   "notes": 11,
+   "operator": "Michael Kinsy",
+   "reference": "pi-node",
+   "reproduces": null,
+   "rounds": 12,
+   "runner_commit": "de96bab8185d61957fbf239aa50f09ca902db458",
+   "site": {
+    "backend": "local",
+    "name": "linux-x64"
+   },
+   "tier": "self-reported",
+   "withdrawn": null,
+   "workloads": [
+    "overhead/version",
+    "overhead/print",
+    "overhead/print-tools",
+    "longsession/resume-n"
+   ]
+  },
+  {
+   "aa_floor_median": 0.0593098864363335,
+   "arms": {
+    "blood-jan-ext": "0.1.14-alpha",
+    "bolt-174": "1.7.4",
+    "pi-node": "1.12.0",
+    "pig-jan-go-fused": "57ba1ebc7f+1.12.0",
+    "pig-jan-go-packed": "57ba1ebc7f+1.12.0",
+    "pig-jan-ts": "57ba1ebc7f+1.12.0"
+   },
+   "calibration_cv": 0.10041664410078643,
+   "cpu_model": "Intel(R) Xeon(R) CPU E5-2699 v3 @ 2.30GHz",
+   "finished_utc": "2027-01-01T02:00:03Z",
+   "hardware": "provisional",
+   "headline": false,
+   "id": "2027-01-01-linux-x64-extensions",
+   "independent": false,
+   "kernel": "5.15.0-208-generic",
+   "lock_sha256": "575c41413c328cda1e41d9d1ca3bbed5a77d3a8bceb7a77affeaf3d73a8cf759",
+   "manifest_sha256": "030cfc826a96f27435794080c14cdd64cf292432444cc36d364e625c10b4334e",
+   "noted_checks": [
+    "calibration_cv",
+    "aa_cv_cpu",
+    "aa_gap_max",
+    "aa_floor_median",
+    "aa_floor_max",
+    "flagged_fraction",
+    "clock_deviation",
+    "hardware",
+    "calibration_ran",
+    "clock_policy"
+   ],
+   "notes": 10,
+   "operator": "Michael Kinsy",
+   "reference": "pi-node",
+   "reproduces": null,
+   "rounds": 12,
+   "runner_commit": "70c962e54b3dced872241de81c2d0524d7d85855",
+   "site": {
+    "backend": "local",
+    "name": "linux-x64"
+   },
+   "tier": "self-reported",
+   "withdrawn": null,
+   "workloads": [
+    "overhead/print-ext10",
+    "overhead/rpc-ext10"
+   ]
   }
  ]
 }
