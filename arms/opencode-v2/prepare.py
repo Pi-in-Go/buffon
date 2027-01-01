@@ -2,10 +2,10 @@ from buffon.arms.prepare_opencode import native_binary
 
 # sha256 of bin/opencode in each platform package of @opencode/cli 2.0.29 (@opencode/cli-linux-x64, @opencode/cli-darwin-arm64, ...; the non-baseline x64 builds, which need AVX2).
 NATIVE = {
-    "linux-x64": "a96b460eb050b92ae49ab6598d6652790870c8e211c325ad907f89ebd54ea184",
-    "linux-arm64": "ff63ff56191f8460cae10f789a3375348e0fe108647e6f429949060c162b2ff1",
-    "darwin-x64": "b16842742bfaa2d1c68ecf787226831c998946e48a7ad9d8235cb84bcfbc4fcb",
-    "darwin-arm64": "7f46ba1dad86b730903d9adf54015bb4e706fc1ab6a247affc5a635cd8a663f3",
+    "linux-x64": "bf3ddd8cf109662af4653847461b6e557dc3cf5b1595af72bfea8dbc837f9f6a",
+    "linux-arm64": "e29b27b0ac43d013952c163ad1162c5fed9cf1f5155ecb4dfa66bc3d4321458e",
+    "darwin-x64": "7e155f26d0e3878dd5e8c6936db25e50c433758b8ee04d090d310babfd75c5bb",
+    "darwin-arm64": "78c50eaf4820dfbd04fb4124aef1102abc80e794a6534ee14fec4a29e1f0c830",
 }
 
 

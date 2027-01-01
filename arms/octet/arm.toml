@@ -3,28 +3,28 @@ label = "Octet"
 homepage = "https://github.com/skaft-software/octet"
 relation = "reference"
 licence = "MIT"
-licence_url = "https://github.com/skaft-software/octet/blob/v0.10.7/LICENSE"
+licence_url = "https://github.com/skaft-software/octet/blob/v0.10.10/LICENSE"
 restrictions = ""
-version = "0.10.7"
+version = "0.10.10"
 notes = "Octet 0.9.4, the Rust coding agent from Skaft Software (MIT), stock release binary. Unrelated to Pi in code; its `--mode rpc` frames JSONL like Pi's (commands `prompt`, `get_state`, `get_commands`, events `agent_start`, `agent_end`, `tool_execution_end`) but the docs say it is not tested against a pinned Pi release. It reaches the mock only through its custom-provider registry (`~/.octet/credentials/custom.json`), which speaks OpenAI Chat Completions; the Anthropic and OpenAI providers are built in with fixed hosts, so Messages and Responses cannot be pointed at the mock. Full access is the default (no approval prompts). `OCTET_OFFLINE` skips model discovery, the models.dev refresh and the interactive start-up release check; the arm declares the model with its limits, so no `GET /models` is sent. The release is signed with Sigstore (keyless, GitHub Actions): the pinned archive hashes are those of `OCTET_SHA256SUMS`, whose signature was checked with cosign 3.1.3 the way `install-octet.sh` does (`verify-blob --bundle OCTET_SHA256SUMS.sigstore.json`, identity `release-octet.yml@refs/tags/v0.9.4`, workflow commit 7d31ad64). The task named v0.9.5, which has no published release (the repository version is 0.9.5 and the latest release tag is v0.9.4), so 0.9.4 is pinned."
 
 [artifact.linux-x64]
-url = "https://github.com/skaft-software/octet/releases/download/v0.10.7/octet-0.10.7-x86_64-unknown-linux-gnu.tar.gz"
-sha256 = "3673692299aa4bc46c6aa816a8ac1643e5d268764c1d46a11d1f04e723faea1c"
-checksums = "https://github.com/skaft-software/octet/releases/download/v0.10.7/OCTET_SHA256SUMS"
-exe = "octet-0.10.7-x86_64-unknown-linux-gnu/octet"
+url = "https://github.com/skaft-software/octet/releases/download/v0.10.10/octet-0.10.10-x86_64-unknown-linux-gnu.tar.gz"
+sha256 = "2fa5bbaabeca59db54e6273d8ac80f81de1e08f52f792ba6ebdf07063cf00363"
+checksums = "https://github.com/skaft-software/octet/releases/download/v0.10.10/OCTET_SHA256SUMS"
+exe = "octet-0.10.10-x86_64-unknown-linux-gnu/octet"
 
 [artifact.darwin-arm64]
-url = "https://github.com/skaft-software/octet/releases/download/v0.10.7/octet-0.10.7-aarch64-apple-darwin.tar.gz"
-sha256 = "f88b62704ea4c95eea666f7bb2355961e210cb9073ed1b5b1ac55ca925c534f3"
-checksums = "https://github.com/skaft-software/octet/releases/download/v0.10.7/OCTET_SHA256SUMS"
-exe = "octet-0.10.7-aarch64-apple-darwin/octet"
+url = "https://github.com/skaft-software/octet/releases/download/v0.10.10/octet-0.10.10-aarch64-apple-darwin.tar.gz"
+sha256 = "07873d8b1de110adddde4e68540788311f66c33739e194b7abc834e5ae0c430e"
+checksums = "https://github.com/skaft-software/octet/releases/download/v0.10.10/OCTET_SHA256SUMS"
+exe = "octet-0.10.10-aarch64-apple-darwin/octet"
 
 [artifact.darwin-x64]
-url = "https://github.com/skaft-software/octet/releases/download/v0.10.7/octet-0.10.7-x86_64-apple-darwin.tar.gz"
-sha256 = "5daf971b8f61b9ea5be3f5a561eb909b310c2022e01645436d58a4d79461ba05"
-checksums = "https://github.com/skaft-software/octet/releases/download/v0.10.7/OCTET_SHA256SUMS"
-exe = "octet-0.10.7-x86_64-apple-darwin/octet"
+url = "https://github.com/skaft-software/octet/releases/download/v0.10.10/octet-0.10.10-x86_64-apple-darwin.tar.gz"
+sha256 = "7a09df8898bfb1a3fb78fd2bdc1e00dc5f8f0dbe714cae3aa580af08609bc23f"
+checksums = "https://github.com/skaft-software/octet/releases/download/v0.10.10/OCTET_SHA256SUMS"
+exe = "octet-0.10.10-x86_64-apple-darwin/octet"
 
 [endpoint]
 apis = ["openai-completions"]

@@ -1,23 +1,23 @@
 name = "pig-tip"
-label = "PiG 0.9.0"
-homepage = "https://github.com/MichaelKinsy/PiG"
+label = "PiG 0.9.6"
+homepage = "https://github.com/Pi-in-Go/PiG"
 relation = "pi-port"
 licence = "MIT"
-licence_url = "https://github.com/MichaelKinsy/PiG/blob/main/LICENSE"
+licence_url = "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE"
 restrictions = ""
-version = "0.9.0+1.7.0"
-notes = "PiG 0.5.0, built the way its release workflow builds the release binary (.github/workflows/release-candidate.yml at this commit): Go from .go-version (1.27.2, also Buffon's pin in runtimes.toml), CGO off, -trimpath, and the same -ldflags, update URL, trust root and source version included. Go builds are reproducible, so once the release is published Buffon checks this binary's sha256 against the release archive's and switches to the archive (arms/pig-0.5.0). -buildvcs=false matches the release, which builds from a source archive with no VCS metadata. The repository location is not part of the manifest: the site profile or the environment names it (BUFFON_SOURCE_REPO_PIG_TIP), as a URL or a local clone."
+version = "0.9.6+1.10.0"
+notes = "PiG 0.9.6, built the way its release workflow builds the release binary (.github/workflows/release-candidate.yml at this commit): Go from .go-version (1.27.5, also Buffon's pin in runtimes.toml), CGO off, -trimpath, and the same -ldflags, update URL, trust root and source version included. -buildvcs=false matches the release, which builds from a source archive with no VCS metadata. The repository location is not part of the manifest: the site profile or the environment names it (BUFFON_SOURCE_REPO_PIG_TIP), as a URL or a local clone."
 trust = "source"
-caveat = "This PiG build (the 0.9.0 release) tracks Pi 1.7.0 (its UpstreamVersion), the same Pi version as the reference arm pi-node."
+caveat = "This PiG build (the 0.9.6 release) tracks Pi 1.10.0 (its UpstreamVersion)."
 previous = "pig-0.4.1"
 
 [source]
 repo_env = "BUFFON_SOURCE_REPO_PIG_TIP"
-commit = "3a5a35ae8ae17f89288fbcc2fc5ed3397357e7ee"
-tree = "2dc59fff8e608e27d24a4d4e8541e99911a5aaaf"
+commit = "6815f23d4601e255972e07a11c15347d7f618311"
+tree = "da781fe5d9d69942c07a315474b2456ac623ede5"
 toolchain = "go"
 package = "./cmd/pig"
-build = ["go", "build", "-buildvcs=false", "-trimpath", "-ldflags", "-s -w -X github.com/MichaelKinsy/PiG/coding/cli.Build=3a5a35ae8ae17f89288fbcc2fc5ed3397357e7ee -X github.com/MichaelKinsy/PiG/internal/codingagent.DefaultUpdateURL=https://github.com/MichaelKinsy/PiG/releases/latest/download/update.json -X github.com/MichaelKinsy/PiG/internal/codingagent.DefaultUpdateTrustRoot=LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUNvd0JRWURLMlZ3QXlFQVFBdUtJTHRmc0FpbWdabnRpZ2UydzRGRy9QeDFQeU5HampHYXlEalREM0k9Ci0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLQo= -X github.com/MichaelKinsy/PiG/coding/pigletbuild.releaseSourceVersion=v0.9.0", "-o", "{out}", "{package}"]
+build = ["go", "build", "-buildvcs=false", "-trimpath", "-ldflags", "-s -w -X github.com/Pi-in-Go/PiG/coding/cli.Build=6815f23d4601e255972e07a11c15347d7f618311 -X github.com/Pi-in-Go/PiG/internal/codingagent.DefaultUpdateURL=https://github.com/Pi-in-Go/PiG/releases/latest/download/update.json -X github.com/Pi-in-Go/PiG/internal/codingagent.DefaultUpdateTrustRoot=LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUNvd0JRWURLMlZ3QXlFQVFBdUtJTHRmc0FpbWdabnRpZ2UydzRGRy9QeDFQeU5HampHYXlEalREM0k9Ci0tLS0tRU5EIFBVQkxJQyBLRVktLS0tLQo= -X github.com/Pi-in-Go/PiG/coding/pigletbuild.releaseSourceVersion=v0.9.6", "-o", "{out}", "{package}"]
 env = { CGO_ENABLED = "0", GOFLAGS = "", GOTOOLCHAIN = "local" }
 
 [runtime]                          # the Node sidecar for TypeScript extensions (pi_extensions = "sidecar") needs Node 22.13 or later on PATH
@@ -55,4 +55,4 @@ exact_requests = true
 [renderer]
 pty = "fullscreen"
 [version_check]
-contains = "1.7.0"
+contains = "1.10.0"

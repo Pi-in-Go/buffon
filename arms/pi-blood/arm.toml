@@ -1,0 +1,57 @@
+name = "pi-blood"
+label = "pi-blood"
+homepage = "https://github.com/arhen/pi-blood"
+relation = "pi-port"
+licence = "MIT"
+licence_url = "https://github.com/arhen/pi-blood/blob/main/LICENSE"
+restrictions = ""
+version = "0.1.8-alpha"
+notes = "Pi ported to Blood (targets Pi 1.12.0, Blood 0.0.23). Alpha release; prebuilt native binaries for linux-x64 (glibc >= 2.35, AVX2), linux-arm64 (glibc >= 2.35) and darwin-arm64 (macOS >= 15). Reads Pi's models.json and settings.json from PI_BLOOD_DIR. Extensions are plain JavaScript in embedded QuickJS (Pi TypeScript extensions do not load without changes)."
+
+[artifact.linux-x64]
+url = "https://github.com/arhen/pi-blood/releases/download/v0.1.8-alpha/pi-blood-linux-x86_64.tar.gz"
+sha256 = "190f9c3c5b7c0cf558b2b68682a2bc4a64b6181e7ebb840cc38497b640be8dc3"
+checksums = "https://github.com/arhen/pi-blood/releases/download/v0.1.8-alpha/pi-blood-linux-x86_64.tar.gz.sha256"
+exe = "pi-blood"
+
+[artifact.linux-arm64]
+url = "https://github.com/arhen/pi-blood/releases/download/v0.1.8-alpha/pi-blood-linux-arm64.tar.gz"
+sha256 = "34f423898471c9d03dcea4d7f14e1e0eb770f842a6a578fa99cb1de3d8e1a62c"
+checksums = "https://github.com/arhen/pi-blood/releases/download/v0.1.8-alpha/pi-blood-linux-arm64.tar.gz.sha256"
+exe = "pi-blood"
+
+[artifact.darwin-arm64]
+url = "https://github.com/arhen/pi-blood/releases/download/v0.1.8-alpha/pi-blood-macos-arm64.tar.gz"
+sha256 = "fff1da36c2936a63ed19f28c4a83658a7be49ee3b52daddd84635090956ec81e"
+checksums = "https://github.com/arhen/pi-blood/releases/download/v0.1.8-alpha/pi-blood-macos-arm64.tar.gz.sha256"
+exe = "pi-blood"
+
+[endpoint]
+apis = ["openai-completions", "anthropic-messages", "openai-responses"]
+writer = "writer.py"
+
+[env]
+PI_OFFLINE = "1"
+PI_SKIP_VERSION_CHECK = "1"
+PI_TELEMETRY = "0"
+PI_BLOOD_DIR = "{agent_dir}"
+
+[state]
+dirs = ["$HOME/.agent", "$HOME/.pi-blood", "$XDG_CONFIG_HOME", "$XDG_DATA_HOME", "$XDG_CACHE_HOME", "$XDG_STATE_HOME"]
+
+[modes]
+version = ["--version"]
+print = ["--provider", "bench", "--model", "{model}", "--no-session", "-p", "{prompt}"]
+print_session = ["--provider", "bench", "--model", "{model}", "--session", "{session}", "-p", "{prompt}"]
+rpc = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--no-session"]
+rpc_session = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--session-dir", "{session_dir}"]
+rpc_resume = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--session", "{session}"]
+pty = ["--provider", "bench", "--model", "{model}", "--no-session", "--tui-mode", "fullscreen"]
+
+[capabilities]
+pi_extensions = "none"
+pi_session_format = true
+exact_requests = true
+
+[renderer]
+pty = "fullscreen"
