@@ -82,25 +82,22 @@ footer.foot .brand{font-size:.95rem;margin-bottom:.5rem}
 <blockquote><p><strong>PROVISIONAL.</strong> The run was not on quiet dedicated hardware by the runner's own detection. These grades are for reading, never for publication, and never a public leaderboard row.</p>
 <ul>
 <li>run 1: the site profile does not claim dedicated hardware</li>
-<li>run 1: a pinned CPU scales its clock with load: 52 (powersave), 53 (powersave), 54 (powersave), 55 (powersave)</li>
-<li>run 1: CPUs 52-55,148-151 were busy with other work before the run (up to 9%)</li>
-<li>run 1: CPUs 52-55,148-151 were busy with other work after the run (up to 8%)</li>
-<li>run 1: the calibration gate failed (max CV 7.5% &gt; 5%)</li>
-<li>run 1: host class B (shared, provisional): SMT siblings [148, 149, 150, 151, 152] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['powersave'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition</li>
+<li>run 1: a pinned CPU scales its clock with load: 26 (schedutil), 27 (schedutil), 28 (schedutil), 29 (schedutil)</li>
+<li>run 1: host class B (shared, provisional): SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition</li>
 </ul></blockquote>
-<p><strong>Trust: Noisy</strong> (host class B). SMT siblings [148, 149, 150, 151, 152] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['powersave'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition</p>
-<p>Method version 1 (<code>c585418aa131</code>), weights profile <code>default</code>, reference <code>pi-node</code> = 70 (C-) in every family. A score of 70 is the reference's; each halving of cost in a family is +10 points and each doubling -10. A letter is the school band of the rounded score (A 90, B 80, C 70, D 60, F below; + and - at the top and bottom 3 points). Run notes: 13.</p>
+<p><strong>Trust: Shared</strong> (host class B). SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition</p>
+<p>Method version 1 (<code>c585418aa131</code>), weights profile <code>default</code>, reference <code>pi-node</code> = 70 (C-) in every family. A score of 70 is the reference's; each halving of cost in a family is +10 points and each doubling -10. A letter is the school band of the rounded score (A 90, B 80, C 70, D 60, F below; + and - at the top and bottom 3 points). Run notes: 10.</p>
 <h2 id="pi-faithful-entries-faithfulness-90-or-more-provisional">Pi-faithful entries (faithfulness 90 or more) — PROVISIONAL</h2>
 <table><thead><tr><th>rank (range)</th><th>entry</th><th>Pi Harness Score</th><th>Pi-faithful</th><th>coverage</th><th>cost</th><th>interval</th><th>across weight profiles</th></tr></thead><tbody>
 <tr><td>1</td><td>pi-node (Pi on Node)</td><td><strong>70 (C-)</strong> PROVISIONAL</td><td class=num>100</td><td>2/9 (7 not run)</td><td>npm ci --ignore-scripts; 125.6 MB + node 202 MB; linux-x64</td><td>70-70</td><td>70-70, rank 1-1</td></tr>
 </tbody></table>
 <h2 id="faithfulness-not-measured-ranked-apart-until-it-is-provisional">Faithfulness not measured (ranked apart until it is) — PROVISIONAL</h2>
 <table><thead><tr><th>rank (range)</th><th>entry</th><th>Pi Harness Score</th><th>Pi-faithful</th><th>coverage</th><th>cost</th><th>interval</th><th>across weight profiles</th></tr></thead><tbody>
-<tr><td>1 (1-2)</td><td>blood-jan (pi-blood 0.1.14-alpha)</td><td><strong>100 (A+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>2/9 (7 not run)</td><td>release archive; 17.3 MB; linux-x64</td><td>100-100</td><td>100-100, rank 1-2</td></tr>
-<tr><td>1 (1-2)</td><td>bloodborne-053 (bloodborne 0.5.3)</td><td><strong>100 (A+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>2/9 (7 not run)</td><td>release archive; 11.0 MB; linux-x64</td><td>100-100</td><td>100-100, rank 1-1</td></tr>
-<tr><td>3 (3-5)</td><td>pig-096 (PiG 0.9.6)</td><td><strong>98 (A+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>2/9 (7 not run)</td><td>release archive; 64.3 MB; linux-x64</td><td>92-98</td><td>96-99, rank 3-3</td></tr>
-<tr><td>4 (3-5)</td><td>pig-095 (PiG 0.9.5)</td><td><strong>98 (A+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>2/9 (7 not run)</td><td>release archive; 64.1 MB; linux-x64</td><td>98-98</td><td>96-99, rank 4-4</td></tr>
-<tr><td>5 (3-5)</td><td>bolt-174 (Pi-Bolt 1.7.4)</td><td><strong>93 (A)</strong> PROVISIONAL</td><td class=num>not measured</td><td>2/9 (7 not run)</td><td>release archive; 168.7 MB; linux-x64</td><td>93-99</td><td>87-98, rank 5-5</td></tr>
+<tr><td>1 (1-3)</td><td>blood-jan (pi-blood 0.1.14-alpha)</td><td><strong>100 (A+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>2/9 (7 not run)</td><td>release archive; 17.3 MB; linux-x64</td><td>100-100</td><td>100-100, rank 1-1</td></tr>
+<tr><td>1 (1-3)</td><td>bloodborne-053 (bloodborne 0.5.3)</td><td><strong>100 (A+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>2/9 (7 not run)</td><td>release archive; 11.0 MB; linux-x64</td><td>100-100</td><td>100-100, rank 1-1</td></tr>
+<tr><td>1 (1-3)</td><td>bolt-174 (Pi-Bolt 1.7.4)</td><td><strong>100 (A+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>2/9 (7 not run)</td><td>release archive; 168.7 MB; linux-x64</td><td>100-100</td><td>94-100, rank 1-5</td></tr>
+<tr><td>4 (4-5)</td><td>pig-095 (PiG 0.9.5)</td><td><strong>98 (A+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>2/9 (7 not run)</td><td>release archive; 64.1 MB; linux-x64</td><td>98-99</td><td>96-100, rank 1-4</td></tr>
+<tr><td>5 (4-5)</td><td>pig-096 (PiG 0.9.6)</td><td><strong>98 (A+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>2/9 (7 not run)</td><td>release archive; 64.3 MB; linux-x64</td><td>98-98</td><td>96-100, rank 1-5</td></tr>
 </tbody></table>
 <p>Entries whose 95% intervals overlap are tied in rank: a range in brackets is the best and worst rank the interval allows. If the rank changes across the four weight profiles (equal, cpu-heavy, memory-heavy, extension-heavy) the last column says so.</p>
 <h2 id="below-the-reference-provisional">Below the reference — PROVISIONAL</h2>

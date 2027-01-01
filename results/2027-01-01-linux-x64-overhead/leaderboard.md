@@ -3,15 +3,12 @@
 > **PROVISIONAL.** The run was not on quiet dedicated hardware by the runner's own detection. These grades are for reading, never for publication, and never a public leaderboard row.
 >
 > - run 1: the site profile does not claim dedicated hardware
-> - run 1: a pinned CPU scales its clock with load: 52 (powersave), 53 (powersave), 54 (powersave), 55 (powersave)
-> - run 1: CPUs 52-55,148-151 were busy with other work before the run (up to 9%)
-> - run 1: CPUs 52-55,148-151 were busy with other work after the run (up to 8%)
-> - run 1: the calibration gate failed (max CV 7.5% > 5%)
-> - run 1: host class B (shared, provisional): SMT siblings [148, 149, 150, 151, 152] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['powersave'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition
+> - run 1: a pinned CPU scales its clock with load: 26 (schedutil), 27 (schedutil), 28 (schedutil), 29 (schedutil)
+> - run 1: host class B (shared, provisional): SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition
 
-**Trust: Noisy** (host class B). SMT siblings [148, 149, 150, 151, 152] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['powersave'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition
+**Trust: Shared** (host class B). SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition
 
-Method version 1 (`c585418aa131`), weights profile `default`, reference `pi-node` = 70 (C-) in every family. A score of 70 is the reference's; each halving of cost in a family is +10 points and each doubling -10. A letter is the school band of the rounded score (A 90, B 80, C 70, D 60, F below; + and - at the top and bottom 3 points). Run notes: 13.
+Method version 1 (`c585418aa131`), weights profile `default`, reference `pi-node` = 70 (C-) in every family. A score of 70 is the reference's; each halving of cost in a family is +10 points and each doubling -10. A letter is the school band of the rounded score (A 90, B 80, C 70, D 60, F below; + and - at the top and bottom 3 points). Run notes: 10.
 
 ## Pi-faithful entries (faithfulness 90 or more) — PROVISIONAL
 
@@ -23,11 +20,11 @@ Method version 1 (`c585418aa131`), weights profile `default`, reference `pi-node
 
 | rank (range) | entry | Pi Harness Score | Pi-faithful | coverage | cost | interval | across weight profiles |
 |---|---|---|---:|---|---|---|---|
-| 1 (1-2) | blood-jan (pi-blood 0.1.14-alpha) | **100 (A+)** PROVISIONAL | not measured | 2/9 (7 not run) | release archive; 17.3 MB; linux-x64 | 100-100 | 100-100, rank 1-2 |
-| 1 (1-2) | bloodborne-053 (bloodborne 0.5.3) | **100 (A+)** PROVISIONAL | not measured | 2/9 (7 not run) | release archive; 11.0 MB; linux-x64 | 100-100 | 100-100, rank 1-1 |
-| 3 (3-5) | pig-096 (PiG 0.9.6) | **98 (A+)** PROVISIONAL | not measured | 2/9 (7 not run) | release archive; 64.3 MB; linux-x64 | 92-98 | 96-99, rank 3-3 |
-| 4 (3-5) | pig-095 (PiG 0.9.5) | **98 (A+)** PROVISIONAL | not measured | 2/9 (7 not run) | release archive; 64.1 MB; linux-x64 | 98-98 | 96-99, rank 4-4 |
-| 5 (3-5) | bolt-174 (Pi-Bolt 1.7.4) | **93 (A)** PROVISIONAL | not measured | 2/9 (7 not run) | release archive; 168.7 MB; linux-x64 | 93-99 | 87-98, rank 5-5 |
+| 1 (1-3) | blood-jan (pi-blood 0.1.14-alpha) | **100 (A+)** PROVISIONAL | not measured | 2/9 (7 not run) | release archive; 17.3 MB; linux-x64 | 100-100 | 100-100, rank 1-1 |
+| 1 (1-3) | bloodborne-053 (bloodborne 0.5.3) | **100 (A+)** PROVISIONAL | not measured | 2/9 (7 not run) | release archive; 11.0 MB; linux-x64 | 100-100 | 100-100, rank 1-1 |
+| 1 (1-3) | bolt-174 (Pi-Bolt 1.7.4) | **100 (A+)** PROVISIONAL | not measured | 2/9 (7 not run) | release archive; 168.7 MB; linux-x64 | 100-100 | 94-100, rank 1-5 |
+| 4 (4-5) | pig-095 (PiG 0.9.5) | **98 (A+)** PROVISIONAL | not measured | 2/9 (7 not run) | release archive; 64.1 MB; linux-x64 | 98-99 | 96-100, rank 1-4 |
+| 5 (4-5) | pig-096 (PiG 0.9.6) | **98 (A+)** PROVISIONAL | not measured | 2/9 (7 not run) | release archive; 64.3 MB; linux-x64 | 98-98 | 96-100, rank 1-5 |
 
 Entries whose 95% intervals overlap are tied in rank: a range in brackets is the best and worst rank the interval allows. If the rank changes across the four weight profiles (equal, cpu-heavy, memory-heavy, extension-heavy) the last column says so.
 

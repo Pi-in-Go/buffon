@@ -195,8 +195,8 @@
     },
     "ext10": {
      "status": "scored",
-     "score": 99.19095995489047,
-     "ratio": 0.13221007303323026,
+     "score": 100.0,
+     "ratio": 0.10320809027130619,
      "cells": 4,
      "ref_cells": 4,
      "ties": 0,
@@ -284,14 +284,14 @@
    },
    "coverage": "1/9 (8 not run)",
    "covered": 1,
-   "overall_exact": 99.19095995489047,
-   "overall": 99,
+   "overall_exact": 100.0,
+   "overall": 100,
    "letter": "A+",
    "no_score_reason": null,
    "faithfulness": null,
    "ci": [
-    98.83563039547134,
-    99.62434688331523
+    100.0,
+    100.0
    ],
    "table": "faithfulness-unmeasured",
    "rank": 1,
@@ -301,15 +301,15 @@
    ],
    "profiles": {
     "default": {
-     "score": 99,
+     "score": 100,
      "rank": 1
     },
     "equal": {
-     "score": 99,
+     "score": 100,
      "rank": 1
     },
     "cpu-heavy": {
-     "score": 98,
+     "score": 100,
      "rank": 1
     },
     "memory-heavy": {
@@ -317,7 +317,7 @@
      "rank": 1
     },
     "extension-heavy": {
-     "score": 99,
+     "score": 100,
      "rank": 1
     }
    }
@@ -344,8 +344,8 @@
     },
     "ext10": {
      "status": "scored",
-     "score": 92.61443979602363,
-     "ratio": 0.20856312652579945,
+     "score": 95.03052029181296,
+     "ratio": 0.17640311853041468,
      "cells": 4,
      "ref_cells": 4,
      "ties": 0,
@@ -433,14 +433,14 @@
    },
    "coverage": "1/9 (8 not run)",
    "covered": 1,
-   "overall_exact": 92.61443979602363,
-   "overall": 93,
+   "overall_exact": 95.03052029181296,
+   "overall": 95,
    "letter": "A",
    "no_score_reason": null,
    "faithfulness": null,
    "ci": [
-    92.44149066660215,
-    92.74216146445373
+    93.65369699989593,
+    95.49181070794091
    ],
    "table": "faithfulness-unmeasured",
    "rank": 2,
@@ -450,23 +450,23 @@
    ],
    "profiles": {
     "default": {
-     "score": 93,
+     "score": 95,
      "rank": 2
     },
     "equal": {
-     "score": 93,
+     "score": 95,
      "rank": 2
     },
     "cpu-heavy": {
-     "score": 96,
+     "score": 99,
      "rank": 2
     },
     "memory-heavy": {
-     "score": 90,
+     "score": 91,
      "rank": 2
     },
     "extension-heavy": {
-     "score": 93,
+     "score": 95,
      "rank": 2
     }
    }
@@ -493,8 +493,8 @@
     },
     "ext10": {
      "status": "scored",
-     "score": 82.67001847238335,
-     "ratio": 0.4155223987582615,
+     "score": 82.83166930688957,
+     "ratio": 0.41089254753235677,
      "cells": 4,
      "ref_cells": 4,
      "ties": 0,
@@ -582,14 +582,14 @@
    },
    "coverage": "1/9 (8 not run)",
    "covered": 1,
-   "overall_exact": 82.67001847238335,
+   "overall_exact": 82.83166930688957,
    "overall": 83,
    "letter": "B",
    "no_score_reason": null,
    "faithfulness": null,
    "ci": [
-    82.10813250238832,
-    83.06649239144207
+    82.52684686378645,
+    83.00426812116622
    ],
    "table": "faithfulness-unmeasured",
    "rank": 3,
@@ -611,7 +611,7 @@
      "rank": 3
     },
     "memory-heavy": {
-     "score": 84,
+     "score": 83,
      "rank": 3
     },
     "extension-heavy": {
@@ -642,8 +642,8 @@
     },
     "ext10": {
      "status": "scored",
-     "score": 66.51443558820468,
-     "ratio": 1.2732859414097726,
+     "score": 66.95336721520395,
+     "ratio": 1.2351303270627503,
      "cells": 4,
      "ref_cells": 4,
      "ties": 0,
@@ -731,14 +731,14 @@
    },
    "coverage": "1/9 (8 not run)",
    "covered": 1,
-   "overall_exact": 66.51443558820468,
+   "overall_exact": 66.95336721520395,
    "overall": 67,
    "letter": "D+",
    "no_score_reason": null,
    "faithfulness": null,
    "ci": [
-    66.29004625608557,
-    66.66595303162529
+    66.65001677148348,
+    67.13813489243157
    ],
    "table": "faithfulness-unmeasured",
    "rank": 6,
@@ -756,11 +756,11 @@
      "rank": 6
     },
     "cpu-heavy": {
-     "score": 68,
+     "score": 67,
      "rank": 6
     },
     "memory-heavy": {
-     "score": 65,
+     "score": 67,
      "rank": 6
     },
     "extension-heavy": {
@@ -791,8 +791,8 @@
     },
     "ext10": {
      "status": "scored",
-     "score": 81.39092971154514,
-     "ratio": 0.45404494803846346,
+     "score": 81.96444981930432,
+     "ratio": 0.4363491881509159,
      "cells": 4,
      "ref_cells": 4,
      "ties": 0,
@@ -880,14 +880,14 @@
    },
    "coverage": "1/9 (8 not run)",
    "covered": 1,
-   "overall_exact": 81.39092971154514,
-   "overall": 81,
+   "overall_exact": 81.96444981930432,
+   "overall": 82,
    "letter": "B-",
    "no_score_reason": null,
    "faithfulness": null,
    "ci": [
-    81.1159885496449,
-    81.72491374010315
+    81.75887508083696,
+    82.13678106216886
    ],
    "table": "faithfulness-unmeasured",
    "rank": 4,
@@ -897,15 +897,15 @@
    ],
    "profiles": {
     "default": {
-     "score": 81,
+     "score": 82,
      "rank": 4
     },
     "equal": {
-     "score": 81,
+     "score": 82,
      "rank": 4
     },
     "cpu-heavy": {
-     "score": 80,
+     "score": 81,
      "rank": 4
     },
     "memory-heavy": {
@@ -913,7 +913,7 @@
      "rank": 4
     },
     "extension-heavy": {
-     "score": 81,
+     "score": 82,
      "rank": 4
     }
    }
@@ -940,8 +940,8 @@
     },
     "ext10": {
      "status": "scored",
-     "score": 68.56535536428034,
-     "ratio": 1.1045543919529115,
+     "score": 67.68775237010136,
+     "ratio": 1.1738310396732787,
      "cells": 4,
      "ref_cells": 4,
      "ties": 0,
@@ -1029,14 +1029,14 @@
    },
    "coverage": "1/9 (8 not run)",
    "covered": 1,
-   "overall_exact": 68.56535536428034,
-   "overall": 69,
+   "overall_exact": 67.68775237010136,
+   "overall": 68,
    "letter": "D+",
    "no_score_reason": null,
    "faithfulness": null,
    "ci": [
-    68.43703601854588,
-    68.73560463212698
+    67.450971816943,
+    67.93517848776615
    ],
    "table": "faithfulness-unmeasured",
    "rank": 5,
@@ -1046,23 +1046,23 @@
    ],
    "profiles": {
     "default": {
-     "score": 69,
-     "rank": 5
-    },
-    "equal": {
-     "score": 69,
-     "rank": 5
-    },
-    "cpu-heavy": {
-     "score": 69,
-     "rank": 5
-    },
-    "memory-heavy": {
      "score": 68,
      "rank": 5
     },
+    "equal": {
+     "score": 68,
+     "rank": 5
+    },
+    "cpu-heavy": {
+     "score": 68,
+     "rank": 5
+    },
+    "memory-heavy": {
+     "score": 67,
+     "rank": 5
+    },
     "extension-heavy": {
-     "score": 69,
+     "score": 68,
      "rank": 5
     }
    }
@@ -1071,34 +1071,30 @@
  "provisional": true,
  "reasons": [
   "run 1: the site profile does not claim dedicated hardware",
-  "run 1: a pinned CPU scales its clock with load: 52 (powersave), 53 (powersave), 54 (powersave), 55 (powersave)",
-  "run 1: CPUs 52-55,148-151 were busy with other work before the run (up to 14%)",
-  "run 1: CPUs 52-55,148-151 were busy with other work after the run (up to 12%)",
-  "run 1: the calibration gate failed (max CV 6.7% > 5%)",
-  "run 1: host class B (shared, provisional): SMT siblings [148, 149, 150, 151, 152] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['powersave'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition",
-  "run 1: 72 samples waited for the host to quiet down (longest 36 s) and 0 gave up waiting"
+  "run 1: a pinned CPU scales its clock with load: 26 (schedutil), 27 (schedutil), 28 (schedutil), 29 (schedutil)",
+  "run 1: the calibration gate failed (max CV 5.3% > 5%)",
+  "run 1: host class B (shared, provisional): SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition",
+  "run 1: 1 samples waited for the host to quiet down (longest 2 s) and 0 gave up waiting"
  ],
- "notes": 11,
+ "notes": 9,
  "seed": 20261011,
  "resamples": 1000,
  "trust": {
   "badge": "Noisy",
   "host_class": "B",
   "reasons": [
-   "SMT siblings [148, 149, 150, 151, 152] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time",
-   "governor(s) ['powersave'] scale the clock",
+   "SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time",
+   "governor(s) ['schedutil'] scale the clock",
    "turbo is on",
    "other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition",
-   "calibration above the limit: the reference arm varies by 6.7% between identical runs (limit 5%)",
-   "72 sample(s) waited for the host to quiet down (longest 36 s)",
+   "calibration above the limit: the reference arm varies by 5.3% between identical runs (limit 5%)",
+   "1 sample(s) waited for the host to quiet down (longest 2 s)",
    "no instruction counters (perf_event_open refused ([Errno 1] Operation not permitted): perf_event_paranoid is 4; instruction counts are unavailable and CPU time is the headline for this run): CPU time is the headline",
    "the site profile does not claim dedicated hardware",
-   "a pinned CPU scales its clock with load: 52 (powersave), 53 (powersave), 54 (powersave), 55 (powersave)",
-   "CPUs 52-55,148-151 were busy with other work before the run (up to 14%)",
-   "CPUs 52-55,148-151 were busy with other work after the run (up to 12%)",
-   "the calibration gate failed (max CV 6.7% > 5%)",
-   "host class B (shared, provisional): SMT siblings [148, 149, 150, 151, 152] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['powersave'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition",
-   "72 samples waited for the host to quiet down (longest 36 s) and 0 gave up waiting"
+   "a pinned CPU scales its clock with load: 26 (schedutil), 27 (schedutil), 28 (schedutil), 29 (schedutil)",
+   "the calibration gate failed (max CV 5.3% > 5%)",
+   "host class B (shared, provisional): SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition",
+   "1 samples waited for the host to quiet down (longest 2 s) and 0 gave up waiting"
   ],
   "headline": "CPU time",
   "headline_why": "perf_event_open refused ([Errno 1] Operation not permitted): perf_event_paranoid is 4; instruction counts are unavailable and CPU time is the headline for this run",

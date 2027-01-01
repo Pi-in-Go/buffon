@@ -13,9 +13,9 @@ No loss.
 | pi-node | 70 C- | not run | not run | not run | 70 C- | not run | not run | not run | not run | **70 (C-)** PROVISIONAL |
 | blood-jan | 100 A+ | not run | not run | not run | 100 A+ | not run | not run | not run | not run | **100 (A+)** PROVISIONAL |
 | bloodborne-053 | 100 A+ | not run | not run | not run | 100 A+ | not run | not run | not run | not run | **100 (A+)** PROVISIONAL |
-| bolt-174 | 91 A- | not run | not run | not run | 99 A+ | not run | not run | not run | not run | **93 (A)** PROVISIONAL |
-| pig-095 | 100 A+ | not run | not run | not run | 93 A | not run | not run | not run | not run | **98 (A+)** PROVISIONAL |
-| pig-096 | 100 A+ | not run | not run | not run | 93 A | not run | not run | not run | not run | **98 (A+)** PROVISIONAL |
+| bolt-174 | 100 A+ | not run | not run | not run | 100 A+ | not run | not run | not run | not run | **100 (A+)** PROVISIONAL |
+| pig-095 | 100 A+ | not run | not run | not run | 95 A | not run | not run | not run | not run | **98 (A+)** PROVISIONAL |
+| pig-096 | 100 A+ | not run | not run | not run | 95 A | not run | not run | not run | not run | **98 (A+)** PROVISIONAL |
 
 ## Why a cell is not a score
 

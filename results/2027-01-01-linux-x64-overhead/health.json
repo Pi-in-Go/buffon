@@ -1,13 +1,13 @@
 {
- "notes": 13,
- "summary": "13 notes: calibration_cv 7.5%, aa_cv_cpu 23.4%, aa_gap_max 80.0%, aa_floor_median 4.9%, aa_floor_max 582.8%, outlier_fraction 2.6%, flagged_fraction 98.4%, foreign_cpu_p95 18.1%, gate_slow_fraction 11.0%, clock_deviation 61.9%, hardware, calibration_ran, clock_policy",
+ "notes": 10,
+ "summary": "10 notes: calibration_cv 5.0%, aa_cv_cpu 12.0%, aa_gap_max 69.8%, aa_floor_median 5.9%, aa_floor_max 49400.0%, outlier_fraction 2.7%, flagged_fraction 99.7%, clock_deviation 27.5%, hardware, clock_policy",
  "checks": [
   {
    "id": "calibration_cv",
    "title": "Calibration: CV of the reference's CPU time between identical runs",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.07459538820530771,
+   "value": 0.049518603394176235,
    "usual": 0.02,
    "status": "note",
    "meaning": "How much the reference's CPU time varied between identical calibration runs. Lower means a quieter host.",
@@ -18,87 +18,65 @@
    "title": "A/A CV of CPU metrics, median over arms and cells",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.23432450213269695,
+   "value": 0.1202111963504949,
    "usual": 0.02,
    "status": "note",
    "meaning": "How much CPU time varies from round to round for one harness. Lower means a quieter host.",
-   "detail": "overhead/print chat peak_rss_mib pig-095-b: 119.2%; overhead/print chat peak_rss_mib pig-095: 113.6%; overhead/print chat peak_rss_mib pig-096-b: 105.1%"
+   "detail": "overhead/print chat peak_rss_mib pig-096: 113.1%; overhead/print chat peak_rss_mib pig-095-b: 98.7%; overhead/print chat peak_rss_mib pig-095: 97.5%"
   },
   {
    "id": "aa_gap_max",
    "title": "A/A gap between a harness and its own copy, largest cell",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.8003769520732364,
+   "value": 0.6975228161668839,
    "usual": 0.05,
    "status": "note",
    "meaning": "The largest gap between a harness and its identical copy, and the cell where it happened.",
-   "detail": "overhead/print chat peak_rss_mib bolt-174: 80.0%; overhead/print-tools chat teardown_ms pig-095: 54.4%; overhead/print chat teardown_ms pig-096: 51.2%"
+   "detail": "overhead/version - peak_mem_mib blood-jan: 69.8%; longsession/resume-n chat turn_cpu_ms bolt-174: 35.3%; overhead/print-tools chat turn_cpu_ms blood-jan: 33.1%"
   },
   {
    "id": "aa_floor_median",
    "title": "A/A noise floor, median over scored cells",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.04879525137232288,
+   "value": 0.05877289599549351,
    "usual": 0.03,
    "status": "note",
    "meaning": "The smallest difference the identical copies cannot tell from noise, in the usual cell. Smaller differences than this are not resolved.",
-   "detail": "overhead/print chat teardown_ms: 582.8%; overhead/print chat peak_rss_mib: 484.5%; overhead/print chat peak_rss_mib: 478.3%"
+   "detail": "overhead/version - peak_mem_mib: 49400.0%; overhead/print chat peak_rss_mib: 489.0%; overhead/version - peak_mem_mib: 239.0%"
   },
   {
    "id": "aa_floor_max",
    "title": "A/A noise floor, worst scored cell",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 5.8282630659187005,
+   "value": 494.0,
    "usual": 0.15,
    "status": "note",
    "meaning": "The same floor in the noisiest cell. Comparisons in that cell resolve only larger differences.",
-   "detail": "overhead/print chat teardown_ms: 582.8%; overhead/print chat peak_rss_mib: 484.5%; overhead/print chat peak_rss_mib: 478.3%"
+   "detail": "overhead/version - peak_mem_mib: 49400.0%; overhead/print chat peak_rss_mib: 489.0%; overhead/version - peak_mem_mib: 239.0%"
   },
   {
    "id": "outlier_fraction",
    "title": "Measured values flagged by the MAD rule",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.025870989996550534,
+   "value": 0.026506434841898917,
    "usual": 0.02,
    "status": "note",
    "meaning": "Share of measured values far from the median of their cell. Outliers are counted and never removed.",
-   "detail": "overhead/print chat peak_mem_mib pig-095: 11; overhead/print-tools chat peak_mem_mib blood-jan: 10; longsession/resume-n chat peak_mem_mib blood-jan: 9"
+   "detail": "longsession/resume-n chat session_growth_bytes pig-095: 11; overhead/version - peak_rss_mib bolt-174: 11; overhead/version - peak_mem_mib pig-096: 10"
   },
   {
    "id": "flagged_fraction",
    "title": "Measured samples with at least one host flag",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.9835069444444444,
+   "value": 0.9965277777777778,
    "usual": 0.05,
    "status": "note",
    "meaning": "Share of samples where the host showed a disturbance: throttling, foreign CPU, steal, a clock change, swap or a memory event.",
-   "detail": ""
-  },
-  {
-   "id": "foreign_cpu_p95",
-   "title": "Foreign CPU on the pinned CPUs during a sample, p95 over samples, as a share of the sample's CPU time",
-   "kind": "threshold",
-   "unit": "fraction",
-   "value": 0.18148569339960585,
-   "usual": 0.01,
-   "status": "note",
-   "meaning": "CPU time that other processes used on the pinned cores during a sample, as a share of the sample's own CPU time (95th percentile).",
-   "detail": ""
-  },
-  {
-   "id": "gate_slow_fraction",
-   "title": "Samples that waited more than 1 s for the host to quiet down",
-   "kind": "threshold",
-   "unit": "fraction",
-   "value": 0.11024305555555555,
-   "usual": 0.01,
-   "status": "note",
-   "meaning": "Share of samples that had to wait for the quiet-host gate. A busy host makes the gate wait.",
    "detail": ""
   },
   {
@@ -106,7 +84,7 @@
    "title": "Effective clock: largest deviation of a sample's mean MHz from the run median",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.6186352739113323,
+   "value": 0.2749791909438988,
    "usual": 0.02,
    "status": "note",
    "meaning": "How far a sample's mean CPU clock moved from the run median. A moving clock changes CPU time for the same work.",
@@ -121,18 +99,7 @@
    "usual": null,
    "status": "note",
    "meaning": "On shared hardware other work can disturb the numbers.",
-   "detail": "run 1 not on quiet dedicated hardware: the site profile does not claim dedicated hardware; a pinned CPU scales its clock with load: 52 (powersave), 53 (powersave), 54 (powersave), 55 (powersave)"
-  },
-  {
-   "id": "calibration_ran",
-   "title": "Calibration ran and the reference stayed within its 5% limit",
-   "kind": "pass",
-   "unit": null,
-   "value": false,
-   "usual": null,
-   "status": "note",
-   "meaning": "Calibration shows the host's noise before the run. Above 5% the run is labelled Noisy.",
-   "detail": "run 1: no calibration, or it failed its CV gate"
+   "detail": "run 1 not on quiet dedicated hardware: the site profile does not claim dedicated hardware; a pinned CPU scales its clock with load: 26 (schedutil), 27 (schedutil), 28 (schedutil), 29 (schedutil)"
   },
   {
    "id": "clock_policy",
@@ -150,7 +117,7 @@
    "title": "A/A pairs with a significant gap (paired p < 0.05, before Holm) that is also larger than 1%",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.044642857142857144,
+   "value": 0.035398230088495575,
    "usual": 0.05,
    "status": "ok",
    "meaning": "Share of harness and copy pairs that differ by more than 1% and also pass a significance test. A gap under 1% on a steady counter is not counted. About 5% can happen by chance.",
@@ -161,7 +128,7 @@
    "title": "A/A gap between a harness and its own copy, median over cells",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.00519938853412627,
+   "value": 0.005623721623507438,
    "usual": 0.01,
    "status": "ok",
    "meaning": "The usual gap between a harness and its identical copy. A real difference between two harnesses should be larger than this.",
@@ -187,6 +154,28 @@
    "usual": 0.001,
    "status": "ok",
    "meaning": "Share of the pinned CPUs' time that a hypervisor took away. It only matters on virtual machines.",
+   "detail": ""
+  },
+  {
+   "id": "foreign_cpu_p95",
+   "title": "Foreign CPU on the pinned CPUs during a sample, p95 over samples, as a share of the sample's CPU time",
+   "kind": "threshold",
+   "unit": "fraction",
+   "value": 0.0,
+   "usual": 0.01,
+   "status": "ok",
+   "meaning": "CPU time that other processes used on the pinned cores during a sample, as a share of the sample's own CPU time (95th percentile).",
+   "detail": ""
+  },
+  {
+   "id": "gate_slow_fraction",
+   "title": "Samples that waited more than 1 s for the host to quiet down",
+   "kind": "threshold",
+   "unit": "fraction",
+   "value": 0.0,
+   "usual": 0.01,
+   "status": "ok",
+   "meaning": "Share of samples that had to wait for the quiet-host gate. A busy host makes the gate wait.",
    "detail": ""
   },
   {
@@ -227,7 +216,7 @@
    "title": "Drift: median absolute change over the run of an arm's value, over cells",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.013081188681928053,
+   "value": 0.010260206713409624,
    "usual": 0.02,
    "status": "ok",
    "meaning": "How much a harness's value moved from the start of the run to the end. Drift means the host changed during the run.",
@@ -287,6 +276,17 @@
    "status": "ok",
    "meaning": "A changed executable means the arm is not what the lock names.",
    "detail": "every executable and install tree unchanged"
+  },
+  {
+   "id": "calibration_ran",
+   "title": "Calibration ran and the reference stayed within its 5% limit",
+   "kind": "pass",
+   "unit": null,
+   "value": true,
+   "usual": null,
+   "status": "ok",
+   "meaning": "Calibration shows the host's noise before the run. Above 5% the run is labelled Noisy.",
+   "detail": "calibration passed in every run"
   },
   {
    "id": "telemetry",

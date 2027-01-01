@@ -1,13 +1,13 @@
 {
- "notes": 11,
- "summary": "11 notes: calibration_cv 6.7%, aa_cv_cpu 6.5%, aa_gap_max 12.5%, aa_floor_max 46.9%, flagged_fraction 100.0%, foreign_cpu_p95 49.3%, gate_slow_fraction 10.6%, clock_deviation 45.1%, hardware, calibration_ran, clock_policy",
+ "notes": 9,
+ "summary": "9 notes: calibration_cv 5.3%, aa_cv_cpu 8.3%, aa_gap_max 18.6%, aa_floor_max 50.9%, flagged_fraction 100.0%, clock_deviation 41.3%, hardware, calibration_ran, clock_policy",
  "checks": [
   {
    "id": "calibration_cv",
    "title": "Calibration: CV of the reference's CPU time between identical runs",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.06677052991391462,
+   "value": 0.053166517669090564,
    "usual": 0.02,
    "status": "note",
    "meaning": "How much the reference's CPU time varied between identical calibration runs. Lower means a quieter host.",
@@ -18,33 +18,33 @@
    "title": "A/A CV of CPU metrics, median over arms and cells",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.06502164328541074,
+   "value": 0.08266104433466467,
    "usual": 0.02,
    "status": "note",
    "meaning": "How much CPU time varies from round to round for one harness. Lower means a quieter host.",
-   "detail": "overhead/rpc-ext10 chat teardown_ms pig-095-go-b: 76.3%; overhead/rpc-ext10 chat teardown_ms blood-jan-ext: 41.9%; overhead/rpc-ext10 chat teardown_ms blood-jan-ext-b: 37.8%"
+   "detail": "overhead/print-ext10 chat teardown_ms bolt-174-b: 25.7%; overhead/print-ext10 chat first_request_ms bolt-174: 25.4%; overhead/print-ext10 chat wall_ms bolt-174: 24.9%"
   },
   {
    "id": "aa_gap_max",
    "title": "A/A gap between a harness and its own copy, largest cell",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.1253608173757912,
+   "value": 0.1855189226345928,
    "usual": 0.05,
    "status": "note",
    "meaning": "The largest gap between a harness and its identical copy, and the cell where it happened.",
-   "detail": "overhead/rpc-ext10 chat teardown_ms pig-096-ts: 12.5%; overhead/print-ext10 chat cpu_ms blood-jan-ext: 10.8%; overhead/print-ext10 chat teardown_ms blood-jan-ext: 9.2%"
+   "detail": "overhead/rpc-ext10 chat ready_cpu_ms blood-jan-ext: 18.6%; overhead/rpc-ext10 chat extensions_ready_cpu_ms blood-jan-ext: 18.5%; overhead/print-ext10 chat first_request_ms bolt-174: 17.6%"
   },
   {
    "id": "aa_floor_max",
    "title": "A/A noise floor, worst scored cell",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.4688148011022175,
+   "value": 0.509217263165231,
    "usual": 0.15,
    "status": "note",
    "meaning": "The same floor in the noisiest cell. Comparisons in that cell resolve only larger differences.",
-   "detail": "overhead/print-ext10 chat teardown_ms: 46.9%; overhead/rpc-ext10 chat teardown_ms: 44.9%; overhead/rpc-ext10 chat teardown_ms: 38.9%"
+   "detail": "overhead/print-ext10 chat first_request_ms: 50.9%; overhead/print-ext10 chat wall_ms: 47.7%; overhead/print-ext10 chat first_request_cpu_ms: 47.5%"
   },
   {
    "id": "flagged_fraction",
@@ -58,33 +58,11 @@
    "detail": ""
   },
   {
-   "id": "foreign_cpu_p95",
-   "title": "Foreign CPU on the pinned CPUs during a sample, p95 over samples, as a share of the sample's CPU time",
-   "kind": "threshold",
-   "unit": "fraction",
-   "value": 0.49304047158434333,
-   "usual": 0.01,
-   "status": "note",
-   "meaning": "CPU time that other processes used on the pinned cores during a sample, as a share of the sample's own CPU time (95th percentile).",
-   "detail": ""
-  },
-  {
-   "id": "gate_slow_fraction",
-   "title": "Samples that waited more than 1 s for the host to quiet down",
-   "kind": "threshold",
-   "unit": "fraction",
-   "value": 0.1056547619047619,
-   "usual": 0.01,
-   "status": "note",
-   "meaning": "Share of samples that had to wait for the quiet-host gate. A busy host makes the gate wait.",
-   "detail": ""
-  },
-  {
    "id": "clock_deviation",
    "title": "Effective clock: largest deviation of a sample's mean MHz from the run median",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.4507540983606557,
+   "value": 0.41297668534249055,
    "usual": 0.02,
    "status": "note",
    "meaning": "How far a sample's mean CPU clock moved from the run median. A moving clock changes CPU time for the same work.",
@@ -99,7 +77,7 @@
    "usual": null,
    "status": "note",
    "meaning": "On shared hardware other work can disturb the numbers.",
-   "detail": "run 1 not on quiet dedicated hardware: the site profile does not claim dedicated hardware; a pinned CPU scales its clock with load: 52 (powersave), 53 (powersave), 54 (powersave), 55 (powersave)"
+   "detail": "run 1 not on quiet dedicated hardware: the site profile does not claim dedicated hardware; a pinned CPU scales its clock with load: 26 (schedutil), 27 (schedutil), 28 (schedutil), 29 (schedutil)"
   },
   {
    "id": "calibration_ran",
@@ -128,7 +106,7 @@
    "title": "A/A pairs with a significant gap (paired p < 0.05, before Holm) that is also larger than 1%",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.024154589371980676,
+   "value": 0.01932367149758454,
    "usual": 0.05,
    "status": "ok",
    "meaning": "Share of harness and copy pairs that differ by more than 1% and also pass a significance test. A gap under 1% on a steady counter is not counted. About 5% can happen by chance.",
@@ -139,7 +117,7 @@
    "title": "A/A gap between a harness and its own copy, median over cells",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.005215946913375014,
+   "value": 0.005027149747334647,
    "usual": 0.01,
    "status": "ok",
    "meaning": "The usual gap between a harness and its identical copy. A real difference between two harnesses should be larger than this.",
@@ -150,7 +128,7 @@
    "title": "A/A noise floor, median over scored cells",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.028826890842749364,
+   "value": 0.025318154426425377,
    "usual": 0.03,
    "status": "ok",
    "meaning": "The smallest difference the identical copies cannot tell from noise, in the usual cell. Smaller differences than this are not resolved.",
@@ -161,7 +139,7 @@
    "title": "Measured values flagged by the MAD rule",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.019159226190476192,
+   "value": 0.008277529761904762,
    "usual": 0.02,
    "status": "ok",
    "meaning": "Share of measured values far from the median of their cell. Outliers are counted and never removed.",
@@ -187,6 +165,28 @@
    "usual": 0.001,
    "status": "ok",
    "meaning": "Share of the pinned CPUs' time that a hypervisor took away. It only matters on virtual machines.",
+   "detail": ""
+  },
+  {
+   "id": "foreign_cpu_p95",
+   "title": "Foreign CPU on the pinned CPUs during a sample, p95 over samples, as a share of the sample's CPU time",
+   "kind": "threshold",
+   "unit": "fraction",
+   "value": 0.0024732897519865777,
+   "usual": 0.01,
+   "status": "ok",
+   "meaning": "CPU time that other processes used on the pinned cores during a sample, as a share of the sample's own CPU time (95th percentile).",
+   "detail": ""
+  },
+  {
+   "id": "gate_slow_fraction",
+   "title": "Samples that waited more than 1 s for the host to quiet down",
+   "kind": "threshold",
+   "unit": "fraction",
+   "value": 0.001488095238095238,
+   "usual": 0.01,
+   "status": "ok",
+   "meaning": "Share of samples that had to wait for the quiet-host gate. A busy host makes the gate wait.",
    "detail": ""
   },
   {
@@ -227,7 +227,7 @@
    "title": "Drift: median absolute change over the run of an arm's value, over cells",
    "kind": "threshold",
    "unit": "fraction",
-   "value": 0.00879480316393655,
+   "value": 0.010154437482799686,
    "usual": 0.02,
    "status": "ok",
    "meaning": "How much a harness's value moved from the start of the run to the end. Drift means the host changed during the run.",

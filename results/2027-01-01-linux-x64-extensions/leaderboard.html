@@ -82,31 +82,30 @@ footer.foot .brand{font-size:.95rem;margin-bottom:.5rem}
 <blockquote><p><strong>PROVISIONAL.</strong> The run was not on quiet dedicated hardware by the runner's own detection. These grades are for reading, never for publication, and never a public leaderboard row.</p>
 <ul>
 <li>run 1: the site profile does not claim dedicated hardware</li>
-<li>run 1: a pinned CPU scales its clock with load: 52 (powersave), 53 (powersave), 54 (powersave), 55 (powersave)</li>
-<li>run 1: CPUs 52-55,148-151 were busy with other work before the run (up to 14%)</li>
-<li>run 1: CPUs 52-55,148-151 were busy with other work after the run (up to 12%)</li>
-<li>run 1: the calibration gate failed (max CV 6.7% &gt; 5%)</li>
-<li>run 1: host class B (shared, provisional): SMT siblings [148, 149, 150, 151, 152] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['powersave'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition</li>
+<li>run 1: a pinned CPU scales its clock with load: 26 (schedutil), 27 (schedutil), 28 (schedutil), 29 (schedutil)</li>
+<li>run 1: the calibration gate failed (max CV 5.3% &gt; 5%)</li>
+<li>run 1: host class B (shared, provisional): SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition</li>
+<li>run 1: 1 samples waited for the host to quiet down (longest 2 s) and 0 gave up waiting</li>
 </ul></blockquote>
-<p><strong>Trust: Noisy</strong> (host class B). SMT siblings [148, 149, 150, 151, 152] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['powersave'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition</p>
-<p>Method version 1 (<code>c585418aa131</code>), weights profile <code>default</code>, reference <code>pi-node</code> = 70 (C-) in every family. A score of 70 is the reference's; each halving of cost in a family is +10 points and each doubling -10. A letter is the school band of the rounded score (A 90, B 80, C 70, D 60, F below; + and - at the top and bottom 3 points). Run notes: 11.</p>
+<p><strong>Trust: Noisy</strong> (host class B). SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition</p>
+<p>Method version 1 (<code>c585418aa131</code>), weights profile <code>default</code>, reference <code>pi-node</code> = 70 (C-) in every family. A score of 70 is the reference's; each halving of cost in a family is +10 points and each doubling -10. A letter is the school band of the rounded score (A 90, B 80, C 70, D 60, F below; + and - at the top and bottom 3 points). Run notes: 9.</p>
 <h2 id="pi-faithful-entries-faithfulness-90-or-more-provisional">Pi-faithful entries (faithfulness 90 or more) — PROVISIONAL</h2>
 <table><thead><tr><th>rank (range)</th><th>entry</th><th>Pi Harness Score</th><th>Pi-faithful</th><th>coverage</th><th>cost</th><th>interval</th><th>across weight profiles</th></tr></thead><tbody>
 <tr><td>1</td><td>pi-node (Pi on Node)</td><td><strong>70 (C-)</strong> PROVISIONAL</td><td class=num>100</td><td>1/9 (8 not run)</td><td>npm ci --ignore-scripts; 125.6 MB + node 202 MB; linux-x64</td><td>70-70</td><td>70-70, rank 1-1</td></tr>
 </tbody></table>
 <h2 id="faithfulness-not-measured-ranked-apart-until-it-is-provisional">Faithfulness not measured (ranked apart until it is) — PROVISIONAL</h2>
 <table><thead><tr><th>rank (range)</th><th>entry</th><th>Pi Harness Score</th><th>Pi-faithful</th><th>coverage</th><th>cost</th><th>interval</th><th>across weight profiles</th></tr></thead><tbody>
-<tr><td>1</td><td>blood-jan-ext (pi-blood 0.1.14-alpha (ext10))</td><td><strong>99 (A+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 17.3 MB; linux-x64</td><td>99-100</td><td>98-100, rank 1-1</td></tr>
-<tr><td>2</td><td>bolt-174 (Pi-Bolt 1.7.4)</td><td><strong>93 (A)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 168.7 MB; linux-x64</td><td>92-93</td><td>90-96, rank 2-2</td></tr>
-<tr><td>3</td><td>pig-095-go (PiG 0.9.5, ten Go SDK extensions, packed cell)</td><td><strong>83 (B)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 64.0 MB; linux-x64</td><td>82-83</td><td>82-84, rank 3-3</td></tr>
-<tr><td>4</td><td>pig-096-go (PiG 0.9.6, ten Go SDK extensions, packed cell)</td><td><strong>81 (B-)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 64.1 MB; linux-x64</td><td>81-82</td><td>80-83, rank 4-4</td></tr>
-<tr><td>5</td><td>pig-096-ts (PiG 0.9.6, ten TypeScript extensions, Node, packed cell)</td><td><strong>69 (D+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 64.1 MB; linux-x64</td><td>68-69</td><td>68-69, rank 5-5</td></tr>
-<tr><td>6</td><td>pig-095-ts (PiG 0.9.5, ten TypeScript extensions, Node, packed cell)</td><td><strong>67 (D+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 64.0 MB; linux-x64</td><td>66-67</td><td>65-68, rank 6-6</td></tr>
+<tr><td>1</td><td>blood-jan-ext (pi-blood 0.1.14-alpha (ext10))</td><td><strong>100 (A+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 17.3 MB; linux-x64</td><td>100-100</td><td>100-100, rank 1-1</td></tr>
+<tr><td>2</td><td>bolt-174 (Pi-Bolt 1.7.4)</td><td><strong>95 (A)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 168.7 MB; linux-x64</td><td>94-95</td><td>91-99, rank 2-2</td></tr>
+<tr><td>3</td><td>pig-095-go (PiG 0.9.5, ten Go SDK extensions, packed cell)</td><td><strong>83 (B)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 64.0 MB; linux-x64</td><td>83-83</td><td>82-83, rank 3-3</td></tr>
+<tr><td>4</td><td>pig-096-go (PiG 0.9.6, ten Go SDK extensions, packed cell)</td><td><strong>82 (B-)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 64.1 MB; linux-x64</td><td>82-82</td><td>81-83, rank 4-4</td></tr>
+<tr><td>5</td><td>pig-096-ts (PiG 0.9.6, ten TypeScript extensions, Node, packed cell)</td><td><strong>68 (D+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 64.1 MB; linux-x64</td><td>67-68</td><td>67-68, rank 5-5</td></tr>
+<tr><td>6</td><td>pig-095-ts (PiG 0.9.5, ten TypeScript extensions, Node, packed cell)</td><td><strong>67 (D+)</strong> PROVISIONAL</td><td class=num>not measured</td><td>1/9 (8 not run)</td><td>release archive; 64.0 MB; linux-x64</td><td>67-67</td><td>67-67, rank 6-6</td></tr>
 </tbody></table>
 <h2 id="below-the-reference-provisional">Below the reference — PROVISIONAL</h2>
 <ul>
-<li><strong>pig-095-ts</strong>: ext10 67 (D+) at 1.27x the reference's cost</li>
-<li><strong>pig-096-ts</strong>: ext10 69 (D+) at 1.10x the reference's cost</li>
+<li><strong>pig-095-ts</strong>: ext10 67 (D+) at 1.24x the reference's cost</li>
+<li><strong>pig-096-ts</strong>: ext10 68 (D+) at 1.17x the reference's cost</li>
 </ul>
 <p><em>PROVISIONAL: Pi Harness Score method 1; recompute with <code>buffon grade --weights FILE</code> from report.json.</em></p>
 
