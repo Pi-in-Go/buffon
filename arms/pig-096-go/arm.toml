@@ -1,0 +1,20 @@
+name = "pig-096-go"
+label = "PiG 0.9.6, ten Go SDK extensions, packed cell"
+notes = "The ten bench extensions ported to the current Go SDK as conventional factories. PiG 0.9.6 stages its embedded Go SDK into PIG_HOME, compiles them into one generated runner, and runs it as one process; one registration socket per extension."
+
+[derive]
+base = "pig-096"
+
+[env]
+PIG_HOME = "{shared_dir}/pig-home"
+
+[runtime]                          # the pinned Go toolchain on PATH: PiG's generated-cell cache key includes the toolchain it resolves, so a warm cache only hits when the sample sees the same Go
+go = "1.27.5"
+
+[extensions]
+default = false
+paths = ["fixtures/extensions-go-pigo/factory/bench-ext-*"]
+processes = 1
+
+[prepare]
+script = "prepare.py"

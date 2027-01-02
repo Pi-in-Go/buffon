@@ -378,10 +378,13 @@ def start_rpc(ctx, arm, scenario, ext=False, compaction=None, context_window=128
     return h, meter, rpc
 
 
-def wait_ready(rpc):
+READY_TIMEOUT_S = 60
+
+
+def wait_ready(rpc, timeout=READY_TIMEOUT_S):
     ident, _ = rpc.send({"type": "get_state"})
     # Pi names the command in the response; the Rust port rpi answers with only the request id.
-    got = rpc.wait_for(lambda r: r.get("type") == "response" and (r.get("command") == "get_state" or r.get("id") == ident), 60)
+    got = rpc.wait_for(lambda r: r.get("type") == "response" and (r.get("command") == "get_state" or r.get("id") == ident), timeout)
     if got is not None:
         rpc.cursor = got[2]
     return got
@@ -463,17 +466,19 @@ def one_rpc(ctx, arm, ext=False, scenario="rpc", count=10):
     ctx.server.reset(policy=ctx.policy(arm, 1, scenario))
     h, meter, rpc = start_rpc(ctx, arm, scenario, ext, count=count)
     try:
-        got = wait_ready(rpc)
+        # Only the untimed warm-up sets a longer ready limit on its opts (prepare_pig.warm_cache); measured samples keep 60 s.
+        ready_limit = getattr(ctx.opts, "ready_timeout", READY_TIMEOUT_S)
+        got = wait_ready(rpc, ready_limit)
         if got is None:
             return {"failure": "no get_state response" + rpc.diagnosis()}
         sample = {"ready_ms": ms(rpc.t_spawn, got[0]), "ready_cpu_ms": meter.cpu_ms(), "ready_rss_mib": meter.max_proc_rss_mib(), "ready_pss_mib": meter.current_pss_mib(), "meter": meter.mode}
         if ext:
             # Pi answers get_state before its extensions finish loading; poll get_commands until the extension commands are listed.
-            deadline = time.monotonic() + 60
+            deadline = time.monotonic() + ready_limit
             loaded, cmds = [], None
             while len(loaded) < count and time.monotonic() < deadline:
                 rpc.send({"type": "get_commands"})
-                cmds = rpc.wait_for(lambda r: r.get("type") == "response" and r.get("command") == "get_commands", 30, start=rpc.cursor)
+                cmds = rpc.wait_for(lambda r: r.get("type") == "response" and r.get("command") == "get_commands", ready_limit, start=rpc.cursor)
                 if cmds is None:
                     return {"failure": "no get_commands response"}
                 rpc.cursor = cmds[2]
@@ -481,7 +486,7 @@ def one_rpc(ctx, arm, ext=False, scenario="rpc", count=10):
                 if len(loaded) < count:
                     time.sleep(0.05)
             if len(loaded) < count:
-                return {"failure": f"extensions did not load: {len(loaded)} of {count} bench commands listed after 60 s"}
+                return {"failure": f"extensions did not load: {len(loaded)} of {count} bench commands listed after {ready_limit:g} s"}
             sample.update(extensions_ready_ms=ms(rpc.t_spawn, cmds[0]), extensions_ready_cpu_ms=meter.cpu_ms(), extensions_ready_rss_mib=meter.max_proc_rss_mib(),
                           extensions_ready_pss_mib=meter.current_pss_mib())
             rows0 = procs.census(rpc.proc.pid, meter.pids())

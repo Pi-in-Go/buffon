@@ -1,0 +1,14 @@
+name = "pig-jan-go-fused"
+label = "PiG #836 57ba1ebc7f, ten Go SDK extensions fused into a Piglet Binary"
+notes = "The same Go factories as pig-jan-go-packed, compiled into the PiG executable by `pig piglet build --format binary`: no extension process and no IPC. Built from the pig-jan source checkout at 57ba1ebc7f."
+
+[derive]
+base = "pig-jan"
+
+[extensions]
+default = false
+embedded = true
+processes = 0
+
+[prepare]
+script = "prepare.py"

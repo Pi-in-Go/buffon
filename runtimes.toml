@@ -70,3 +70,37 @@ root = "bun-linux-aarch64"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-darwin-aarch64.zip"
 sha256 = "90987a3a16d7db556d886ac3d551e7b6d3edf0a1cf43acaed622e8676be1d12f"
 root = "bun-darwin-aarch64"
+
+[python]
+version = "3.14.11"
+bin = "bin"
+# python-build-standalone (install_only): unpacked directly as python/bin/python3.
+checksums = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/SHA256SUMS"
+
+[python.artifact.linux-x64]
+url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz"
+sha256 = "a4077fcbc4043af06bde0e6739bacc660dcbacb52d39d0f69287031f6113d018"
+root = "python"
+
+[rust]
+version = "1.90.0"
+bin = "bin"
+# The official standalone distribution; its install.sh copies rustc, cargo and the standard library into {dest}/bin.
+checksums = "https://static.rust-lang.org/dist/rust-1.90.0-x86_64-unknown-linux-gnu.tar.xz.sha256"
+install = ["sh", "{root}/install.sh", "--prefix={dest}", "--disable-ldconfig", "--components=rustc,cargo,rust-std-x86_64-unknown-linux-gnu"]
+
+[rust.artifact.linux-x64]
+url = "https://static.rust-lang.org/dist/rust-1.90.0-x86_64-unknown-linux-gnu.tar.xz"
+sha256 = "bff8974f2d3ee6c0e6ac926b533f65bbdd3697d2c2b925bdae5f45b9eed10a67"
+root = "rust-1.90.0-x86_64-unknown-linux-gnu"
+
+[sbcl]
+version = "2.6.9"
+bin = "bin"
+# The official binary distribution; its install.sh installs sbcl and sbcl.core under {dest}.
+install = ["sh", "{root}/install.sh", "--prefix={dest}"]
+
+[sbcl.artifact.linux-x64]
+url = "https://downloads.sourceforge.net/project/sbcl/sbcl/2.6.9/sbcl-2.6.9-x86-64-linux-binary.tar.bz2"
+sha256 = "39fac28407405841003e4c2abfbe0d96abd93b7701e8b61cdd35e713943b46d6"
+root = "sbcl-2.6.9-x86-64-linux"

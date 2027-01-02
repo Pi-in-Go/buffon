@@ -62,7 +62,18 @@ class Cache:
         return path
 
 
+ARCHIVE_SUFFIXES = (".zip", ".tar.gz", ".tgz", ".tar.xz", ".tar.bz2")
+
+
+def is_archive(path):
+    """Whether a cached file is an archive Buffon knows how to unpack; a bare executable (omp) is copied instead."""
+    return os.path.basename(path).lower().endswith(ARCHIVE_SUFFIXES)
+
+
 def unpack(archive, dest):
+    """Unpack a recognised archive or fail hard; a silent no-op would leave the install tree without the files it later runs."""
+    if not is_archive(archive):
+        raise InstallError(f"{os.path.basename(archive)} is not a recognised archive (expected one of {', '.join(ARCHIVE_SUFFIXES)})")
     os.makedirs(dest, exist_ok=True)
     if archive.endswith(".zip"):
         with zipfile.ZipFile(archive) as z:
@@ -70,12 +81,9 @@ def unpack(archive, dest):
         for base, _, files in os.walk(dest):
             for name in files:
                 os.chmod(os.path.join(base, name), os.stat(os.path.join(base, name)).st_mode | 0o111 if name in ("bun",) else os.stat(os.path.join(base, name)).st_mode)
-    elif archive.endswith((".tar.gz", ".tgz", ".tar.xz")):
+    else:
         with tarfile.open(archive) as t:
             t.extractall(dest, filter="data")
-    else:
-        return False
-    return True
 
 
 def tree_size(path):
@@ -160,7 +168,13 @@ class Workspace:
             raise InstallError(f"runtime {name} has no pinned artifact for {self.platform}")
         dest = os.path.join(self.root, "runtimes", name)
         unpack(self.cache.get(art["url"], art["sha256"]), dest)
-        bindir = os.path.join(dest, art["root"], spec["bin"])
+        if spec.get("install"):   # an archive whose own installer lays out {dest}/bin (Rust, SBCL)
+            root = os.path.join(dest, art["root"])
+            argv = [part.replace("{root}", root).replace("{dest}", dest) for part in spec["install"]]
+            run(argv, cwd=root, env={"PATH": os.pathsep.join(["/usr/bin", "/bin"]), "HOME": dest}, timeout=1200)
+            bindir = os.path.join(dest, spec["bin"])
+        else:
+            bindir = os.path.join(dest, art["root"], spec["bin"])
         self.runtimes[name] = {"bin": bindir, "version": spec["version"], "artifact_sha256": art["sha256"], "url": art["url"]}
         return bindir
 
@@ -264,7 +278,9 @@ class Workspace:
             arm.skip = f"no pinned artifact for {self.platform}"
             return
         path = self.cache.get(art["url"], art["sha256"])
-        if not unpack(path, dest):
+        if is_archive(path):
+            unpack(path, dest)
+        else:
             shutil.copy(path, os.path.join(dest, art["exe"]))  # the release asset is the executable itself
         arm.binary = os.path.join(dest, art["exe"])
         if not os.path.exists(arm.binary):
@@ -439,7 +455,8 @@ class Workspace:
         env = scrubbed_environ()
         env.update(HOME=home, XDG_CONFIG_HOME=os.path.join(home, ".config"), XDG_DATA_HOME=os.path.join(home, ".local", "share"),
                    XDG_CACHE_HOME=os.path.join(home, ".cache"), XDG_STATE_HOME=os.path.join(home, ".local", "state"))
-        subs = {"home": home, "agent_dir": agent_dir, "dummy_key": DUMMY_KEY, "install_dir": getattr(arm, "install_dir", None), **getattr(arm, "vars", {})}
+        # Unlike a timed sample, preparation already has an on-disk HOME. A literal {disk} would write relative to the source checkout.
+        subs = {"home": home, "disk": home, "agent_dir": agent_dir, "dummy_key": DUMMY_KEY, "install_dir": getattr(arm, "install_dir", None), **getattr(arm, "vars", {})}
         for k, v in arm.env.items():
             env[k] = re.sub(r"\{(\w+)\}", lambda m: subs.get(m.group(1), m.group(0)), v)
         env["PATH"] = os.pathsep.join(list(arm.path_dirs) + list(SYSTEM_PATH))

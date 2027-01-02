@@ -1,0 +1,60 @@
+name = "pig-jan"
+label = "PiG #836 57ba1ebc7f"
+homepage = "https://github.com/Pi-in-Go/PiG"
+relation = "pi-port"
+licence = "MIT"
+licence_url = "https://github.com/Pi-in-Go/PiG/blob/main/LICENSE"
+restrictions = ""
+version = "57ba1ebc7f+1.12.0"
+notes = "Stock candidate; not a release."
+trust = "source"
+caveat = "Local source build targeting Pi 1.12.0+8af3093b."
+
+[source]
+repo_env = "BUFFON_SOURCE_REPO_PIG_JAN"
+commit = "57ba1ebc7f030eab2adec602ee947d1c80263a12"
+tree = "8e169e12b12e157f065a7b5ea48e33e290f65aa8"
+toolchain = "go"
+package = "./cmd/pig"
+build = ["go", "build", "-p", "12", "-trimpath", "-buildvcs=false", "-ldflags", "-s -w", "-o", "{out}", "{package}"]
+env = { CGO_ENABLED = "0", GOFLAGS = "", GOTOOLCHAIN = "local" }
+
+[runtime]                          # the Node sidecar for TypeScript extensions (pi_extensions = "sidecar") needs Node 22.13 or later on PATH
+node = "24.22.2"
+
+[endpoint]
+apis = ["openai-completions", "anthropic-messages", "openai-responses"]
+writer = "writer.py"
+
+[env]
+PI_OFFLINE = "1"
+PIG_OFFLINE = "1"
+PI_SKIP_VERSION_CHECK = "1"
+PI_TELEMETRY = "0"
+PIG_HOME = "{disk}/pig"
+PIG_CODING_AGENT_DIR = "{agent_dir}"
+
+[state]
+dirs = ["$HOME/.agent", "$PIG_HOME", "$XDG_CONFIG_HOME", "$XDG_DATA_HOME", "$XDG_CACHE_HOME", "$XDG_STATE_HOME"]
+
+[modes]
+version = ["--version"]
+print = ["--provider", "bench", "--model", "{model}", "--no-session", "{extensions}", "-p", "{prompt}"]
+print_session = ["--provider", "bench", "--model", "{model}", "--session", "{session}", "-p", "{prompt}"]
+rpc = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--no-session", "{extensions}"]
+rpc_session = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--session-dir", "{session_dir}", "{extensions}"]
+rpc_resume = ["--mode", "rpc", "--provider", "bench", "--model", "{model}", "--session", "{session}", "{extensions}"]
+pty = ["--provider", "bench", "--model", "{model}", "--no-session", "{extensions}"]
+
+[capabilities]
+pi_extensions = "sidecar"
+pi_session_format = true
+exact_requests = true
+
+[renderer]
+pty = "fullscreen"
+[version_check]
+contains = "1.12.0"
+
+[extensions]
+default = false

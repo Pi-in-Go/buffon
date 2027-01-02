@@ -3,8 +3,10 @@
 
 Every step writes only under the arm's install directory, so the A/A copy of an arm gets its own copy of the result and the tree digest covers it.
 """
+import glob
 import json
 import os
+import pathlib
 import re
 import shutil
 import subprocess
@@ -44,18 +46,52 @@ def repo_root():
 
 
 def go_env(ws, arm):
-    """The environment a toolchain step of a PiG arm runs in: the pinned Go on PATH, the module cache and build cache of the throwaway HOME."""
+    """The environment a toolchain step of a PiG arm runs in: the pinned Go on PATH, the module cache and build cache of the throwaway HOME. Only offline, an explicitly set
+    BUFFON_GO_MODULE_CACHE absolute local directory is exposed to the child through a file-only proxy; operator proxy and private-module variables are never forwarded."""
     env = ws.plain_env(arm)
     env["PATH"] = os.pathsep.join([ws.runtime("go"), *arm.path_dirs, "/usr/bin", "/bin"])
     env.update(GOTOOLCHAIN="local", GOFLAGS="-trimpath -modcacherw", CGO_ENABLED="0")
     cache = os.path.join(ws.root, "go-cache", arm.id)
     os.makedirs(cache, exist_ok=True)
     env.update(GOCACHE=os.path.join(cache, "build"), GOMODCACHE=os.path.join(cache, "mod"))
+    module_cache = os.environ.get("BUFFON_GO_MODULE_CACHE", "")
+    if getattr(getattr(ws, "cache", None), "offline", False) and module_cache and os.path.isabs(module_cache):
+        env["GOPROXY"] = pathlib.Path(module_cache).resolve().as_uri() + "/cache/download"
     return env
 
 
 def source_dir(ws, base):
     return os.path.join(ws.root, "src", base.id)
+
+
+def ensure_source(ws, arm, base):
+    """The base arm's checkout. Online, the workspace cloned and verified it. Offline, the prebuilt base has no checkout: accept only a clean Git checkout named by the base
+    manifest's source repo_env at its pinned commit and tree."""
+    src = source_dir(ws, base)
+    if os.path.isdir(src):
+        return src
+    source = base.spec.get("source", {})
+    repo_env = source.get("repo_env")
+    if not repo_env:
+        raise InstallError(f"{arm.id}: the base arm {base.id} names no source repo_env")
+    repo = os.environ.get(repo_env)
+    if not repo or not os.path.isdir(repo):
+        raise InstallError(f"{arm.id}: the base arm {base.id} left no source checkout and {repo_env} is not a directory")
+    def git(*args):
+        return run(["git", "-C", repo, *args], timeout=120).strip()
+    if os.path.realpath(git("rev-parse", "--show-toplevel")) != os.path.realpath(repo):
+        raise InstallError(f"{arm.id}: {repo_env} must name the root of a Git checkout")
+    want_commit = source.get("commit") or base.record.get("commit")
+    want_tree = source.get("tree") or base.record.get("tree")
+    head, tree = git("rev-parse", "HEAD"), git("rev-parse", "HEAD^{tree}")
+    if head != want_commit or tree != want_tree:
+        raise InstallError(f"{arm.id}: {repo_env} is at {head[:12]}/{tree[:12]}, the base pins {str(want_commit)[:12]}/{str(want_tree)[:12]}")
+    dirty = git("status", "--porcelain", "--untracked-files=all")
+    if dirty:
+        raise InstallError(f"{arm.id}: {repo_env} has uncommitted changes: {dirty.splitlines()[0]}")
+    os.makedirs(os.path.dirname(src), exist_ok=True)
+    os.symlink(repo, src)
+    return src
 
 
 def bun_slot(ws, arm, expect_sha256):
@@ -76,6 +112,34 @@ def bun_slot(ws, arm, expect_sha256):
     piglet_record(arm, [], binary=arm.binary, runtime_slot=f"bun {version} (slot/bun)")
 
 
+def stage_extension_paths(ws, arm):
+    """Copy an arm's own extension sources into the workspace at the same relative path when they live in the checkout, so a container that mounts only the workspace sees them; absolute staged paths replace the manifest globs for this run."""
+    spec = getattr(arm, "extension_spec", None)
+    if not isinstance(spec, dict) or not spec.get("paths"):
+        return
+    root = manifest.ROOT
+    ws_root = os.path.realpath(ws.root)
+    staged, tops = [], set()
+    for pattern in spec["paths"]:
+        matches = sorted(glob.glob(pattern if os.path.isabs(pattern) else os.path.join(root, pattern)))
+        for path in matches:
+            if os.path.realpath(path).startswith(ws_root + os.sep):
+                staged.append(path)
+                continue
+            rel = os.path.relpath(path, root)
+            parts = rel.split(os.sep)
+            top = os.path.join(root, parts[0], parts[1]) if len(parts) > 2 and parts[0] == "fixtures" else os.path.dirname(path)
+            if top not in tops:
+                tops.add(top)
+                dst_top = os.path.join(ws.root, os.path.relpath(top, root))
+                if not os.path.isdir(dst_top):
+                    os.makedirs(os.path.dirname(dst_top), exist_ok=True)
+                    shutil.copytree(top, dst_top, symlinks=True)
+            staged.append(os.path.join(ws.root, rel))
+    if staged:
+        spec["paths"] = staged
+
+
 def warm_cache(ws, arm, scenario="rpc-ext10", extra_path=()):
     """Start the arm once with its extension set so PiG builds and caches what the set needs, then keep the cache under <install>/warm (laid into every sample's HOME by the
     harness). The arm's ready time is then a warm start: a first start compiles Go cells and materializes the Node runtime, which a user pays once."""
@@ -84,8 +148,10 @@ def warm_cache(ws, arm, scenario="rpc-ext10", extra_path=()):
 
     class Opts:
         timeout, rpc_turns, long_turns = 600, 1, 1
+        ready_timeout = 600   # this start compiles the cell and is not timed; measured samples keep overhead.READY_TIMEOUT_S
         api = arm.apis[0]
 
+    stage_extension_paths(ws, arm)
     saved = list(arm.path_dirs)
     arm.path_dirs = [*arm.path_dirs, *extra_path]
     started = time.monotonic()

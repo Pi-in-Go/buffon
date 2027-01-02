@@ -101,9 +101,11 @@ class CgroupMeterReadsTheTree(unittest.TestCase):
         cgroup.PROC_ROOT = root
         try:
             meter = cgroup.CgroupMeter(group, holder=types.SimpleNamespace(pid=4300), mode="cgroup-systemd")
+            meter._exec_seen = True
             meter._sample_rss()
             self.assertEqual(meter.sched.totals(), {"run_ms": 5.0, "wait_ms": 1.0, "slices": 6, "threads": 2})
             meter = cgroup.CgroupMeter(group, holder=None)
+            meter._exec_seen = True
             meter._sample_rss()
             self.assertEqual(meter.sched.totals()["threads"], 3)
         finally:

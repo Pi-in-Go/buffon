@@ -387,7 +387,7 @@ class Swarm(Env):
         self.addCleanup(patcher.stop)
         self.runtime(die_at=3, die_when=seen, limit=1024 * MIB, mem_per_agent=400 * MIB)
         self.policy()
-        out = scale.probe(self.ctx(scale_turns=1, swarm_memory_gib=1), self.arm(), 8, "agents")
+        out = scale.probe(self.ctx(scale_stage_timeout=30, scale_turns=1, swarm_memory_gib=1), self.arm(), 8, "agents")   # longer than the 10 s the fake container waits for the monitor
         self.assertEqual(out["stop_cause"], "oom")
         self.assertEqual(out["mem_peak_mib"], 1024.0)               # the newest reading before the cgroup went with the container
         self.assertIn("the swarm container exited (exit 137): killed at 1024 of 1024 MiB, out of memory", out["failure"])
