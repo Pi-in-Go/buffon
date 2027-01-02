@@ -1,0 +1,4 @@
+operator = "Michael Kinsy"
+hardware = "Idle Linux x86-64, dual Intel Xeon E5-2699 v3, 4 CPUs pinned to each program and a separate mock CPU on NUMA node 1 (CPUs 26-30). SMT siblings idle but not reserved; schedutil governor and turbo enabled. Network disabled in the container."
+independent = false
+notes = "PiG maintainer run on an idle shared host. Published releases only (PiG 0.9.6 and 0.9.5 with ten TypeScript or packed Go SDK extensions). Provisional (shared host, calibration CV 5.3%, schedutil/turbo). Local scripted OpenAI Chat Completions; one warm-up, 24 measured rounds, all A/A copies. Runner container is python:3.12-slim with git moved to /opt/buffon-tools/bin and no gcc installed (neither git nor gcc on measured programs PATH)."

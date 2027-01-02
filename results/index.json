@@ -225,6 +225,155 @@
     "overhead/print-write",
     "streaming/print-prose"
    ]
+  },
+  {
+   "aa_floor_median": 0.02974137931034486,
+   "arms": {
+    "pi-node": "1.12.0",
+    "pig-096-go": "0.9.6",
+    "pig-096-lisp": "0.9.6",
+    "pig-096-py": "0.9.6",
+    "pig-096-rs": "0.9.6",
+    "pig-096-ts": "0.9.6"
+   },
+   "calibration_cv": 0.052302318957623085,
+   "cpu_model": "Intel(R) Xeon(R) CPU E5-2699 v3 @ 2.30GHz",
+   "finished_utc": "2027-01-01T06:40:15Z",
+   "hardware": "provisional",
+   "headline": false,
+   "id": "2027-01-01-linux-x64-languages",
+   "independent": false,
+   "kernel": "5.15.0-208-generic",
+   "lock_sha256": "b8276b10dd0e7bb226e384c5f607dd5327401ad6b9c0a78babdfc897ec9bdafc",
+   "manifest_sha256": "1008e44d8b7f2bf992ba449d02dbdf7abd5e99a037ed70cf48713b6ad15f58f3",
+   "noted_checks": [
+    "calibration_cv",
+    "aa_cv_cpu",
+    "aa_gap_max",
+    "aa_floor_max",
+    "flagged_fraction",
+    "foreign_cpu_p95",
+    "clock_deviation",
+    "hardware",
+    "calibration_ran",
+    "clock_policy"
+   ],
+   "notes": 10,
+   "operator": "Michael Kinsy",
+   "reference": "pi-node",
+   "reproduces": null,
+   "rounds": 24,
+   "runner_commit": "d59743869b210e2918a6209c8590b8dbdcdcec4e",
+   "site": {
+    "backend": null,
+    "name": null
+   },
+   "tier": "self-reported",
+   "withdrawn": null,
+   "workloads": [
+    "overhead/print-ext10",
+    "overhead/rpc-ext10"
+   ]
+  },
+  {
+   "aa_floor_median": 0.05915735408009694,
+   "arms": {
+    "blood-jan": "0.1.14-alpha",
+    "bloodborne-053": "0.5.3",
+    "bolt-174": "1.7.4",
+    "pi-node": "1.12.0",
+    "pig-095": "0.9.5",
+    "pig-096": "0.9.6"
+   },
+   "calibration_cv": 0.049518603394176235,
+   "cpu_model": "Intel(R) Xeon(R) CPU E5-2699 v3 @ 2.30GHz",
+   "finished_utc": "2027-01-01T06:53:23Z",
+   "hardware": "provisional",
+   "headline": false,
+   "id": "2027-01-01-linux-x64-overhead",
+   "independent": false,
+   "kernel": "5.15.0-208-generic",
+   "lock_sha256": "b8276b10dd0e7bb226e384c5f607dd5327401ad6b9c0a78babdfc897ec9bdafc",
+   "manifest_sha256": "d543abd689e26f0ae7e3f56d71d663b987b126dc8453de3b6cdfd1634106e959",
+   "noted_checks": [
+    "calibration_cv",
+    "aa_cv_cpu",
+    "aa_gap_max",
+    "aa_floor_median",
+    "aa_floor_max",
+    "outlier_fraction",
+    "flagged_fraction",
+    "clock_deviation",
+    "hardware",
+    "clock_policy"
+   ],
+   "notes": 10,
+   "operator": "Michael Kinsy",
+   "reference": "pi-node",
+   "reproduces": null,
+   "rounds": 24,
+   "runner_commit": "d59743869b210e2918a6209c8590b8dbdcdcec4e",
+   "site": {
+    "backend": null,
+    "name": null
+   },
+   "tier": "self-reported",
+   "withdrawn": null,
+   "workloads": [
+    "overhead/version",
+    "overhead/print",
+    "overhead/print-tools",
+    "longsession/resume-n"
+   ]
+  },
+  {
+   "aa_floor_median": 0.0250395421009794,
+   "arms": {
+    "blood-jan-ext": "0.1.14-alpha",
+    "bolt-174": "1.7.4",
+    "pi-node": "1.12.0",
+    "pig-095-go": "0.9.5",
+    "pig-095-ts": "0.9.5",
+    "pig-096-go": "0.9.6",
+    "pig-096-ts": "0.9.6"
+   },
+   "calibration_cv": 0.053166517669090564,
+   "cpu_model": "Intel(R) Xeon(R) CPU E5-2699 v3 @ 2.30GHz",
+   "finished_utc": "2027-01-01T07:22:39Z",
+   "hardware": "provisional",
+   "headline": false,
+   "id": "2027-01-01-linux-x64-extensions",
+   "independent": false,
+   "kernel": "5.15.0-208-generic",
+   "lock_sha256": "b8276b10dd0e7bb226e384c5f607dd5327401ad6b9c0a78babdfc897ec9bdafc",
+   "manifest_sha256": "d544b1688e60c0757160c0815581ad5265ba041bdae6caa64c6a961ae56ed2c6",
+   "noted_checks": [
+    "calibration_cv",
+    "aa_cv_cpu",
+    "aa_gap_max",
+    "aa_floor_max",
+    "flagged_fraction",
+    "clock_deviation",
+    "hardware",
+    "calibration_ran",
+    "clock_policy"
+   ],
+   "notes": 9,
+   "operator": "Michael Kinsy",
+   "reference": "pi-node",
+   "reproduces": null,
+   "rounds": 24,
+   "runner_commit": "d59743869b210e2918a6209c8590b8dbdcdcec4e",
+   "site": {
+    "backend": null,
+    "name": null
+   },
+   "tier": "self-reported",
+   "withdrawn": null,
+   "workloads": [
+    "overhead/print-ext10",
+    "overhead/rpc-ext10"
+   ]
   }
  ]
 }

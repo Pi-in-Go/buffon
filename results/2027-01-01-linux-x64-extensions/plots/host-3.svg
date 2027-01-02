@@ -1,0 +1,1061 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Host load average (1 min) before each sample" font-family="sans-serif" font-size="11">
+<text x="56" y="15" font-size="12" font-weight="bold">Host load average (1 min) before each sample</text>
+<line x1="56" y1="186.0" x2="548" y2="186.0" stroke="#ddd"/><text x="52" y="190.0" text-anchor="end">0</text>
+<line x1="56" y1="146.0" x2="548" y2="146.0" stroke="#ddd"/><text x="52" y="150.0" text-anchor="end">1.25</text>
+<line x1="56" y1="106.0" x2="548" y2="106.0" stroke="#ddd"/><text x="52" y="110.0" text-anchor="end">2.5</text>
+<line x1="56" y1="66.0" x2="548" y2="66.0" stroke="#ddd"/><text x="52" y="70.0" text-anchor="end">3.75</text>
+<line x1="56" y1="26.0" x2="548" y2="26.0" stroke="#ddd"/><text x="52" y="30.0" text-anchor="end">5</text>
+<text x="56.0" y="200" text-anchor="middle">0</text>
+<text x="57.4" y="200" text-anchor="middle">2</text>
+<text x="58.8" y="200" text-anchor="middle">4</text>
+<text x="60.2" y="200" text-anchor="middle">6</text>
+<text x="61.6" y="200" text-anchor="middle">8</text>
+<text x="63.0" y="200" text-anchor="middle">10</text>
+<text x="64.4" y="200" text-anchor="middle">12</text>
+<text x="65.9" y="200" text-anchor="middle">14</text>
+<text x="67.3" y="200" text-anchor="middle">16</text>
+<text x="68.7" y="200" text-anchor="middle">18</text>
+<text x="70.1" y="200" text-anchor="middle">20</text>
+<text x="71.5" y="200" text-anchor="middle">22</text>
+<text x="72.9" y="200" text-anchor="middle">24</text>
+<text x="74.3" y="200" text-anchor="middle">26</text>
+<text x="75.7" y="200" text-anchor="middle">28</text>
+<text x="77.1" y="200" text-anchor="middle">30</text>
+<text x="78.5" y="200" text-anchor="middle">32</text>
+<text x="79.9" y="200" text-anchor="middle">34</text>
+<text x="81.3" y="200" text-anchor="middle">36</text>
+<text x="82.7" y="200" text-anchor="middle">38</text>
+<text x="84.2" y="200" text-anchor="middle">40</text>
+<text x="85.6" y="200" text-anchor="middle">42</text>
+<text x="87.0" y="200" text-anchor="middle">44</text>
+<text x="88.4" y="200" text-anchor="middle">46</text>
+<text x="89.8" y="200" text-anchor="middle">48</text>
+<text x="91.2" y="200" text-anchor="middle">50</text>
+<text x="92.6" y="200" text-anchor="middle">52</text>
+<text x="94.0" y="200" text-anchor="middle">54</text>
+<text x="95.4" y="200" text-anchor="middle">56</text>
+<text x="96.8" y="200" text-anchor="middle">58</text>
+<text x="98.2" y="200" text-anchor="middle">60</text>
+<text x="99.6" y="200" text-anchor="middle">62</text>
+<text x="101.0" y="200" text-anchor="middle">64</text>
+<text x="102.5" y="200" text-anchor="middle">66</text>
+<text x="103.9" y="200" text-anchor="middle">68</text>
+<text x="105.3" y="200" text-anchor="middle">70</text>
+<text x="106.7" y="200" text-anchor="middle">72</text>
+<text x="108.1" y="200" text-anchor="middle">74</text>
+<text x="109.5" y="200" text-anchor="middle">76</text>
+<text x="110.9" y="200" text-anchor="middle">78</text>
+<text x="112.3" y="200" text-anchor="middle">80</text>
+<text x="113.7" y="200" text-anchor="middle">82</text>
+<text x="115.1" y="200" text-anchor="middle">84</text>
+<text x="116.5" y="200" text-anchor="middle">86</text>
+<text x="117.9" y="200" text-anchor="middle">88</text>
+<text x="119.3" y="200" text-anchor="middle">90</text>
+<text x="120.8" y="200" text-anchor="middle">92</text>
+<text x="122.2" y="200" text-anchor="middle">94</text>
+<text x="123.6" y="200" text-anchor="middle">96</text>
+<text x="125.0" y="200" text-anchor="middle">98</text>
+<text x="126.4" y="200" text-anchor="middle">100</text>
+<text x="127.8" y="200" text-anchor="middle">102</text>
+<text x="129.2" y="200" text-anchor="middle">104</text>
+<text x="130.6" y="200" text-anchor="middle">106</text>
+<text x="132.0" y="200" text-anchor="middle">108</text>
+<text x="133.4" y="200" text-anchor="middle">110</text>
+<text x="134.8" y="200" text-anchor="middle">112</text>
+<text x="136.2" y="200" text-anchor="middle">114</text>
+<text x="137.6" y="200" text-anchor="middle">116</text>
+<text x="139.1" y="200" text-anchor="middle">118</text>
+<text x="140.5" y="200" text-anchor="middle">120</text>
+<text x="141.9" y="200" text-anchor="middle">122</text>
+<text x="143.3" y="200" text-anchor="middle">124</text>
+<text x="144.7" y="200" text-anchor="middle">126</text>
+<text x="146.1" y="200" text-anchor="middle">128</text>
+<text x="147.5" y="200" text-anchor="middle">130</text>
+<text x="148.9" y="200" text-anchor="middle">132</text>
+<text x="150.3" y="200" text-anchor="middle">134</text>
+<text x="151.7" y="200" text-anchor="middle">136</text>
+<text x="153.1" y="200" text-anchor="middle">138</text>
+<text x="154.5" y="200" text-anchor="middle">140</text>
+<text x="155.9" y="200" text-anchor="middle">142</text>
+<text x="157.4" y="200" text-anchor="middle">144</text>
+<text x="158.8" y="200" text-anchor="middle">146</text>
+<text x="160.2" y="200" text-anchor="middle">148</text>
+<text x="161.6" y="200" text-anchor="middle">150</text>
+<text x="163.0" y="200" text-anchor="middle">152</text>
+<text x="164.4" y="200" text-anchor="middle">154</text>
+<text x="165.8" y="200" text-anchor="middle">156</text>
+<text x="167.2" y="200" text-anchor="middle">158</text>
+<text x="168.6" y="200" text-anchor="middle">160</text>
+<text x="170.0" y="200" text-anchor="middle">162</text>
+<text x="171.4" y="200" text-anchor="middle">164</text>
+<text x="172.8" y="200" text-anchor="middle">166</text>
+<text x="174.2" y="200" text-anchor="middle">168</text>
+<text x="175.7" y="200" text-anchor="middle">170</text>
+<text x="177.1" y="200" text-anchor="middle">172</text>
+<text x="178.5" y="200" text-anchor="middle">174</text>
+<text x="179.9" y="200" text-anchor="middle">176</text>
+<text x="181.3" y="200" text-anchor="middle">178</text>
+<text x="182.7" y="200" text-anchor="middle">180</text>
+<text x="184.1" y="200" text-anchor="middle">182</text>
+<text x="185.5" y="200" text-anchor="middle">184</text>
+<text x="186.9" y="200" text-anchor="middle">186</text>
+<text x="188.3" y="200" text-anchor="middle">188</text>
+<text x="189.7" y="200" text-anchor="middle">190</text>
+<text x="191.1" y="200" text-anchor="middle">192</text>
+<text x="192.5" y="200" text-anchor="middle">194</text>
+<text x="194.0" y="200" text-anchor="middle">196</text>
+<text x="195.4" y="200" text-anchor="middle">198</text>
+<text x="196.8" y="200" text-anchor="middle">200</text>
+<text x="198.2" y="200" text-anchor="middle">202</text>
+<text x="199.6" y="200" text-anchor="middle">204</text>
+<text x="201.0" y="200" text-anchor="middle">206</text>
+<text x="202.4" y="200" text-anchor="middle">208</text>
+<text x="203.8" y="200" text-anchor="middle">210</text>
+<text x="205.2" y="200" text-anchor="middle">212</text>
+<text x="206.6" y="200" text-anchor="middle">214</text>
+<text x="208.0" y="200" text-anchor="middle">216</text>
+<text x="209.4" y="200" text-anchor="middle">218</text>
+<text x="210.8" y="200" text-anchor="middle">220</text>
+<text x="212.3" y="200" text-anchor="middle">222</text>
+<text x="213.7" y="200" text-anchor="middle">224</text>
+<text x="215.1" y="200" text-anchor="middle">226</text>
+<text x="216.5" y="200" text-anchor="middle">228</text>
+<text x="217.9" y="200" text-anchor="middle">230</text>
+<text x="219.3" y="200" text-anchor="middle">232</text>
+<text x="220.7" y="200" text-anchor="middle">234</text>
+<text x="222.1" y="200" text-anchor="middle">236</text>
+<text x="223.5" y="200" text-anchor="middle">238</text>
+<text x="224.9" y="200" text-anchor="middle">240</text>
+<text x="226.3" y="200" text-anchor="middle">242</text>
+<text x="227.7" y="200" text-anchor="middle">244</text>
+<text x="229.2" y="200" text-anchor="middle">246</text>
+<text x="230.6" y="200" text-anchor="middle">248</text>
+<text x="232.0" y="200" text-anchor="middle">250</text>
+<text x="233.4" y="200" text-anchor="middle">252</text>
+<text x="234.8" y="200" text-anchor="middle">254</text>
+<text x="236.2" y="200" text-anchor="middle">256</text>
+<text x="237.6" y="200" text-anchor="middle">258</text>
+<text x="239.0" y="200" text-anchor="middle">260</text>
+<text x="240.4" y="200" text-anchor="middle">262</text>
+<text x="241.8" y="200" text-anchor="middle">264</text>
+<text x="243.2" y="200" text-anchor="middle">266</text>
+<text x="244.6" y="200" text-anchor="middle">268</text>
+<text x="246.0" y="200" text-anchor="middle">270</text>
+<text x="247.5" y="200" text-anchor="middle">272</text>
+<text x="248.9" y="200" text-anchor="middle">274</text>
+<text x="250.3" y="200" text-anchor="middle">276</text>
+<text x="251.7" y="200" text-anchor="middle">278</text>
+<text x="253.1" y="200" text-anchor="middle">280</text>
+<text x="254.5" y="200" text-anchor="middle">282</text>
+<text x="255.9" y="200" text-anchor="middle">284</text>
+<text x="257.3" y="200" text-anchor="middle">286</text>
+<text x="258.7" y="200" text-anchor="middle">288</text>
+<text x="260.1" y="200" text-anchor="middle">290</text>
+<text x="261.5" y="200" text-anchor="middle">292</text>
+<text x="262.9" y="200" text-anchor="middle">294</text>
+<text x="264.3" y="200" text-anchor="middle">296</text>
+<text x="265.8" y="200" text-anchor="middle">298</text>
+<text x="267.2" y="200" text-anchor="middle">300</text>
+<text x="268.6" y="200" text-anchor="middle">302</text>
+<text x="270.0" y="200" text-anchor="middle">304</text>
+<text x="271.4" y="200" text-anchor="middle">306</text>
+<text x="272.8" y="200" text-anchor="middle">308</text>
+<text x="274.2" y="200" text-anchor="middle">310</text>
+<text x="275.6" y="200" text-anchor="middle">312</text>
+<text x="277.0" y="200" text-anchor="middle">314</text>
+<text x="278.4" y="200" text-anchor="middle">316</text>
+<text x="279.8" y="200" text-anchor="middle">318</text>
+<text x="281.2" y="200" text-anchor="middle">320</text>
+<text x="282.6" y="200" text-anchor="middle">322</text>
+<text x="284.1" y="200" text-anchor="middle">324</text>
+<text x="285.5" y="200" text-anchor="middle">326</text>
+<text x="286.9" y="200" text-anchor="middle">328</text>
+<text x="288.3" y="200" text-anchor="middle">330</text>
+<text x="289.7" y="200" text-anchor="middle">332</text>
+<text x="291.1" y="200" text-anchor="middle">334</text>
+<text x="292.5" y="200" text-anchor="middle">336</text>
+<text x="293.9" y="200" text-anchor="middle">338</text>
+<text x="295.3" y="200" text-anchor="middle">340</text>
+<text x="296.7" y="200" text-anchor="middle">342</text>
+<text x="298.1" y="200" text-anchor="middle">344</text>
+<text x="299.5" y="200" text-anchor="middle">346</text>
+<text x="300.9" y="200" text-anchor="middle">348</text>
+<text x="302.4" y="200" text-anchor="middle">350</text>
+<text x="303.8" y="200" text-anchor="middle">352</text>
+<text x="305.2" y="200" text-anchor="middle">354</text>
+<text x="306.6" y="200" text-anchor="middle">356</text>
+<text x="308.0" y="200" text-anchor="middle">358</text>
+<text x="309.4" y="200" text-anchor="middle">360</text>
+<text x="310.8" y="200" text-anchor="middle">362</text>
+<text x="312.2" y="200" text-anchor="middle">364</text>
+<text x="313.6" y="200" text-anchor="middle">366</text>
+<text x="315.0" y="200" text-anchor="middle">368</text>
+<text x="316.4" y="200" text-anchor="middle">370</text>
+<text x="317.8" y="200" text-anchor="middle">372</text>
+<text x="319.2" y="200" text-anchor="middle">374</text>
+<text x="320.7" y="200" text-anchor="middle">376</text>
+<text x="322.1" y="200" text-anchor="middle">378</text>
+<text x="323.5" y="200" text-anchor="middle">380</text>
+<text x="324.9" y="200" text-anchor="middle">382</text>
+<text x="326.3" y="200" text-anchor="middle">384</text>
+<text x="327.7" y="200" text-anchor="middle">386</text>
+<text x="329.1" y="200" text-anchor="middle">388</text>
+<text x="330.5" y="200" text-anchor="middle">390</text>
+<text x="331.9" y="200" text-anchor="middle">392</text>
+<text x="333.3" y="200" text-anchor="middle">394</text>
+<text x="334.7" y="200" text-anchor="middle">396</text>
+<text x="336.1" y="200" text-anchor="middle">398</text>
+<text x="337.5" y="200" text-anchor="middle">400</text>
+<text x="339.0" y="200" text-anchor="middle">402</text>
+<text x="340.4" y="200" text-anchor="middle">404</text>
+<text x="341.8" y="200" text-anchor="middle">406</text>
+<text x="343.2" y="200" text-anchor="middle">408</text>
+<text x="344.6" y="200" text-anchor="middle">410</text>
+<text x="346.0" y="200" text-anchor="middle">412</text>
+<text x="347.4" y="200" text-anchor="middle">414</text>
+<text x="348.8" y="200" text-anchor="middle">416</text>
+<text x="350.2" y="200" text-anchor="middle">418</text>
+<text x="351.6" y="200" text-anchor="middle">420</text>
+<text x="353.0" y="200" text-anchor="middle">422</text>
+<text x="354.4" y="200" text-anchor="middle">424</text>
+<text x="355.8" y="200" text-anchor="middle">426</text>
+<text x="357.3" y="200" text-anchor="middle">428</text>
+<text x="358.7" y="200" text-anchor="middle">430</text>
+<text x="360.1" y="200" text-anchor="middle">432</text>
+<text x="361.5" y="200" text-anchor="middle">434</text>
+<text x="362.9" y="200" text-anchor="middle">436</text>
+<text x="364.3" y="200" text-anchor="middle">438</text>
+<text x="365.7" y="200" text-anchor="middle">440</text>
+<text x="367.1" y="200" text-anchor="middle">442</text>
+<text x="368.5" y="200" text-anchor="middle">444</text>
+<text x="369.9" y="200" text-anchor="middle">446</text>
+<text x="371.3" y="200" text-anchor="middle">448</text>
+<text x="372.7" y="200" text-anchor="middle">450</text>
+<text x="374.1" y="200" text-anchor="middle">452</text>
+<text x="375.6" y="200" text-anchor="middle">454</text>
+<text x="377.0" y="200" text-anchor="middle">456</text>
+<text x="378.4" y="200" text-anchor="middle">458</text>
+<text x="379.8" y="200" text-anchor="middle">460</text>
+<text x="381.2" y="200" text-anchor="middle">462</text>
+<text x="382.6" y="200" text-anchor="middle">464</text>
+<text x="384.0" y="200" text-anchor="middle">466</text>
+<text x="385.4" y="200" text-anchor="middle">468</text>
+<text x="386.8" y="200" text-anchor="middle">470</text>
+<text x="388.2" y="200" text-anchor="middle">472</text>
+<text x="389.6" y="200" text-anchor="middle">474</text>
+<text x="391.0" y="200" text-anchor="middle">476</text>
+<text x="392.4" y="200" text-anchor="middle">478</text>
+<text x="393.9" y="200" text-anchor="middle">480</text>
+<text x="395.3" y="200" text-anchor="middle">482</text>
+<text x="396.7" y="200" text-anchor="middle">484</text>
+<text x="398.1" y="200" text-anchor="middle">486</text>
+<text x="399.5" y="200" text-anchor="middle">488</text>
+<text x="400.9" y="200" text-anchor="middle">490</text>
+<text x="402.3" y="200" text-anchor="middle">492</text>
+<text x="403.7" y="200" text-anchor="middle">494</text>
+<text x="405.1" y="200" text-anchor="middle">496</text>
+<text x="406.5" y="200" text-anchor="middle">498</text>
+<text x="407.9" y="200" text-anchor="middle">500</text>
+<text x="409.3" y="200" text-anchor="middle">502</text>
+<text x="410.7" y="200" text-anchor="middle">504</text>
+<text x="412.2" y="200" text-anchor="middle">506</text>
+<text x="413.6" y="200" text-anchor="middle">508</text>
+<text x="415.0" y="200" text-anchor="middle">510</text>
+<text x="416.4" y="200" text-anchor="middle">512</text>
+<text x="417.8" y="200" text-anchor="middle">514</text>
+<text x="419.2" y="200" text-anchor="middle">516</text>
+<text x="420.6" y="200" text-anchor="middle">518</text>
+<text x="422.0" y="200" text-anchor="middle">520</text>
+<text x="423.4" y="200" text-anchor="middle">522</text>
+<text x="424.8" y="200" text-anchor="middle">524</text>
+<text x="426.2" y="200" text-anchor="middle">526</text>
+<text x="427.6" y="200" text-anchor="middle">528</text>
+<text x="429.0" y="200" text-anchor="middle">530</text>
+<text x="430.5" y="200" text-anchor="middle">532</text>
+<text x="431.9" y="200" text-anchor="middle">534</text>
+<text x="433.3" y="200" text-anchor="middle">536</text>
+<text x="434.7" y="200" text-anchor="middle">538</text>
+<text x="436.1" y="200" text-anchor="middle">540</text>
+<text x="437.5" y="200" text-anchor="middle">542</text>
+<text x="438.9" y="200" text-anchor="middle">544</text>
+<text x="440.3" y="200" text-anchor="middle">546</text>
+<text x="441.7" y="200" text-anchor="middle">548</text>
+<text x="443.1" y="200" text-anchor="middle">550</text>
+<text x="444.5" y="200" text-anchor="middle">552</text>
+<text x="445.9" y="200" text-anchor="middle">554</text>
+<text x="447.3" y="200" text-anchor="middle">556</text>
+<text x="448.8" y="200" text-anchor="middle">558</text>
+<text x="450.2" y="200" text-anchor="middle">560</text>
+<text x="451.6" y="200" text-anchor="middle">562</text>
+<text x="453.0" y="200" text-anchor="middle">564</text>
+<text x="454.4" y="200" text-anchor="middle">566</text>
+<text x="455.8" y="200" text-anchor="middle">568</text>
+<text x="457.2" y="200" text-anchor="middle">570</text>
+<text x="458.6" y="200" text-anchor="middle">572</text>
+<text x="460.0" y="200" text-anchor="middle">574</text>
+<text x="461.4" y="200" text-anchor="middle">576</text>
+<text x="462.8" y="200" text-anchor="middle">578</text>
+<text x="464.2" y="200" text-anchor="middle">580</text>
+<text x="465.6" y="200" text-anchor="middle">582</text>
+<text x="467.1" y="200" text-anchor="middle">584</text>
+<text x="468.5" y="200" text-anchor="middle">586</text>
+<text x="469.9" y="200" text-anchor="middle">588</text>
+<text x="471.3" y="200" text-anchor="middle">590</text>
+<text x="472.7" y="200" text-anchor="middle">592</text>
+<text x="474.1" y="200" text-anchor="middle">594</text>
+<text x="475.5" y="200" text-anchor="middle">596</text>
+<text x="476.9" y="200" text-anchor="middle">598</text>
+<text x="478.3" y="200" text-anchor="middle">600</text>
+<text x="479.7" y="200" text-anchor="middle">602</text>
+<text x="481.1" y="200" text-anchor="middle">604</text>
+<text x="482.5" y="200" text-anchor="middle">606</text>
+<text x="483.9" y="200" text-anchor="middle">608</text>
+<text x="485.4" y="200" text-anchor="middle">610</text>
+<text x="486.8" y="200" text-anchor="middle">612</text>
+<text x="488.2" y="200" text-anchor="middle">614</text>
+<text x="489.6" y="200" text-anchor="middle">616</text>
+<text x="491.0" y="200" text-anchor="middle">618</text>
+<text x="492.4" y="200" text-anchor="middle">620</text>
+<text x="493.8" y="200" text-anchor="middle">622</text>
+<text x="495.2" y="200" text-anchor="middle">624</text>
+<text x="496.6" y="200" text-anchor="middle">626</text>
+<text x="498.0" y="200" text-anchor="middle">628</text>
+<text x="499.4" y="200" text-anchor="middle">630</text>
+<text x="500.8" y="200" text-anchor="middle">632</text>
+<text x="502.2" y="200" text-anchor="middle">634</text>
+<text x="503.7" y="200" text-anchor="middle">636</text>
+<text x="505.1" y="200" text-anchor="middle">638</text>
+<text x="506.5" y="200" text-anchor="middle">640</text>
+<text x="507.9" y="200" text-anchor="middle">642</text>
+<text x="509.3" y="200" text-anchor="middle">644</text>
+<text x="510.7" y="200" text-anchor="middle">646</text>
+<text x="512.1" y="200" text-anchor="middle">648</text>
+<text x="513.5" y="200" text-anchor="middle">650</text>
+<text x="514.9" y="200" text-anchor="middle">652</text>
+<text x="516.3" y="200" text-anchor="middle">654</text>
+<text x="517.7" y="200" text-anchor="middle">656</text>
+<text x="519.1" y="200" text-anchor="middle">658</text>
+<text x="520.5" y="200" text-anchor="middle">660</text>
+<text x="522.0" y="200" text-anchor="middle">662</text>
+<text x="523.4" y="200" text-anchor="middle">664</text>
+<text x="524.8" y="200" text-anchor="middle">666</text>
+<text x="526.2" y="200" text-anchor="middle">668</text>
+<text x="527.6" y="200" text-anchor="middle">670</text>
+<text x="529.0" y="200" text-anchor="middle">672</text>
+<text x="530.4" y="200" text-anchor="middle">674</text>
+<text x="531.8" y="200" text-anchor="middle">676</text>
+<text x="533.2" y="200" text-anchor="middle">678</text>
+<text x="534.6" y="200" text-anchor="middle">680</text>
+<text x="536.0" y="200" text-anchor="middle">682</text>
+<text x="537.4" y="200" text-anchor="middle">684</text>
+<text x="538.8" y="200" text-anchor="middle">686</text>
+<text x="540.3" y="200" text-anchor="middle">688</text>
+<text x="541.7" y="200" text-anchor="middle">690</text>
+<text x="543.1" y="200" text-anchor="middle">692</text>
+<text x="544.5" y="200" text-anchor="middle">694</text>
+<text x="545.9" y="200" text-anchor="middle">696</text>
+<text x="547.3" y="200" text-anchor="middle">698</text>
+<text x="302" y="216" text-anchor="middle">sample, in the order they ran</text>
+<text x="10" y="106" transform="rotate(-90 10 106)" text-anchor="middle">load</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.5" points="56.0,129.4 56.7,129.4 57.4,129.4 58.1,115.9 58.8,115.9 59.5,115.9 60.2,111.1 60.9,111.1 61.6,117.2 62.3,117.2 63.0,117.2 63.7,117.2 64.4,117.2 65.2,117.2 65.9,117.2 66.6,120.1 67.3,123.0 68.0,127.8 68.7,130.0 69.4,134.5 70.1,131.0 70.8,122.6 71.5,127.8 72.2,127.8 72.9,127.8 73.6,127.8 74.3,127.8 75.0,129.7 75.7,129.7 76.4,131.6 77.1,137.7 77.8,137.7 78.5,126.2 79.2,123.3 79.9,120.7 80.6,120.7 81.3,125.8 82.0,125.8 82.7,125.8 83.5,125.8 84.2,125.8 84.9,128.1 85.6,128.1 86.3,128.1 87.0,109.8 87.7,109.8 88.4,110.8 89.1,110.8 89.8,110.8 90.5,110.8 91.2,110.8 91.9,110.8 92.6,110.8 93.3,114.3 94.0,114.3 94.7,114.3 95.4,97.0 96.1,97.0 96.8,97.0 97.5,101.5 98.2,101.5 98.9,101.5 99.6,108.2 100.3,108.2 101.0,108.2 101.8,108.2 102.5,108.2 103.2,108.2 103.9,114.6 104.6,114.6 105.3,114.6 106.0,123.3 106.7,123.0 107.4,123.0 108.1,125.5 108.8,125.5 109.5,125.5 110.2,120.1 110.9,120.1 111.6,120.1 112.3,123.0 113.0,120.1 113.7,123.0 114.4,125.5 115.1,125.5 115.8,110.8 116.5,116.9 117.2,116.9 117.9,112.1 118.6,112.1 119.3,112.1 120.1,113.0 120.8,113.0 121.5,113.0 122.2,116.2 122.9,119.4 123.6,119.4 124.3,119.8 125.0,122.6 125.7,122.6 126.4,122.6 127.1,122.6 127.8,122.6 128.5,122.6 129.2,122.6 129.9,125.2 130.6,125.2 131.3,125.2 132.0,124.9 132.7,124.9 133.4,124.9 134.1,122.0 134.8,122.0 135.5,122.0 136.2,127.1 136.9,127.1 137.6,127.1 138.4,127.1 139.1,127.1 139.8,127.1 140.5,127.1 141.2,103.8 141.9,103.8 142.6,105.0 143.3,105.0 144.0,105.0 144.7,109.2 145.4,109.2 146.1,109.2 146.8,109.2 147.5,115.3 148.2,115.3 148.9,115.9 149.6,118.8 150.3,119.1 151.0,116.9 151.7,116.9 152.4,125.2 153.1,127.4 153.8,127.4 154.5,129.4 155.2,129.4 155.9,129.4 156.7,131.6 157.4,131.6 158.1,131.6 158.8,125.5 159.5,130.3 160.2,129.7 160.9,129.0 161.6,129.0 162.3,131.3 163.0,110.8 163.7,110.8 164.4,111.4 165.1,111.4 165.8,111.4 166.5,111.4 167.2,115.0 167.9,115.0 168.6,115.6 169.3,115.6 170.0,115.6 170.7,115.6 171.4,118.8 172.1,118.8 172.8,118.8 173.5,118.8 174.2,118.8 175.0,121.4 175.7,121.4 176.4,121.4 177.1,121.4 177.8,124.2 178.5,124.2 179.2,124.2 179.9,129.0 180.6,129.0 181.3,133.5 182.0,133.5 182.7,133.5 183.4,133.5 184.1,133.5 184.8,133.5 185.5,135.1 186.2,134.2 186.9,133.2 187.6,134.8 188.3,136.4 189.0,138.0 189.7,134.2 190.4,138.3 191.1,138.3 191.8,138.3 192.5,142.2 193.3,142.2 194.0,142.2 194.7,145.7 195.4,145.7 196.1,148.9 196.8,151.8 197.5,154.6 198.2,154.6 198.9,154.3 199.6,146.6 200.3,144.7 201.0,144.7 201.7,144.7 202.4,145.4 203.1,145.4 203.8,145.4 204.5,146.0 205.2,146.0 205.9,146.0 206.6,149.5 207.3,149.5 208.0,149.5 208.7,152.4 209.4,152.4 210.1,152.4 210.8,152.4 211.6,152.4 212.3,152.4 213.0,155.0 213.7,155.0 214.4,155.0 215.1,155.0 215.8,155.0 216.5,155.0 217.2,149.8 217.9,149.8 218.6,149.8 219.3,149.8 220.0,149.8 220.7,152.7 221.4,152.7 222.1,152.7 222.8,152.7 223.5,152.7 224.2,155.3 224.9,155.3 225.6,149.8 226.3,139.9 227.0,143.8 227.7,147.0 228.4,147.0 229.2,147.0 229.9,147.0 230.6,147.0 231.3,147.6 232.0,147.6 232.7,145.7 233.4,147.0 234.1,147.0 234.8,134.8 235.5,133.5 236.2,135.4 236.9,134.2 237.6,135.8 238.3,135.8 239.0,135.8 239.7,135.8 240.4,132.2 241.1,132.2 241.8,132.2 242.5,133.8 243.2,122.6 243.9,122.6 244.6,122.6 245.3,122.6 246.0,122.6 246.7,122.6 247.5,122.6 248.2,122.6 248.9,122.6 249.6,127.8 250.3,127.8 251.0,127.8 251.7,119.4 252.4,119.4 253.1,119.4 253.8,119.8 254.5,119.8 255.2,119.8 255.9,119.8 256.6,119.8 257.3,119.8 258.0,119.8 258.7,119.8 259.4,119.8 260.1,119.8 260.8,122.6 261.5,122.6 262.2,122.6 262.9,127.8 263.6,127.8 264.3,127.1 265.0,127.1 265.8,127.1 266.5,127.1 267.2,126.8 267.9,126.8 268.6,126.5 269.3,126.2 270.0,131.0 270.7,130.3 271.4,130.3 272.1,131.6 272.8,131.0 273.5,131.0 274.2,125.2 274.9,125.2 275.6,125.2 276.3,130.0 277.0,130.0 277.7,130.0 278.4,131.9 279.1,131.0 279.8,127.8 280.5,124.9 281.2,122.0 281.9,119.4 282.6,122.3 283.3,122.3 284.1,122.3 284.8,122.3 285.5,122.3 286.2,124.9 286.9,124.9 287.6,124.9 288.3,127.1 289.0,127.1 289.7,127.1 290.4,126.8 291.1,126.8 291.8,126.8 292.5,126.8 293.2,128.7 293.9,128.7 294.6,128.7 295.3,128.7 296.0,128.7 296.7,128.7 297.4,128.4 298.1,128.4 298.8,130.3 299.5,130.3 300.2,130.3 300.9,124.6 301.6,124.6 302.4,124.6 303.1,124.6 303.8,126.8 304.5,126.8 305.2,126.8 305.9,129.0 306.6,106.3 307.3,106.3 308.0,112.7 308.7,110.8 309.4,114.3 310.1,102.2 310.8,106.3 311.5,106.3 312.2,106.3 312.9,106.3 313.6,112.7 314.3,112.7 315.0,112.7 315.7,116.6 316.4,111.8 317.1,115.3 317.8,115.3 318.5,118.5 319.2,107.6 319.9,107.6 320.7,108.6 321.4,108.6 322.1,108.6 322.8,109.8 323.5,109.8 324.2,109.8 324.9,98.0 325.6,98.0 326.3,98.0 327.0,105.0 327.7,105.0 328.4,105.0 329.1,105.0 329.8,111.4 330.5,111.4 331.2,111.4 331.9,111.4 332.6,111.4 333.3,111.4 334.0,115.0 334.7,115.0 335.4,115.0 336.1,118.2 336.8,118.2 337.5,113.4 338.2,113.4 339.0,113.4 339.7,113.4 340.4,113.4 341.1,113.4 341.8,113.4 342.5,116.6 343.2,88.7 343.9,88.7 344.6,91.3 345.3,96.4 346.0,100.9 346.7,94.8 347.4,99.6 348.1,99.6 348.8,99.6 349.5,99.6 350.2,104.1 350.9,104.1 351.6,110.5 352.3,116.6 353.0,114.6 353.7,112.7 354.4,112.7 355.1,115.9 355.8,107.0 356.5,107.0 357.3,108.2 358.0,108.2 358.7,108.2 359.4,109.2 360.1,109.2 360.8,109.2 361.5,105.0 362.2,105.0 362.9,105.0 363.6,105.0 364.3,109.2 365.0,109.2 365.7,109.2 366.4,109.2 367.1,115.3 367.8,115.3 368.5,115.3 369.2,115.3 369.9,115.3 370.6,118.5 371.3,118.5 372.0,118.5 372.7,121.4 373.4,121.4 374.1,121.4 374.8,121.4 375.6,121.4 376.3,121.4 377.0,121.4 377.7,121.4 378.4,121.4 379.1,123.9 379.8,123.9 380.5,129.0 381.2,129.0 381.9,133.5 382.6,135.1 383.3,136.7 384.0,130.3 384.7,130.3 385.4,130.3 386.1,130.3 386.8,134.8 387.5,134.8 388.2,134.8 388.9,128.7 389.6,130.6 390.3,135.1 391.0,135.1 391.7,136.7 392.4,141.8 393.2,141.8 393.9,140.2 394.6,140.2 395.3,140.2 396.0,144.1 396.7,144.1 397.4,144.1 398.1,142.2 398.8,143.1 399.5,141.5 400.2,139.9 400.9,139.9 401.6,112.7 402.3,112.7 403.0,112.7 403.7,112.7 404.4,112.7 405.1,112.7 405.8,112.7 406.5,110.8 407.2,110.8 407.9,109.2 408.6,109.2 409.3,109.2 410.0,112.7 410.7,112.7 411.5,112.7 412.2,112.7 412.9,112.7 413.6,108.6 414.3,108.6 415.0,108.6 415.7,108.6 416.4,108.6 417.1,112.1 417.8,112.1 418.5,112.1 419.2,118.2 419.9,118.2 420.6,121.0 421.3,121.0 422.0,121.0 422.7,121.0 423.4,121.0 424.1,118.5 424.8,118.5 425.5,121.4 426.2,112.4 426.9,112.4 427.6,115.6 428.3,118.8 429.0,121.7 429.8,124.2 430.5,126.5 431.2,126.5 431.9,126.5 432.6,131.3 433.3,131.3 434.0,131.3 434.7,128.1 435.4,127.4 436.1,124.6 436.8,124.2 437.5,124.2 438.2,117.2 438.9,120.4 439.6,120.4 440.3,120.4 441.0,120.4 441.7,120.4 442.4,125.5 443.1,125.5 443.8,125.5 444.5,104.7 445.2,104.7 445.9,104.7 446.6,101.2 447.3,101.2 448.1,101.2 448.8,101.2 449.5,105.4 450.2,105.4 450.9,105.4 451.6,105.4 452.3,105.4 453.0,105.4 453.7,106.6 454.4,106.6 455.1,97.7 455.8,97.7 456.5,97.7 457.2,99.6 457.9,99.6 458.6,99.6 459.3,99.6 460.0,99.6 460.7,101.5 461.4,101.5 462.1,103.1 462.8,107.3 463.5,110.8 464.2,111.8 464.9,102.5 465.6,104.1 466.4,110.5 467.1,110.5 467.8,114.0 468.5,114.0 469.2,114.0 469.9,114.0 470.6,117.2 471.3,117.2 472.0,115.0 472.7,118.2 473.4,123.6 474.1,126.2 474.8,125.8 475.5,128.1 476.2,127.4 476.9,122.0 477.6,122.0 478.3,122.0 479.0,122.0 479.7,124.6 480.4,124.6 481.1,124.2 481.8,124.2 482.5,124.2 483.2,124.2 483.9,126.8 484.7,126.8 485.4,126.8 486.1,126.8 486.8,126.8 487.5,131.6 488.2,131.6 488.9,131.6 489.6,131.6 490.3,133.2 491.0,133.2 491.7,133.2 492.4,134.8 493.1,134.8 493.8,136.4 494.5,136.4 495.2,136.4 495.9,136.4 496.6,136.4 497.3,136.4 498.0,136.4 498.7,135.4 499.4,135.4 500.1,136.7 500.8,135.4 501.5,134.5 502.2,133.5 503.0,137.7 503.7,137.7 504.4,137.7 505.1,141.5 505.8,141.5 506.5,141.5 507.2,141.5 507.9,142.5 508.6,140.9 509.3,139.3 510.0,135.4 510.7,131.9 511.4,133.5 512.1,137.7 512.8,136.4 513.5,136.4 514.2,138.0 514.9,138.0 515.6,138.0 516.3,138.0 517.0,139.3 517.7,139.3 518.4,137.7 519.1,140.2 519.8,140.2 520.5,141.2 521.3,141.2 522.0,141.2 522.7,141.2 523.4,141.2 524.1,141.2 524.8,141.2 525.5,139.6 526.2,139.6 526.9,139.6 527.6,140.9 528.3,140.9 529.0,140.9 529.7,139.3 530.4,139.3 531.1,139.3 531.8,139.3 532.5,143.1 533.2,143.1 533.9,143.1 534.6,143.1 535.3,143.1 536.0,143.1 536.7,141.5 537.4,141.5 538.1,141.5 538.8,142.5 539.6,142.5 540.3,138.3 541.0,138.3 541.7,138.3 542.4,137.0 543.1,137.0 543.8,137.0 544.5,138.3 545.2,142.2 545.9,140.6 546.6,141.5 547.3,142.5 548.0,143.4"><title>samples</title></polyline>
+<circle cx="56.0" cy="129.4" r="2" fill="#1f77b4"><title>samples at 0: 1.77</title></circle>
+<circle cx="56.7" cy="129.4" r="2" fill="#1f77b4"><title>samples at 1: 1.77</title></circle>
+<circle cx="57.4" cy="129.4" r="2" fill="#1f77b4"><title>samples at 2: 1.77</title></circle>
+<circle cx="58.1" cy="115.9" r="2" fill="#1f77b4"><title>samples at 3: 2.19</title></circle>
+<circle cx="58.8" cy="115.9" r="2" fill="#1f77b4"><title>samples at 4: 2.19</title></circle>
+<circle cx="59.5" cy="115.9" r="2" fill="#1f77b4"><title>samples at 5: 2.19</title></circle>
+<circle cx="60.2" cy="111.1" r="2" fill="#1f77b4"><title>samples at 6: 2.34</title></circle>
+<circle cx="60.9" cy="111.1" r="2" fill="#1f77b4"><title>samples at 7: 2.34</title></circle>
+<circle cx="61.6" cy="117.2" r="2" fill="#1f77b4"><title>samples at 8: 2.15</title></circle>
+<circle cx="62.3" cy="117.2" r="2" fill="#1f77b4"><title>samples at 9: 2.15</title></circle>
+<circle cx="63.0" cy="117.2" r="2" fill="#1f77b4"><title>samples at 10: 2.15</title></circle>
+<circle cx="63.7" cy="117.2" r="2" fill="#1f77b4"><title>samples at 11: 2.15</title></circle>
+<circle cx="64.4" cy="117.2" r="2" fill="#1f77b4"><title>samples at 12: 2.15</title></circle>
+<circle cx="65.2" cy="117.2" r="2" fill="#1f77b4"><title>samples at 13: 2.15</title></circle>
+<circle cx="65.9" cy="117.2" r="2" fill="#1f77b4"><title>samples at 14: 2.15</title></circle>
+<circle cx="66.6" cy="120.1" r="2" fill="#1f77b4"><title>samples at 15: 2.06</title></circle>
+<circle cx="67.3" cy="123.0" r="2" fill="#1f77b4"><title>samples at 16: 1.97</title></circle>
+<circle cx="68.0" cy="127.8" r="2" fill="#1f77b4"><title>samples at 17: 1.82</title></circle>
+<circle cx="68.7" cy="130.0" r="2" fill="#1f77b4"><title>samples at 18: 1.75</title></circle>
+<circle cx="69.4" cy="134.5" r="2" fill="#1f77b4"><title>samples at 19: 1.61</title></circle>
+<circle cx="70.1" cy="131.0" r="2" fill="#1f77b4"><title>samples at 20: 1.72</title></circle>
+<circle cx="70.8" cy="122.6" r="2" fill="#1f77b4"><title>samples at 21: 1.98</title></circle>
+<circle cx="71.5" cy="127.8" r="2" fill="#1f77b4"><title>samples at 22: 1.82</title></circle>
+<circle cx="72.2" cy="127.8" r="2" fill="#1f77b4"><title>samples at 23: 1.82</title></circle>
+<circle cx="72.9" cy="127.8" r="2" fill="#1f77b4"><title>samples at 24: 1.82</title></circle>
+<circle cx="73.6" cy="127.8" r="2" fill="#1f77b4"><title>samples at 25: 1.82</title></circle>
+<circle cx="74.3" cy="127.8" r="2" fill="#1f77b4"><title>samples at 26: 1.82</title></circle>
+<circle cx="75.0" cy="129.7" r="2" fill="#1f77b4"><title>samples at 27: 1.76</title></circle>
+<circle cx="75.7" cy="129.7" r="2" fill="#1f77b4"><title>samples at 28: 1.76</title></circle>
+<circle cx="76.4" cy="131.6" r="2" fill="#1f77b4"><title>samples at 29: 1.7</title></circle>
+<circle cx="77.1" cy="137.7" r="2" fill="#1f77b4"><title>samples at 30: 1.51</title></circle>
+<circle cx="77.8" cy="137.7" r="2" fill="#1f77b4"><title>samples at 31: 1.51</title></circle>
+<circle cx="78.5" cy="126.2" r="2" fill="#1f77b4"><title>samples at 32: 1.87</title></circle>
+<circle cx="79.2" cy="123.3" r="2" fill="#1f77b4"><title>samples at 33: 1.96</title></circle>
+<circle cx="79.9" cy="120.7" r="2" fill="#1f77b4"><title>samples at 34: 2.04</title></circle>
+<circle cx="80.6" cy="120.7" r="2" fill="#1f77b4"><title>samples at 35: 2.04</title></circle>
+<circle cx="81.3" cy="125.8" r="2" fill="#1f77b4"><title>samples at 36: 1.88</title></circle>
+<circle cx="82.0" cy="125.8" r="2" fill="#1f77b4"><title>samples at 37: 1.88</title></circle>
+<circle cx="82.7" cy="125.8" r="2" fill="#1f77b4"><title>samples at 38: 1.88</title></circle>
+<circle cx="83.5" cy="125.8" r="2" fill="#1f77b4"><title>samples at 39: 1.88</title></circle>
+<circle cx="84.2" cy="125.8" r="2" fill="#1f77b4"><title>samples at 40: 1.88</title></circle>
+<circle cx="84.9" cy="128.1" r="2" fill="#1f77b4"><title>samples at 41: 1.81</title></circle>
+<circle cx="85.6" cy="128.1" r="2" fill="#1f77b4"><title>samples at 42: 1.81</title></circle>
+<circle cx="86.3" cy="128.1" r="2" fill="#1f77b4"><title>samples at 43: 1.81</title></circle>
+<circle cx="87.0" cy="109.8" r="2" fill="#1f77b4"><title>samples at 44: 2.38</title></circle>
+<circle cx="87.7" cy="109.8" r="2" fill="#1f77b4"><title>samples at 45: 2.38</title></circle>
+<circle cx="88.4" cy="110.8" r="2" fill="#1f77b4"><title>samples at 46: 2.35</title></circle>
+<circle cx="89.1" cy="110.8" r="2" fill="#1f77b4"><title>samples at 47: 2.35</title></circle>
+<circle cx="89.8" cy="110.8" r="2" fill="#1f77b4"><title>samples at 48: 2.35</title></circle>
+<circle cx="90.5" cy="110.8" r="2" fill="#1f77b4"><title>samples at 49: 2.35</title></circle>
+<circle cx="91.2" cy="110.8" r="2" fill="#1f77b4"><title>samples at 50: 2.35</title></circle>
+<circle cx="91.9" cy="110.8" r="2" fill="#1f77b4"><title>samples at 51: 2.35</title></circle>
+<circle cx="92.6" cy="110.8" r="2" fill="#1f77b4"><title>samples at 52: 2.35</title></circle>
+<circle cx="93.3" cy="114.3" r="2" fill="#1f77b4"><title>samples at 53: 2.24</title></circle>
+<circle cx="94.0" cy="114.3" r="2" fill="#1f77b4"><title>samples at 54: 2.24</title></circle>
+<circle cx="94.7" cy="114.3" r="2" fill="#1f77b4"><title>samples at 55: 2.24</title></circle>
+<circle cx="95.4" cy="97.0" r="2" fill="#1f77b4"><title>samples at 56: 2.78</title></circle>
+<circle cx="96.1" cy="97.0" r="2" fill="#1f77b4"><title>samples at 57: 2.78</title></circle>
+<circle cx="96.8" cy="97.0" r="2" fill="#1f77b4"><title>samples at 58: 2.78</title></circle>
+<circle cx="97.5" cy="101.5" r="2" fill="#1f77b4"><title>samples at 59: 2.64</title></circle>
+<circle cx="98.2" cy="101.5" r="2" fill="#1f77b4"><title>samples at 60: 2.64</title></circle>
+<circle cx="98.9" cy="101.5" r="2" fill="#1f77b4"><title>samples at 61: 2.64</title></circle>
+<circle cx="99.6" cy="108.2" r="2" fill="#1f77b4"><title>samples at 62: 2.43</title></circle>
+<circle cx="100.3" cy="108.2" r="2" fill="#1f77b4"><title>samples at 63: 2.43</title></circle>
+<circle cx="101.0" cy="108.2" r="2" fill="#1f77b4"><title>samples at 64: 2.43</title></circle>
+<circle cx="101.8" cy="108.2" r="2" fill="#1f77b4"><title>samples at 65: 2.43</title></circle>
+<circle cx="102.5" cy="108.2" r="2" fill="#1f77b4"><title>samples at 66: 2.43</title></circle>
+<circle cx="103.2" cy="108.2" r="2" fill="#1f77b4"><title>samples at 67: 2.43</title></circle>
+<circle cx="103.9" cy="114.6" r="2" fill="#1f77b4"><title>samples at 68: 2.23</title></circle>
+<circle cx="104.6" cy="114.6" r="2" fill="#1f77b4"><title>samples at 69: 2.23</title></circle>
+<circle cx="105.3" cy="114.6" r="2" fill="#1f77b4"><title>samples at 70: 2.23</title></circle>
+<circle cx="106.0" cy="123.3" r="2" fill="#1f77b4"><title>samples at 71: 1.96</title></circle>
+<circle cx="106.7" cy="123.0" r="2" fill="#1f77b4"><title>samples at 72: 1.97</title></circle>
+<circle cx="107.4" cy="123.0" r="2" fill="#1f77b4"><title>samples at 73: 1.97</title></circle>
+<circle cx="108.1" cy="125.5" r="2" fill="#1f77b4"><title>samples at 74: 1.89</title></circle>
+<circle cx="108.8" cy="125.5" r="2" fill="#1f77b4"><title>samples at 75: 1.89</title></circle>
+<circle cx="109.5" cy="125.5" r="2" fill="#1f77b4"><title>samples at 76: 1.89</title></circle>
+<circle cx="110.2" cy="120.1" r="2" fill="#1f77b4"><title>samples at 77: 2.06</title></circle>
+<circle cx="110.9" cy="120.1" r="2" fill="#1f77b4"><title>samples at 78: 2.06</title></circle>
+<circle cx="111.6" cy="120.1" r="2" fill="#1f77b4"><title>samples at 79: 2.06</title></circle>
+<circle cx="112.3" cy="123.0" r="2" fill="#1f77b4"><title>samples at 80: 1.97</title></circle>
+<circle cx="113.0" cy="120.1" r="2" fill="#1f77b4"><title>samples at 81: 2.06</title></circle>
+<circle cx="113.7" cy="123.0" r="2" fill="#1f77b4"><title>samples at 82: 1.97</title></circle>
+<circle cx="114.4" cy="125.5" r="2" fill="#1f77b4"><title>samples at 83: 1.89</title></circle>
+<circle cx="115.1" cy="125.5" r="2" fill="#1f77b4"><title>samples at 84: 1.89</title></circle>
+<circle cx="115.8" cy="110.8" r="2" fill="#1f77b4"><title>samples at 85: 2.35</title></circle>
+<circle cx="116.5" cy="116.9" r="2" fill="#1f77b4"><title>samples at 86: 2.16</title></circle>
+<circle cx="117.2" cy="116.9" r="2" fill="#1f77b4"><title>samples at 87: 2.16</title></circle>
+<circle cx="117.9" cy="112.1" r="2" fill="#1f77b4"><title>samples at 88: 2.31</title></circle>
+<circle cx="118.6" cy="112.1" r="2" fill="#1f77b4"><title>samples at 89: 2.31</title></circle>
+<circle cx="119.3" cy="112.1" r="2" fill="#1f77b4"><title>samples at 90: 2.31</title></circle>
+<circle cx="120.1" cy="113.0" r="2" fill="#1f77b4"><title>samples at 91: 2.28</title></circle>
+<circle cx="120.8" cy="113.0" r="2" fill="#1f77b4"><title>samples at 92: 2.28</title></circle>
+<circle cx="121.5" cy="113.0" r="2" fill="#1f77b4"><title>samples at 93: 2.28</title></circle>
+<circle cx="122.2" cy="116.2" r="2" fill="#1f77b4"><title>samples at 94: 2.18</title></circle>
+<circle cx="122.9" cy="119.4" r="2" fill="#1f77b4"><title>samples at 95: 2.08</title></circle>
+<circle cx="123.6" cy="119.4" r="2" fill="#1f77b4"><title>samples at 96: 2.08</title></circle>
+<circle cx="124.3" cy="119.8" r="2" fill="#1f77b4"><title>samples at 97: 2.07</title></circle>
+<circle cx="125.0" cy="122.6" r="2" fill="#1f77b4"><title>samples at 98: 1.98</title></circle>
+<circle cx="125.7" cy="122.6" r="2" fill="#1f77b4"><title>samples at 99: 1.98</title></circle>
+<circle cx="126.4" cy="122.6" r="2" fill="#1f77b4"><title>samples at 100: 1.98</title></circle>
+<circle cx="127.1" cy="122.6" r="2" fill="#1f77b4"><title>samples at 101: 1.98</title></circle>
+<circle cx="127.8" cy="122.6" r="2" fill="#1f77b4"><title>samples at 102: 1.98</title></circle>
+<circle cx="128.5" cy="122.6" r="2" fill="#1f77b4"><title>samples at 103: 1.98</title></circle>
+<circle cx="129.2" cy="122.6" r="2" fill="#1f77b4"><title>samples at 104: 1.98</title></circle>
+<circle cx="129.9" cy="125.2" r="2" fill="#1f77b4"><title>samples at 105: 1.9</title></circle>
+<circle cx="130.6" cy="125.2" r="2" fill="#1f77b4"><title>samples at 106: 1.9</title></circle>
+<circle cx="131.3" cy="125.2" r="2" fill="#1f77b4"><title>samples at 107: 1.9</title></circle>
+<circle cx="132.0" cy="124.9" r="2" fill="#1f77b4"><title>samples at 108: 1.91</title></circle>
+<circle cx="132.7" cy="124.9" r="2" fill="#1f77b4"><title>samples at 109: 1.91</title></circle>
+<circle cx="133.4" cy="124.9" r="2" fill="#1f77b4"><title>samples at 110: 1.91</title></circle>
+<circle cx="134.1" cy="122.0" r="2" fill="#1f77b4"><title>samples at 111: 2</title></circle>
+<circle cx="134.8" cy="122.0" r="2" fill="#1f77b4"><title>samples at 112: 2</title></circle>
+<circle cx="135.5" cy="122.0" r="2" fill="#1f77b4"><title>samples at 113: 2</title></circle>
+<circle cx="136.2" cy="127.1" r="2" fill="#1f77b4"><title>samples at 114: 1.84</title></circle>
+<circle cx="136.9" cy="127.1" r="2" fill="#1f77b4"><title>samples at 115: 1.84</title></circle>
+<circle cx="137.6" cy="127.1" r="2" fill="#1f77b4"><title>samples at 116: 1.84</title></circle>
+<circle cx="138.4" cy="127.1" r="2" fill="#1f77b4"><title>samples at 117: 1.84</title></circle>
+<circle cx="139.1" cy="127.1" r="2" fill="#1f77b4"><title>samples at 118: 1.84</title></circle>
+<circle cx="139.8" cy="127.1" r="2" fill="#1f77b4"><title>samples at 119: 1.84</title></circle>
+<circle cx="140.5" cy="127.1" r="2" fill="#1f77b4"><title>samples at 120: 1.84</title></circle>
+<circle cx="141.2" cy="103.8" r="2" fill="#1f77b4"><title>samples at 121: 2.57</title></circle>
+<circle cx="141.9" cy="103.8" r="2" fill="#1f77b4"><title>samples at 122: 2.57</title></circle>
+<circle cx="142.6" cy="105.0" r="2" fill="#1f77b4"><title>samples at 123: 2.53</title></circle>
+<circle cx="143.3" cy="105.0" r="2" fill="#1f77b4"><title>samples at 124: 2.53</title></circle>
+<circle cx="144.0" cy="105.0" r="2" fill="#1f77b4"><title>samples at 125: 2.53</title></circle>
+<circle cx="144.7" cy="109.2" r="2" fill="#1f77b4"><title>samples at 126: 2.4</title></circle>
+<circle cx="145.4" cy="109.2" r="2" fill="#1f77b4"><title>samples at 127: 2.4</title></circle>
+<circle cx="146.1" cy="109.2" r="2" fill="#1f77b4"><title>samples at 128: 2.4</title></circle>
+<circle cx="146.8" cy="109.2" r="2" fill="#1f77b4"><title>samples at 129: 2.4</title></circle>
+<circle cx="147.5" cy="115.3" r="2" fill="#1f77b4"><title>samples at 130: 2.21</title></circle>
+<circle cx="148.2" cy="115.3" r="2" fill="#1f77b4"><title>samples at 131: 2.21</title></circle>
+<circle cx="148.9" cy="115.9" r="2" fill="#1f77b4"><title>samples at 132: 2.19</title></circle>
+<circle cx="149.6" cy="118.8" r="2" fill="#1f77b4"><title>samples at 133: 2.1</title></circle>
+<circle cx="150.3" cy="119.1" r="2" fill="#1f77b4"><title>samples at 134: 2.09</title></circle>
+<circle cx="151.0" cy="116.9" r="2" fill="#1f77b4"><title>samples at 135: 2.16</title></circle>
+<circle cx="151.7" cy="116.9" r="2" fill="#1f77b4"><title>samples at 136: 2.16</title></circle>
+<circle cx="152.4" cy="125.2" r="2" fill="#1f77b4"><title>samples at 137: 1.9</title></circle>
+<circle cx="153.1" cy="127.4" r="2" fill="#1f77b4"><title>samples at 138: 1.83</title></circle>
+<circle cx="153.8" cy="127.4" r="2" fill="#1f77b4"><title>samples at 139: 1.83</title></circle>
+<circle cx="154.5" cy="129.4" r="2" fill="#1f77b4"><title>samples at 140: 1.77</title></circle>
+<circle cx="155.2" cy="129.4" r="2" fill="#1f77b4"><title>samples at 141: 1.77</title></circle>
+<circle cx="155.9" cy="129.4" r="2" fill="#1f77b4"><title>samples at 142: 1.77</title></circle>
+<circle cx="156.7" cy="131.6" r="2" fill="#1f77b4"><title>samples at 143: 1.7</title></circle>
+<circle cx="157.4" cy="131.6" r="2" fill="#1f77b4"><title>samples at 144: 1.7</title></circle>
+<circle cx="158.1" cy="131.6" r="2" fill="#1f77b4"><title>samples at 145: 1.7</title></circle>
+<circle cx="158.8" cy="125.5" r="2" fill="#1f77b4"><title>samples at 146: 1.89</title></circle>
+<circle cx="159.5" cy="130.3" r="2" fill="#1f77b4"><title>samples at 147: 1.74</title></circle>
+<circle cx="160.2" cy="129.7" r="2" fill="#1f77b4"><title>samples at 148: 1.76</title></circle>
+<circle cx="160.9" cy="129.0" r="2" fill="#1f77b4"><title>samples at 149: 1.78</title></circle>
+<circle cx="161.6" cy="129.0" r="2" fill="#1f77b4"><title>samples at 150: 1.78</title></circle>
+<circle cx="162.3" cy="131.3" r="2" fill="#1f77b4"><title>samples at 151: 1.71</title></circle>
+<circle cx="163.0" cy="110.8" r="2" fill="#1f77b4"><title>samples at 152: 2.35</title></circle>
+<circle cx="163.7" cy="110.8" r="2" fill="#1f77b4"><title>samples at 153: 2.35</title></circle>
+<circle cx="164.4" cy="111.4" r="2" fill="#1f77b4"><title>samples at 154: 2.33</title></circle>
+<circle cx="165.1" cy="111.4" r="2" fill="#1f77b4"><title>samples at 155: 2.33</title></circle>
+<circle cx="165.8" cy="111.4" r="2" fill="#1f77b4"><title>samples at 156: 2.33</title></circle>
+<circle cx="166.5" cy="111.4" r="2" fill="#1f77b4"><title>samples at 157: 2.33</title></circle>
+<circle cx="167.2" cy="115.0" r="2" fill="#1f77b4"><title>samples at 158: 2.22</title></circle>
+<circle cx="167.9" cy="115.0" r="2" fill="#1f77b4"><title>samples at 159: 2.22</title></circle>
+<circle cx="168.6" cy="115.6" r="2" fill="#1f77b4"><title>samples at 160: 2.2</title></circle>
+<circle cx="169.3" cy="115.6" r="2" fill="#1f77b4"><title>samples at 161: 2.2</title></circle>
+<circle cx="170.0" cy="115.6" r="2" fill="#1f77b4"><title>samples at 162: 2.2</title></circle>
+<circle cx="170.7" cy="115.6" r="2" fill="#1f77b4"><title>samples at 163: 2.2</title></circle>
+<circle cx="171.4" cy="118.8" r="2" fill="#1f77b4"><title>samples at 164: 2.1</title></circle>
+<circle cx="172.1" cy="118.8" r="2" fill="#1f77b4"><title>samples at 165: 2.1</title></circle>
+<circle cx="172.8" cy="118.8" r="2" fill="#1f77b4"><title>samples at 166: 2.1</title></circle>
+<circle cx="173.5" cy="118.8" r="2" fill="#1f77b4"><title>samples at 167: 2.1</title></circle>
+<circle cx="174.2" cy="118.8" r="2" fill="#1f77b4"><title>samples at 168: 2.1</title></circle>
+<circle cx="175.0" cy="121.4" r="2" fill="#1f77b4"><title>samples at 169: 2.02</title></circle>
+<circle cx="175.7" cy="121.4" r="2" fill="#1f77b4"><title>samples at 170: 2.02</title></circle>
+<circle cx="176.4" cy="121.4" r="2" fill="#1f77b4"><title>samples at 171: 2.02</title></circle>
+<circle cx="177.1" cy="121.4" r="2" fill="#1f77b4"><title>samples at 172: 2.02</title></circle>
+<circle cx="177.8" cy="124.2" r="2" fill="#1f77b4"><title>samples at 173: 1.93</title></circle>
+<circle cx="178.5" cy="124.2" r="2" fill="#1f77b4"><title>samples at 174: 1.93</title></circle>
+<circle cx="179.2" cy="124.2" r="2" fill="#1f77b4"><title>samples at 175: 1.93</title></circle>
+<circle cx="179.9" cy="129.0" r="2" fill="#1f77b4"><title>samples at 176: 1.78</title></circle>
+<circle cx="180.6" cy="129.0" r="2" fill="#1f77b4"><title>samples at 177: 1.78</title></circle>
+<circle cx="181.3" cy="133.5" r="2" fill="#1f77b4"><title>samples at 178: 1.64</title></circle>
+<circle cx="182.0" cy="133.5" r="2" fill="#1f77b4"><title>samples at 179: 1.64</title></circle>
+<circle cx="182.7" cy="133.5" r="2" fill="#1f77b4"><title>samples at 180: 1.64</title></circle>
+<circle cx="183.4" cy="133.5" r="2" fill="#1f77b4"><title>samples at 181: 1.64</title></circle>
+<circle cx="184.1" cy="133.5" r="2" fill="#1f77b4"><title>samples at 182: 1.64</title></circle>
+<circle cx="184.8" cy="133.5" r="2" fill="#1f77b4"><title>samples at 183: 1.64</title></circle>
+<circle cx="185.5" cy="135.1" r="2" fill="#1f77b4"><title>samples at 184: 1.59</title></circle>
+<circle cx="186.2" cy="134.2" r="2" fill="#1f77b4"><title>samples at 185: 1.62</title></circle>
+<circle cx="186.9" cy="133.2" r="2" fill="#1f77b4"><title>samples at 186: 1.65</title></circle>
+<circle cx="187.6" cy="134.8" r="2" fill="#1f77b4"><title>samples at 187: 1.6</title></circle>
+<circle cx="188.3" cy="136.4" r="2" fill="#1f77b4"><title>samples at 188: 1.55</title></circle>
+<circle cx="189.0" cy="138.0" r="2" fill="#1f77b4"><title>samples at 189: 1.5</title></circle>
+<circle cx="189.7" cy="134.2" r="2" fill="#1f77b4"><title>samples at 190: 1.62</title></circle>
+<circle cx="190.4" cy="138.3" r="2" fill="#1f77b4"><title>samples at 191: 1.49</title></circle>
+<circle cx="191.1" cy="138.3" r="2" fill="#1f77b4"><title>samples at 192: 1.49</title></circle>
+<circle cx="191.8" cy="138.3" r="2" fill="#1f77b4"><title>samples at 193: 1.49</title></circle>
+<circle cx="192.5" cy="142.2" r="2" fill="#1f77b4"><title>samples at 194: 1.37</title></circle>
+<circle cx="193.3" cy="142.2" r="2" fill="#1f77b4"><title>samples at 195: 1.37</title></circle>
+<circle cx="194.0" cy="142.2" r="2" fill="#1f77b4"><title>samples at 196: 1.37</title></circle>
+<circle cx="194.7" cy="145.7" r="2" fill="#1f77b4"><title>samples at 197: 1.26</title></circle>
+<circle cx="195.4" cy="145.7" r="2" fill="#1f77b4"><title>samples at 198: 1.26</title></circle>
+<circle cx="196.1" cy="148.9" r="2" fill="#1f77b4"><title>samples at 199: 1.16</title></circle>
+<circle cx="196.8" cy="151.8" r="2" fill="#1f77b4"><title>samples at 200: 1.07</title></circle>
+<circle cx="197.5" cy="154.6" r="2" fill="#1f77b4"><title>samples at 201: 0.98</title></circle>
+<circle cx="198.2" cy="154.6" r="2" fill="#1f77b4"><title>samples at 202: 0.98</title></circle>
+<circle cx="198.9" cy="154.3" r="2" fill="#1f77b4"><title>samples at 203: 0.99</title></circle>
+<circle cx="199.6" cy="146.6" r="2" fill="#1f77b4"><title>samples at 204: 1.23</title></circle>
+<circle cx="200.3" cy="144.7" r="2" fill="#1f77b4"><title>samples at 205: 1.29</title></circle>
+<circle cx="201.0" cy="144.7" r="2" fill="#1f77b4"><title>samples at 206: 1.29</title></circle>
+<circle cx="201.7" cy="144.7" r="2" fill="#1f77b4"><title>samples at 207: 1.29</title></circle>
+<circle cx="202.4" cy="145.4" r="2" fill="#1f77b4"><title>samples at 208: 1.27</title></circle>
+<circle cx="203.1" cy="145.4" r="2" fill="#1f77b4"><title>samples at 209: 1.27</title></circle>
+<circle cx="203.8" cy="145.4" r="2" fill="#1f77b4"><title>samples at 210: 1.27</title></circle>
+<circle cx="204.5" cy="146.0" r="2" fill="#1f77b4"><title>samples at 211: 1.25</title></circle>
+<circle cx="205.2" cy="146.0" r="2" fill="#1f77b4"><title>samples at 212: 1.25</title></circle>
+<circle cx="205.9" cy="146.0" r="2" fill="#1f77b4"><title>samples at 213: 1.25</title></circle>
+<circle cx="206.6" cy="149.5" r="2" fill="#1f77b4"><title>samples at 214: 1.14</title></circle>
+<circle cx="207.3" cy="149.5" r="2" fill="#1f77b4"><title>samples at 215: 1.14</title></circle>
+<circle cx="208.0" cy="149.5" r="2" fill="#1f77b4"><title>samples at 216: 1.14</title></circle>
+<circle cx="208.7" cy="152.4" r="2" fill="#1f77b4"><title>samples at 217: 1.05</title></circle>
+<circle cx="209.4" cy="152.4" r="2" fill="#1f77b4"><title>samples at 218: 1.05</title></circle>
+<circle cx="210.1" cy="152.4" r="2" fill="#1f77b4"><title>samples at 219: 1.05</title></circle>
+<circle cx="210.8" cy="152.4" r="2" fill="#1f77b4"><title>samples at 220: 1.05</title></circle>
+<circle cx="211.6" cy="152.4" r="2" fill="#1f77b4"><title>samples at 221: 1.05</title></circle>
+<circle cx="212.3" cy="152.4" r="2" fill="#1f77b4"><title>samples at 222: 1.05</title></circle>
+<circle cx="213.0" cy="155.0" r="2" fill="#1f77b4"><title>samples at 223: 0.97</title></circle>
+<circle cx="213.7" cy="155.0" r="2" fill="#1f77b4"><title>samples at 224: 0.97</title></circle>
+<circle cx="214.4" cy="155.0" r="2" fill="#1f77b4"><title>samples at 225: 0.97</title></circle>
+<circle cx="215.1" cy="155.0" r="2" fill="#1f77b4"><title>samples at 226: 0.97</title></circle>
+<circle cx="215.8" cy="155.0" r="2" fill="#1f77b4"><title>samples at 227: 0.97</title></circle>
+<circle cx="216.5" cy="155.0" r="2" fill="#1f77b4"><title>samples at 228: 0.97</title></circle>
+<circle cx="217.2" cy="149.8" r="2" fill="#1f77b4"><title>samples at 229: 1.13</title></circle>
+<circle cx="217.9" cy="149.8" r="2" fill="#1f77b4"><title>samples at 230: 1.13</title></circle>
+<circle cx="218.6" cy="149.8" r="2" fill="#1f77b4"><title>samples at 231: 1.13</title></circle>
+<circle cx="219.3" cy="149.8" r="2" fill="#1f77b4"><title>samples at 232: 1.13</title></circle>
+<circle cx="220.0" cy="149.8" r="2" fill="#1f77b4"><title>samples at 233: 1.13</title></circle>
+<circle cx="220.7" cy="152.7" r="2" fill="#1f77b4"><title>samples at 234: 1.04</title></circle>
+<circle cx="221.4" cy="152.7" r="2" fill="#1f77b4"><title>samples at 235: 1.04</title></circle>
+<circle cx="222.1" cy="152.7" r="2" fill="#1f77b4"><title>samples at 236: 1.04</title></circle>
+<circle cx="222.8" cy="152.7" r="2" fill="#1f77b4"><title>samples at 237: 1.04</title></circle>
+<circle cx="223.5" cy="152.7" r="2" fill="#1f77b4"><title>samples at 238: 1.04</title></circle>
+<circle cx="224.2" cy="155.3" r="2" fill="#1f77b4"><title>samples at 239: 0.96</title></circle>
+<circle cx="224.9" cy="155.3" r="2" fill="#1f77b4"><title>samples at 240: 0.96</title></circle>
+<circle cx="225.6" cy="149.8" r="2" fill="#1f77b4"><title>samples at 241: 1.13</title></circle>
+<circle cx="226.3" cy="139.9" r="2" fill="#1f77b4"><title>samples at 242: 1.44</title></circle>
+<circle cx="227.0" cy="143.8" r="2" fill="#1f77b4"><title>samples at 243: 1.32</title></circle>
+<circle cx="227.7" cy="147.0" r="2" fill="#1f77b4"><title>samples at 244: 1.22</title></circle>
+<circle cx="228.4" cy="147.0" r="2" fill="#1f77b4"><title>samples at 245: 1.22</title></circle>
+<circle cx="229.2" cy="147.0" r="2" fill="#1f77b4"><title>samples at 246: 1.22</title></circle>
+<circle cx="229.9" cy="147.0" r="2" fill="#1f77b4"><title>samples at 247: 1.22</title></circle>
+<circle cx="230.6" cy="147.0" r="2" fill="#1f77b4"><title>samples at 248: 1.22</title></circle>
+<circle cx="231.3" cy="147.6" r="2" fill="#1f77b4"><title>samples at 249: 1.2</title></circle>
+<circle cx="232.0" cy="147.6" r="2" fill="#1f77b4"><title>samples at 250: 1.2</title></circle>
+<circle cx="232.7" cy="145.7" r="2" fill="#1f77b4"><title>samples at 251: 1.26</title></circle>
+<circle cx="233.4" cy="147.0" r="2" fill="#1f77b4"><title>samples at 252: 1.22</title></circle>
+<circle cx="234.1" cy="147.0" r="2" fill="#1f77b4"><title>samples at 253: 1.22</title></circle>
+<circle cx="234.8" cy="134.8" r="2" fill="#1f77b4"><title>samples at 254: 1.6</title></circle>
+<circle cx="235.5" cy="133.5" r="2" fill="#1f77b4"><title>samples at 255: 1.64</title></circle>
+<circle cx="236.2" cy="135.4" r="2" fill="#1f77b4"><title>samples at 256: 1.58</title></circle>
+<circle cx="236.9" cy="134.2" r="2" fill="#1f77b4"><title>samples at 257: 1.62</title></circle>
+<circle cx="237.6" cy="135.8" r="2" fill="#1f77b4"><title>samples at 258: 1.57</title></circle>
+<circle cx="238.3" cy="135.8" r="2" fill="#1f77b4"><title>samples at 259: 1.57</title></circle>
+<circle cx="239.0" cy="135.8" r="2" fill="#1f77b4"><title>samples at 260: 1.57</title></circle>
+<circle cx="239.7" cy="135.8" r="2" fill="#1f77b4"><title>samples at 261: 1.57</title></circle>
+<circle cx="240.4" cy="132.2" r="2" fill="#1f77b4"><title>samples at 262: 1.68</title></circle>
+<circle cx="241.1" cy="132.2" r="2" fill="#1f77b4"><title>samples at 263: 1.68</title></circle>
+<circle cx="241.8" cy="132.2" r="2" fill="#1f77b4"><title>samples at 264: 1.68</title></circle>
+<circle cx="242.5" cy="133.8" r="2" fill="#1f77b4"><title>samples at 265: 1.63</title></circle>
+<circle cx="243.2" cy="122.6" r="2" fill="#1f77b4"><title>samples at 266: 1.98</title></circle>
+<circle cx="243.9" cy="122.6" r="2" fill="#1f77b4"><title>samples at 267: 1.98</title></circle>
+<circle cx="244.6" cy="122.6" r="2" fill="#1f77b4"><title>samples at 268: 1.98</title></circle>
+<circle cx="245.3" cy="122.6" r="2" fill="#1f77b4"><title>samples at 269: 1.98</title></circle>
+<circle cx="246.0" cy="122.6" r="2" fill="#1f77b4"><title>samples at 270: 1.98</title></circle>
+<circle cx="246.7" cy="122.6" r="2" fill="#1f77b4"><title>samples at 271: 1.98</title></circle>
+<circle cx="247.5" cy="122.6" r="2" fill="#1f77b4"><title>samples at 272: 1.98</title></circle>
+<circle cx="248.2" cy="122.6" r="2" fill="#1f77b4"><title>samples at 273: 1.98</title></circle>
+<circle cx="248.9" cy="122.6" r="2" fill="#1f77b4"><title>samples at 274: 1.98</title></circle>
+<circle cx="249.6" cy="127.8" r="2" fill="#1f77b4"><title>samples at 275: 1.82</title></circle>
+<circle cx="250.3" cy="127.8" r="2" fill="#1f77b4"><title>samples at 276: 1.82</title></circle>
+<circle cx="251.0" cy="127.8" r="2" fill="#1f77b4"><title>samples at 277: 1.82</title></circle>
+<circle cx="251.7" cy="119.4" r="2" fill="#1f77b4"><title>samples at 278: 2.08</title></circle>
+<circle cx="252.4" cy="119.4" r="2" fill="#1f77b4"><title>samples at 279: 2.08</title></circle>
+<circle cx="253.1" cy="119.4" r="2" fill="#1f77b4"><title>samples at 280: 2.08</title></circle>
+<circle cx="253.8" cy="119.8" r="2" fill="#1f77b4"><title>samples at 281: 2.07</title></circle>
+<circle cx="254.5" cy="119.8" r="2" fill="#1f77b4"><title>samples at 282: 2.07</title></circle>
+<circle cx="255.2" cy="119.8" r="2" fill="#1f77b4"><title>samples at 283: 2.07</title></circle>
+<circle cx="255.9" cy="119.8" r="2" fill="#1f77b4"><title>samples at 284: 2.07</title></circle>
+<circle cx="256.6" cy="119.8" r="2" fill="#1f77b4"><title>samples at 285: 2.07</title></circle>
+<circle cx="257.3" cy="119.8" r="2" fill="#1f77b4"><title>samples at 286: 2.07</title></circle>
+<circle cx="258.0" cy="119.8" r="2" fill="#1f77b4"><title>samples at 287: 2.07</title></circle>
+<circle cx="258.7" cy="119.8" r="2" fill="#1f77b4"><title>samples at 288: 2.07</title></circle>
+<circle cx="259.4" cy="119.8" r="2" fill="#1f77b4"><title>samples at 289: 2.07</title></circle>
+<circle cx="260.1" cy="119.8" r="2" fill="#1f77b4"><title>samples at 290: 2.07</title></circle>
+<circle cx="260.8" cy="122.6" r="2" fill="#1f77b4"><title>samples at 291: 1.98</title></circle>
+<circle cx="261.5" cy="122.6" r="2" fill="#1f77b4"><title>samples at 292: 1.98</title></circle>
+<circle cx="262.2" cy="122.6" r="2" fill="#1f77b4"><title>samples at 293: 1.98</title></circle>
+<circle cx="262.9" cy="127.8" r="2" fill="#1f77b4"><title>samples at 294: 1.82</title></circle>
+<circle cx="263.6" cy="127.8" r="2" fill="#1f77b4"><title>samples at 295: 1.82</title></circle>
+<circle cx="264.3" cy="127.1" r="2" fill="#1f77b4"><title>samples at 296: 1.84</title></circle>
+<circle cx="265.0" cy="127.1" r="2" fill="#1f77b4"><title>samples at 297: 1.84</title></circle>
+<circle cx="265.8" cy="127.1" r="2" fill="#1f77b4"><title>samples at 298: 1.84</title></circle>
+<circle cx="266.5" cy="127.1" r="2" fill="#1f77b4"><title>samples at 299: 1.84</title></circle>
+<circle cx="267.2" cy="126.8" r="2" fill="#1f77b4"><title>samples at 300: 1.85</title></circle>
+<circle cx="267.9" cy="126.8" r="2" fill="#1f77b4"><title>samples at 301: 1.85</title></circle>
+<circle cx="268.6" cy="126.5" r="2" fill="#1f77b4"><title>samples at 302: 1.86</title></circle>
+<circle cx="269.3" cy="126.2" r="2" fill="#1f77b4"><title>samples at 303: 1.87</title></circle>
+<circle cx="270.0" cy="131.0" r="2" fill="#1f77b4"><title>samples at 304: 1.72</title></circle>
+<circle cx="270.7" cy="130.3" r="2" fill="#1f77b4"><title>samples at 305: 1.74</title></circle>
+<circle cx="271.4" cy="130.3" r="2" fill="#1f77b4"><title>samples at 306: 1.74</title></circle>
+<circle cx="272.1" cy="131.6" r="2" fill="#1f77b4"><title>samples at 307: 1.7</title></circle>
+<circle cx="272.8" cy="131.0" r="2" fill="#1f77b4"><title>samples at 308: 1.72</title></circle>
+<circle cx="273.5" cy="131.0" r="2" fill="#1f77b4"><title>samples at 309: 1.72</title></circle>
+<circle cx="274.2" cy="125.2" r="2" fill="#1f77b4"><title>samples at 310: 1.9</title></circle>
+<circle cx="274.9" cy="125.2" r="2" fill="#1f77b4"><title>samples at 311: 1.9</title></circle>
+<circle cx="275.6" cy="125.2" r="2" fill="#1f77b4"><title>samples at 312: 1.9</title></circle>
+<circle cx="276.3" cy="130.0" r="2" fill="#1f77b4"><title>samples at 313: 1.75</title></circle>
+<circle cx="277.0" cy="130.0" r="2" fill="#1f77b4"><title>samples at 314: 1.75</title></circle>
+<circle cx="277.7" cy="130.0" r="2" fill="#1f77b4"><title>samples at 315: 1.75</title></circle>
+<circle cx="278.4" cy="131.9" r="2" fill="#1f77b4"><title>samples at 316: 1.69</title></circle>
+<circle cx="279.1" cy="131.0" r="2" fill="#1f77b4"><title>samples at 317: 1.72</title></circle>
+<circle cx="279.8" cy="127.8" r="2" fill="#1f77b4"><title>samples at 318: 1.82</title></circle>
+<circle cx="280.5" cy="124.9" r="2" fill="#1f77b4"><title>samples at 319: 1.91</title></circle>
+<circle cx="281.2" cy="122.0" r="2" fill="#1f77b4"><title>samples at 320: 2</title></circle>
+<circle cx="281.9" cy="119.4" r="2" fill="#1f77b4"><title>samples at 321: 2.08</title></circle>
+<circle cx="282.6" cy="122.3" r="2" fill="#1f77b4"><title>samples at 322: 1.99</title></circle>
+<circle cx="283.3" cy="122.3" r="2" fill="#1f77b4"><title>samples at 323: 1.99</title></circle>
+<circle cx="284.1" cy="122.3" r="2" fill="#1f77b4"><title>samples at 324: 1.99</title></circle>
+<circle cx="284.8" cy="122.3" r="2" fill="#1f77b4"><title>samples at 325: 1.99</title></circle>
+<circle cx="285.5" cy="122.3" r="2" fill="#1f77b4"><title>samples at 326: 1.99</title></circle>
+<circle cx="286.2" cy="124.9" r="2" fill="#1f77b4"><title>samples at 327: 1.91</title></circle>
+<circle cx="286.9" cy="124.9" r="2" fill="#1f77b4"><title>samples at 328: 1.91</title></circle>
+<circle cx="287.6" cy="124.9" r="2" fill="#1f77b4"><title>samples at 329: 1.91</title></circle>
+<circle cx="288.3" cy="127.1" r="2" fill="#1f77b4"><title>samples at 330: 1.84</title></circle>
+<circle cx="289.0" cy="127.1" r="2" fill="#1f77b4"><title>samples at 331: 1.84</title></circle>
+<circle cx="289.7" cy="127.1" r="2" fill="#1f77b4"><title>samples at 332: 1.84</title></circle>
+<circle cx="290.4" cy="126.8" r="2" fill="#1f77b4"><title>samples at 333: 1.85</title></circle>
+<circle cx="291.1" cy="126.8" r="2" fill="#1f77b4"><title>samples at 334: 1.85</title></circle>
+<circle cx="291.8" cy="126.8" r="2" fill="#1f77b4"><title>samples at 335: 1.85</title></circle>
+<circle cx="292.5" cy="126.8" r="2" fill="#1f77b4"><title>samples at 336: 1.85</title></circle>
+<circle cx="293.2" cy="128.7" r="2" fill="#1f77b4"><title>samples at 337: 1.79</title></circle>
+<circle cx="293.9" cy="128.7" r="2" fill="#1f77b4"><title>samples at 338: 1.79</title></circle>
+<circle cx="294.6" cy="128.7" r="2" fill="#1f77b4"><title>samples at 339: 1.79</title></circle>
+<circle cx="295.3" cy="128.7" r="2" fill="#1f77b4"><title>samples at 340: 1.79</title></circle>
+<circle cx="296.0" cy="128.7" r="2" fill="#1f77b4"><title>samples at 341: 1.79</title></circle>
+<circle cx="296.7" cy="128.7" r="2" fill="#1f77b4"><title>samples at 342: 1.79</title></circle>
+<circle cx="297.4" cy="128.4" r="2" fill="#1f77b4"><title>samples at 343: 1.8</title></circle>
+<circle cx="298.1" cy="128.4" r="2" fill="#1f77b4"><title>samples at 344: 1.8</title></circle>
+<circle cx="298.8" cy="130.3" r="2" fill="#1f77b4"><title>samples at 345: 1.74</title></circle>
+<circle cx="299.5" cy="130.3" r="2" fill="#1f77b4"><title>samples at 346: 1.74</title></circle>
+<circle cx="300.2" cy="130.3" r="2" fill="#1f77b4"><title>samples at 347: 1.74</title></circle>
+<circle cx="300.9" cy="124.6" r="2" fill="#1f77b4"><title>samples at 348: 1.92</title></circle>
+<circle cx="301.6" cy="124.6" r="2" fill="#1f77b4"><title>samples at 349: 1.92</title></circle>
+<circle cx="302.4" cy="124.6" r="2" fill="#1f77b4"><title>samples at 350: 1.92</title></circle>
+<circle cx="303.1" cy="124.6" r="2" fill="#1f77b4"><title>samples at 351: 1.92</title></circle>
+<circle cx="303.8" cy="126.8" r="2" fill="#1f77b4"><title>samples at 352: 1.85</title></circle>
+<circle cx="304.5" cy="126.8" r="2" fill="#1f77b4"><title>samples at 353: 1.85</title></circle>
+<circle cx="305.2" cy="126.8" r="2" fill="#1f77b4"><title>samples at 354: 1.85</title></circle>
+<circle cx="305.9" cy="129.0" r="2" fill="#1f77b4"><title>samples at 355: 1.78</title></circle>
+<circle cx="306.6" cy="106.3" r="2" fill="#1f77b4"><title>samples at 356: 2.49</title></circle>
+<circle cx="307.3" cy="106.3" r="2" fill="#1f77b4"><title>samples at 357: 2.49</title></circle>
+<circle cx="308.0" cy="112.7" r="2" fill="#1f77b4"><title>samples at 358: 2.29</title></circle>
+<circle cx="308.7" cy="110.8" r="2" fill="#1f77b4"><title>samples at 359: 2.35</title></circle>
+<circle cx="309.4" cy="114.3" r="2" fill="#1f77b4"><title>samples at 360: 2.24</title></circle>
+<circle cx="310.1" cy="102.2" r="2" fill="#1f77b4"><title>samples at 361: 2.62</title></circle>
+<circle cx="310.8" cy="106.3" r="2" fill="#1f77b4"><title>samples at 362: 2.49</title></circle>
+<circle cx="311.5" cy="106.3" r="2" fill="#1f77b4"><title>samples at 363: 2.49</title></circle>
+<circle cx="312.2" cy="106.3" r="2" fill="#1f77b4"><title>samples at 364: 2.49</title></circle>
+<circle cx="312.9" cy="106.3" r="2" fill="#1f77b4"><title>samples at 365: 2.49</title></circle>
+<circle cx="313.6" cy="112.7" r="2" fill="#1f77b4"><title>samples at 366: 2.29</title></circle>
+<circle cx="314.3" cy="112.7" r="2" fill="#1f77b4"><title>samples at 367: 2.29</title></circle>
+<circle cx="315.0" cy="112.7" r="2" fill="#1f77b4"><title>samples at 368: 2.29</title></circle>
+<circle cx="315.7" cy="116.6" r="2" fill="#1f77b4"><title>samples at 369: 2.17</title></circle>
+<circle cx="316.4" cy="111.8" r="2" fill="#1f77b4"><title>samples at 370: 2.32</title></circle>
+<circle cx="317.1" cy="115.3" r="2" fill="#1f77b4"><title>samples at 371: 2.21</title></circle>
+<circle cx="317.8" cy="115.3" r="2" fill="#1f77b4"><title>samples at 372: 2.21</title></circle>
+<circle cx="318.5" cy="118.5" r="2" fill="#1f77b4"><title>samples at 373: 2.11</title></circle>
+<circle cx="319.2" cy="107.6" r="2" fill="#1f77b4"><title>samples at 374: 2.45</title></circle>
+<circle cx="319.9" cy="107.6" r="2" fill="#1f77b4"><title>samples at 375: 2.45</title></circle>
+<circle cx="320.7" cy="108.6" r="2" fill="#1f77b4"><title>samples at 376: 2.42</title></circle>
+<circle cx="321.4" cy="108.6" r="2" fill="#1f77b4"><title>samples at 377: 2.42</title></circle>
+<circle cx="322.1" cy="108.6" r="2" fill="#1f77b4"><title>samples at 378: 2.42</title></circle>
+<circle cx="322.8" cy="109.8" r="2" fill="#1f77b4"><title>samples at 379: 2.38</title></circle>
+<circle cx="323.5" cy="109.8" r="2" fill="#1f77b4"><title>samples at 380: 2.38</title></circle>
+<circle cx="324.2" cy="109.8" r="2" fill="#1f77b4"><title>samples at 381: 2.38</title></circle>
+<circle cx="324.9" cy="98.0" r="2" fill="#1f77b4"><title>samples at 382: 2.75</title></circle>
+<circle cx="325.6" cy="98.0" r="2" fill="#1f77b4"><title>samples at 383: 2.75</title></circle>
+<circle cx="326.3" cy="98.0" r="2" fill="#1f77b4"><title>samples at 384: 2.75</title></circle>
+<circle cx="327.0" cy="105.0" r="2" fill="#1f77b4"><title>samples at 385: 2.53</title></circle>
+<circle cx="327.7" cy="105.0" r="2" fill="#1f77b4"><title>samples at 386: 2.53</title></circle>
+<circle cx="328.4" cy="105.0" r="2" fill="#1f77b4"><title>samples at 387: 2.53</title></circle>
+<circle cx="329.1" cy="105.0" r="2" fill="#1f77b4"><title>samples at 388: 2.53</title></circle>
+<circle cx="329.8" cy="111.4" r="2" fill="#1f77b4"><title>samples at 389: 2.33</title></circle>
+<circle cx="330.5" cy="111.4" r="2" fill="#1f77b4"><title>samples at 390: 2.33</title></circle>
+<circle cx="331.2" cy="111.4" r="2" fill="#1f77b4"><title>samples at 391: 2.33</title></circle>
+<circle cx="331.9" cy="111.4" r="2" fill="#1f77b4"><title>samples at 392: 2.33</title></circle>
+<circle cx="332.6" cy="111.4" r="2" fill="#1f77b4"><title>samples at 393: 2.33</title></circle>
+<circle cx="333.3" cy="111.4" r="2" fill="#1f77b4"><title>samples at 394: 2.33</title></circle>
+<circle cx="334.0" cy="115.0" r="2" fill="#1f77b4"><title>samples at 395: 2.22</title></circle>
+<circle cx="334.7" cy="115.0" r="2" fill="#1f77b4"><title>samples at 396: 2.22</title></circle>
+<circle cx="335.4" cy="115.0" r="2" fill="#1f77b4"><title>samples at 397: 2.22</title></circle>
+<circle cx="336.1" cy="118.2" r="2" fill="#1f77b4"><title>samples at 398: 2.12</title></circle>
+<circle cx="336.8" cy="118.2" r="2" fill="#1f77b4"><title>samples at 399: 2.12</title></circle>
+<circle cx="337.5" cy="113.4" r="2" fill="#1f77b4"><title>samples at 400: 2.27</title></circle>
+<circle cx="338.2" cy="113.4" r="2" fill="#1f77b4"><title>samples at 401: 2.27</title></circle>
+<circle cx="339.0" cy="113.4" r="2" fill="#1f77b4"><title>samples at 402: 2.27</title></circle>
+<circle cx="339.7" cy="113.4" r="2" fill="#1f77b4"><title>samples at 403: 2.27</title></circle>
+<circle cx="340.4" cy="113.4" r="2" fill="#1f77b4"><title>samples at 404: 2.27</title></circle>
+<circle cx="341.1" cy="113.4" r="2" fill="#1f77b4"><title>samples at 405: 2.27</title></circle>
+<circle cx="341.8" cy="113.4" r="2" fill="#1f77b4"><title>samples at 406: 2.27</title></circle>
+<circle cx="342.5" cy="116.6" r="2" fill="#1f77b4"><title>samples at 407: 2.17</title></circle>
+<circle cx="343.2" cy="88.7" r="2" fill="#1f77b4"><title>samples at 408: 3.04</title></circle>
+<circle cx="343.9" cy="88.7" r="2" fill="#1f77b4"><title>samples at 409: 3.04</title></circle>
+<circle cx="344.6" cy="91.3" r="2" fill="#1f77b4"><title>samples at 410: 2.96</title></circle>
+<circle cx="345.3" cy="96.4" r="2" fill="#1f77b4"><title>samples at 411: 2.8</title></circle>
+<circle cx="346.0" cy="100.9" r="2" fill="#1f77b4"><title>samples at 412: 2.66</title></circle>
+<circle cx="346.7" cy="94.8" r="2" fill="#1f77b4"><title>samples at 413: 2.85</title></circle>
+<circle cx="347.4" cy="99.6" r="2" fill="#1f77b4"><title>samples at 414: 2.7</title></circle>
+<circle cx="348.1" cy="99.6" r="2" fill="#1f77b4"><title>samples at 415: 2.7</title></circle>
+<circle cx="348.8" cy="99.6" r="2" fill="#1f77b4"><title>samples at 416: 2.7</title></circle>
+<circle cx="349.5" cy="99.6" r="2" fill="#1f77b4"><title>samples at 417: 2.7</title></circle>
+<circle cx="350.2" cy="104.1" r="2" fill="#1f77b4"><title>samples at 418: 2.56</title></circle>
+<circle cx="350.9" cy="104.1" r="2" fill="#1f77b4"><title>samples at 419: 2.56</title></circle>
+<circle cx="351.6" cy="110.5" r="2" fill="#1f77b4"><title>samples at 420: 2.36</title></circle>
+<circle cx="352.3" cy="116.6" r="2" fill="#1f77b4"><title>samples at 421: 2.17</title></circle>
+<circle cx="353.0" cy="114.6" r="2" fill="#1f77b4"><title>samples at 422: 2.23</title></circle>
+<circle cx="353.7" cy="112.7" r="2" fill="#1f77b4"><title>samples at 423: 2.29</title></circle>
+<circle cx="354.4" cy="112.7" r="2" fill="#1f77b4"><title>samples at 424: 2.29</title></circle>
+<circle cx="355.1" cy="115.9" r="2" fill="#1f77b4"><title>samples at 425: 2.19</title></circle>
+<circle cx="355.8" cy="107.0" r="2" fill="#1f77b4"><title>samples at 426: 2.47</title></circle>
+<circle cx="356.5" cy="107.0" r="2" fill="#1f77b4"><title>samples at 427: 2.47</title></circle>
+<circle cx="357.3" cy="108.2" r="2" fill="#1f77b4"><title>samples at 428: 2.43</title></circle>
+<circle cx="358.0" cy="108.2" r="2" fill="#1f77b4"><title>samples at 429: 2.43</title></circle>
+<circle cx="358.7" cy="108.2" r="2" fill="#1f77b4"><title>samples at 430: 2.43</title></circle>
+<circle cx="359.4" cy="109.2" r="2" fill="#1f77b4"><title>samples at 431: 2.4</title></circle>
+<circle cx="360.1" cy="109.2" r="2" fill="#1f77b4"><title>samples at 432: 2.4</title></circle>
+<circle cx="360.8" cy="109.2" r="2" fill="#1f77b4"><title>samples at 433: 2.4</title></circle>
+<circle cx="361.5" cy="105.0" r="2" fill="#1f77b4"><title>samples at 434: 2.53</title></circle>
+<circle cx="362.2" cy="105.0" r="2" fill="#1f77b4"><title>samples at 435: 2.53</title></circle>
+<circle cx="362.9" cy="105.0" r="2" fill="#1f77b4"><title>samples at 436: 2.53</title></circle>
+<circle cx="363.6" cy="105.0" r="2" fill="#1f77b4"><title>samples at 437: 2.53</title></circle>
+<circle cx="364.3" cy="109.2" r="2" fill="#1f77b4"><title>samples at 438: 2.4</title></circle>
+<circle cx="365.0" cy="109.2" r="2" fill="#1f77b4"><title>samples at 439: 2.4</title></circle>
+<circle cx="365.7" cy="109.2" r="2" fill="#1f77b4"><title>samples at 440: 2.4</title></circle>
+<circle cx="366.4" cy="109.2" r="2" fill="#1f77b4"><title>samples at 441: 2.4</title></circle>
+<circle cx="367.1" cy="115.3" r="2" fill="#1f77b4"><title>samples at 442: 2.21</title></circle>
+<circle cx="367.8" cy="115.3" r="2" fill="#1f77b4"><title>samples at 443: 2.21</title></circle>
+<circle cx="368.5" cy="115.3" r="2" fill="#1f77b4"><title>samples at 444: 2.21</title></circle>
+<circle cx="369.2" cy="115.3" r="2" fill="#1f77b4"><title>samples at 445: 2.21</title></circle>
+<circle cx="369.9" cy="115.3" r="2" fill="#1f77b4"><title>samples at 446: 2.21</title></circle>
+<circle cx="370.6" cy="118.5" r="2" fill="#1f77b4"><title>samples at 447: 2.11</title></circle>
+<circle cx="371.3" cy="118.5" r="2" fill="#1f77b4"><title>samples at 448: 2.11</title></circle>
+<circle cx="372.0" cy="118.5" r="2" fill="#1f77b4"><title>samples at 449: 2.11</title></circle>
+<circle cx="372.7" cy="121.4" r="2" fill="#1f77b4"><title>samples at 450: 2.02</title></circle>
+<circle cx="373.4" cy="121.4" r="2" fill="#1f77b4"><title>samples at 451: 2.02</title></circle>
+<circle cx="374.1" cy="121.4" r="2" fill="#1f77b4"><title>samples at 452: 2.02</title></circle>
+<circle cx="374.8" cy="121.4" r="2" fill="#1f77b4"><title>samples at 453: 2.02</title></circle>
+<circle cx="375.6" cy="121.4" r="2" fill="#1f77b4"><title>samples at 454: 2.02</title></circle>
+<circle cx="376.3" cy="121.4" r="2" fill="#1f77b4"><title>samples at 455: 2.02</title></circle>
+<circle cx="377.0" cy="121.4" r="2" fill="#1f77b4"><title>samples at 456: 2.02</title></circle>
+<circle cx="377.7" cy="121.4" r="2" fill="#1f77b4"><title>samples at 457: 2.02</title></circle>
+<circle cx="378.4" cy="121.4" r="2" fill="#1f77b4"><title>samples at 458: 2.02</title></circle>
+<circle cx="379.1" cy="123.9" r="2" fill="#1f77b4"><title>samples at 459: 1.94</title></circle>
+<circle cx="379.8" cy="123.9" r="2" fill="#1f77b4"><title>samples at 460: 1.94</title></circle>
+<circle cx="380.5" cy="129.0" r="2" fill="#1f77b4"><title>samples at 461: 1.78</title></circle>
+<circle cx="381.2" cy="129.0" r="2" fill="#1f77b4"><title>samples at 462: 1.78</title></circle>
+<circle cx="381.9" cy="133.5" r="2" fill="#1f77b4"><title>samples at 463: 1.64</title></circle>
+<circle cx="382.6" cy="135.1" r="2" fill="#1f77b4"><title>samples at 464: 1.59</title></circle>
+<circle cx="383.3" cy="136.7" r="2" fill="#1f77b4"><title>samples at 465: 1.54</title></circle>
+<circle cx="384.0" cy="130.3" r="2" fill="#1f77b4"><title>samples at 466: 1.74</title></circle>
+<circle cx="384.7" cy="130.3" r="2" fill="#1f77b4"><title>samples at 467: 1.74</title></circle>
+<circle cx="385.4" cy="130.3" r="2" fill="#1f77b4"><title>samples at 468: 1.74</title></circle>
+<circle cx="386.1" cy="130.3" r="2" fill="#1f77b4"><title>samples at 469: 1.74</title></circle>
+<circle cx="386.8" cy="134.8" r="2" fill="#1f77b4"><title>samples at 470: 1.6</title></circle>
+<circle cx="387.5" cy="134.8" r="2" fill="#1f77b4"><title>samples at 471: 1.6</title></circle>
+<circle cx="388.2" cy="134.8" r="2" fill="#1f77b4"><title>samples at 472: 1.6</title></circle>
+<circle cx="388.9" cy="128.7" r="2" fill="#1f77b4"><title>samples at 473: 1.79</title></circle>
+<circle cx="389.6" cy="130.6" r="2" fill="#1f77b4"><title>samples at 474: 1.73</title></circle>
+<circle cx="390.3" cy="135.1" r="2" fill="#1f77b4"><title>samples at 475: 1.59</title></circle>
+<circle cx="391.0" cy="135.1" r="2" fill="#1f77b4"><title>samples at 476: 1.59</title></circle>
+<circle cx="391.7" cy="136.7" r="2" fill="#1f77b4"><title>samples at 477: 1.54</title></circle>
+<circle cx="392.4" cy="141.8" r="2" fill="#1f77b4"><title>samples at 478: 1.38</title></circle>
+<circle cx="393.2" cy="141.8" r="2" fill="#1f77b4"><title>samples at 479: 1.38</title></circle>
+<circle cx="393.9" cy="140.2" r="2" fill="#1f77b4"><title>samples at 480: 1.43</title></circle>
+<circle cx="394.6" cy="140.2" r="2" fill="#1f77b4"><title>samples at 481: 1.43</title></circle>
+<circle cx="395.3" cy="140.2" r="2" fill="#1f77b4"><title>samples at 482: 1.43</title></circle>
+<circle cx="396.0" cy="144.1" r="2" fill="#1f77b4"><title>samples at 483: 1.31</title></circle>
+<circle cx="396.7" cy="144.1" r="2" fill="#1f77b4"><title>samples at 484: 1.31</title></circle>
+<circle cx="397.4" cy="144.1" r="2" fill="#1f77b4"><title>samples at 485: 1.31</title></circle>
+<circle cx="398.1" cy="142.2" r="2" fill="#1f77b4"><title>samples at 486: 1.37</title></circle>
+<circle cx="398.8" cy="143.1" r="2" fill="#1f77b4"><title>samples at 487: 1.34</title></circle>
+<circle cx="399.5" cy="141.5" r="2" fill="#1f77b4"><title>samples at 488: 1.39</title></circle>
+<circle cx="400.2" cy="139.9" r="2" fill="#1f77b4"><title>samples at 489: 1.44</title></circle>
+<circle cx="400.9" cy="139.9" r="2" fill="#1f77b4"><title>samples at 490: 1.44</title></circle>
+<circle cx="401.6" cy="112.7" r="2" fill="#1f77b4"><title>samples at 491: 2.29</title></circle>
+<circle cx="402.3" cy="112.7" r="2" fill="#1f77b4"><title>samples at 492: 2.29</title></circle>
+<circle cx="403.0" cy="112.7" r="2" fill="#1f77b4"><title>samples at 493: 2.29</title></circle>
+<circle cx="403.7" cy="112.7" r="2" fill="#1f77b4"><title>samples at 494: 2.29</title></circle>
+<circle cx="404.4" cy="112.7" r="2" fill="#1f77b4"><title>samples at 495: 2.29</title></circle>
+<circle cx="405.1" cy="112.7" r="2" fill="#1f77b4"><title>samples at 496: 2.29</title></circle>
+<circle cx="405.8" cy="112.7" r="2" fill="#1f77b4"><title>samples at 497: 2.29</title></circle>
+<circle cx="406.5" cy="110.8" r="2" fill="#1f77b4"><title>samples at 498: 2.35</title></circle>
+<circle cx="407.2" cy="110.8" r="2" fill="#1f77b4"><title>samples at 499: 2.35</title></circle>
+<circle cx="407.9" cy="109.2" r="2" fill="#1f77b4"><title>samples at 500: 2.4</title></circle>
+<circle cx="408.6" cy="109.2" r="2" fill="#1f77b4"><title>samples at 501: 2.4</title></circle>
+<circle cx="409.3" cy="109.2" r="2" fill="#1f77b4"><title>samples at 502: 2.4</title></circle>
+<circle cx="410.0" cy="112.7" r="2" fill="#1f77b4"><title>samples at 503: 2.29</title></circle>
+<circle cx="410.7" cy="112.7" r="2" fill="#1f77b4"><title>samples at 504: 2.29</title></circle>
+<circle cx="411.5" cy="112.7" r="2" fill="#1f77b4"><title>samples at 505: 2.29</title></circle>
+<circle cx="412.2" cy="112.7" r="2" fill="#1f77b4"><title>samples at 506: 2.29</title></circle>
+<circle cx="412.9" cy="112.7" r="2" fill="#1f77b4"><title>samples at 507: 2.29</title></circle>
+<circle cx="413.6" cy="108.6" r="2" fill="#1f77b4"><title>samples at 508: 2.42</title></circle>
+<circle cx="414.3" cy="108.6" r="2" fill="#1f77b4"><title>samples at 509: 2.42</title></circle>
+<circle cx="415.0" cy="108.6" r="2" fill="#1f77b4"><title>samples at 510: 2.42</title></circle>
+<circle cx="415.7" cy="108.6" r="2" fill="#1f77b4"><title>samples at 511: 2.42</title></circle>
+<circle cx="416.4" cy="108.6" r="2" fill="#1f77b4"><title>samples at 512: 2.42</title></circle>
+<circle cx="417.1" cy="112.1" r="2" fill="#1f77b4"><title>samples at 513: 2.31</title></circle>
+<circle cx="417.8" cy="112.1" r="2" fill="#1f77b4"><title>samples at 514: 2.31</title></circle>
+<circle cx="418.5" cy="112.1" r="2" fill="#1f77b4"><title>samples at 515: 2.31</title></circle>
+<circle cx="419.2" cy="118.2" r="2" fill="#1f77b4"><title>samples at 516: 2.12</title></circle>
+<circle cx="419.9" cy="118.2" r="2" fill="#1f77b4"><title>samples at 517: 2.12</title></circle>
+<circle cx="420.6" cy="121.0" r="2" fill="#1f77b4"><title>samples at 518: 2.03</title></circle>
+<circle cx="421.3" cy="121.0" r="2" fill="#1f77b4"><title>samples at 519: 2.03</title></circle>
+<circle cx="422.0" cy="121.0" r="2" fill="#1f77b4"><title>samples at 520: 2.03</title></circle>
+<circle cx="422.7" cy="121.0" r="2" fill="#1f77b4"><title>samples at 521: 2.03</title></circle>
+<circle cx="423.4" cy="121.0" r="2" fill="#1f77b4"><title>samples at 522: 2.03</title></circle>
+<circle cx="424.1" cy="118.5" r="2" fill="#1f77b4"><title>samples at 523: 2.11</title></circle>
+<circle cx="424.8" cy="118.5" r="2" fill="#1f77b4"><title>samples at 524: 2.11</title></circle>
+<circle cx="425.5" cy="121.4" r="2" fill="#1f77b4"><title>samples at 525: 2.02</title></circle>
+<circle cx="426.2" cy="112.4" r="2" fill="#1f77b4"><title>samples at 526: 2.3</title></circle>
+<circle cx="426.9" cy="112.4" r="2" fill="#1f77b4"><title>samples at 527: 2.3</title></circle>
+<circle cx="427.6" cy="115.6" r="2" fill="#1f77b4"><title>samples at 528: 2.2</title></circle>
+<circle cx="428.3" cy="118.8" r="2" fill="#1f77b4"><title>samples at 529: 2.1</title></circle>
+<circle cx="429.0" cy="121.7" r="2" fill="#1f77b4"><title>samples at 530: 2.01</title></circle>
+<circle cx="429.8" cy="124.2" r="2" fill="#1f77b4"><title>samples at 531: 1.93</title></circle>
+<circle cx="430.5" cy="126.5" r="2" fill="#1f77b4"><title>samples at 532: 1.86</title></circle>
+<circle cx="431.2" cy="126.5" r="2" fill="#1f77b4"><title>samples at 533: 1.86</title></circle>
+<circle cx="431.9" cy="126.5" r="2" fill="#1f77b4"><title>samples at 534: 1.86</title></circle>
+<circle cx="432.6" cy="131.3" r="2" fill="#1f77b4"><title>samples at 535: 1.71</title></circle>
+<circle cx="433.3" cy="131.3" r="2" fill="#1f77b4"><title>samples at 536: 1.71</title></circle>
+<circle cx="434.0" cy="131.3" r="2" fill="#1f77b4"><title>samples at 537: 1.71</title></circle>
+<circle cx="434.7" cy="128.1" r="2" fill="#1f77b4"><title>samples at 538: 1.81</title></circle>
+<circle cx="435.4" cy="127.4" r="2" fill="#1f77b4"><title>samples at 539: 1.83</title></circle>
+<circle cx="436.1" cy="124.6" r="2" fill="#1f77b4"><title>samples at 540: 1.92</title></circle>
+<circle cx="436.8" cy="124.2" r="2" fill="#1f77b4"><title>samples at 541: 1.93</title></circle>
+<circle cx="437.5" cy="124.2" r="2" fill="#1f77b4"><title>samples at 542: 1.93</title></circle>
+<circle cx="438.2" cy="117.2" r="2" fill="#1f77b4"><title>samples at 543: 2.15</title></circle>
+<circle cx="438.9" cy="120.4" r="2" fill="#1f77b4"><title>samples at 544: 2.05</title></circle>
+<circle cx="439.6" cy="120.4" r="2" fill="#1f77b4"><title>samples at 545: 2.05</title></circle>
+<circle cx="440.3" cy="120.4" r="2" fill="#1f77b4"><title>samples at 546: 2.05</title></circle>
+<circle cx="441.0" cy="120.4" r="2" fill="#1f77b4"><title>samples at 547: 2.05</title></circle>
+<circle cx="441.7" cy="120.4" r="2" fill="#1f77b4"><title>samples at 548: 2.05</title></circle>
+<circle cx="442.4" cy="125.5" r="2" fill="#1f77b4"><title>samples at 549: 1.89</title></circle>
+<circle cx="443.1" cy="125.5" r="2" fill="#1f77b4"><title>samples at 550: 1.89</title></circle>
+<circle cx="443.8" cy="125.5" r="2" fill="#1f77b4"><title>samples at 551: 1.89</title></circle>
+<circle cx="444.5" cy="104.7" r="2" fill="#1f77b4"><title>samples at 552: 2.54</title></circle>
+<circle cx="445.2" cy="104.7" r="2" fill="#1f77b4"><title>samples at 553: 2.54</title></circle>
+<circle cx="445.9" cy="104.7" r="2" fill="#1f77b4"><title>samples at 554: 2.54</title></circle>
+<circle cx="446.6" cy="101.2" r="2" fill="#1f77b4"><title>samples at 555: 2.65</title></circle>
+<circle cx="447.3" cy="101.2" r="2" fill="#1f77b4"><title>samples at 556: 2.65</title></circle>
+<circle cx="448.1" cy="101.2" r="2" fill="#1f77b4"><title>samples at 557: 2.65</title></circle>
+<circle cx="448.8" cy="101.2" r="2" fill="#1f77b4"><title>samples at 558: 2.65</title></circle>
+<circle cx="449.5" cy="105.4" r="2" fill="#1f77b4"><title>samples at 559: 2.52</title></circle>
+<circle cx="450.2" cy="105.4" r="2" fill="#1f77b4"><title>samples at 560: 2.52</title></circle>
+<circle cx="450.9" cy="105.4" r="2" fill="#1f77b4"><title>samples at 561: 2.52</title></circle>
+<circle cx="451.6" cy="105.4" r="2" fill="#1f77b4"><title>samples at 562: 2.52</title></circle>
+<circle cx="452.3" cy="105.4" r="2" fill="#1f77b4"><title>samples at 563: 2.52</title></circle>
+<circle cx="453.0" cy="105.4" r="2" fill="#1f77b4"><title>samples at 564: 2.52</title></circle>
+<circle cx="453.7" cy="106.6" r="2" fill="#1f77b4"><title>samples at 565: 2.48</title></circle>
+<circle cx="454.4" cy="106.6" r="2" fill="#1f77b4"><title>samples at 566: 2.48</title></circle>
+<circle cx="455.1" cy="97.7" r="2" fill="#1f77b4"><title>samples at 567: 2.76</title></circle>
+<circle cx="455.8" cy="97.7" r="2" fill="#1f77b4"><title>samples at 568: 2.76</title></circle>
+<circle cx="456.5" cy="97.7" r="2" fill="#1f77b4"><title>samples at 569: 2.76</title></circle>
+<circle cx="457.2" cy="99.6" r="2" fill="#1f77b4"><title>samples at 570: 2.7</title></circle>
+<circle cx="457.9" cy="99.6" r="2" fill="#1f77b4"><title>samples at 571: 2.7</title></circle>
+<circle cx="458.6" cy="99.6" r="2" fill="#1f77b4"><title>samples at 572: 2.7</title></circle>
+<circle cx="459.3" cy="99.6" r="2" fill="#1f77b4"><title>samples at 573: 2.7</title></circle>
+<circle cx="460.0" cy="99.6" r="2" fill="#1f77b4"><title>samples at 574: 2.7</title></circle>
+<circle cx="460.7" cy="101.5" r="2" fill="#1f77b4"><title>samples at 575: 2.64</title></circle>
+<circle cx="461.4" cy="101.5" r="2" fill="#1f77b4"><title>samples at 576: 2.64</title></circle>
+<circle cx="462.1" cy="103.1" r="2" fill="#1f77b4"><title>samples at 577: 2.59</title></circle>
+<circle cx="462.8" cy="107.3" r="2" fill="#1f77b4"><title>samples at 578: 2.46</title></circle>
+<circle cx="463.5" cy="110.8" r="2" fill="#1f77b4"><title>samples at 579: 2.35</title></circle>
+<circle cx="464.2" cy="111.8" r="2" fill="#1f77b4"><title>samples at 580: 2.32</title></circle>
+<circle cx="464.9" cy="102.5" r="2" fill="#1f77b4"><title>samples at 581: 2.61</title></circle>
+<circle cx="465.6" cy="104.1" r="2" fill="#1f77b4"><title>samples at 582: 2.56</title></circle>
+<circle cx="466.4" cy="110.5" r="2" fill="#1f77b4"><title>samples at 583: 2.36</title></circle>
+<circle cx="467.1" cy="110.5" r="2" fill="#1f77b4"><title>samples at 584: 2.36</title></circle>
+<circle cx="467.8" cy="114.0" r="2" fill="#1f77b4"><title>samples at 585: 2.25</title></circle>
+<circle cx="468.5" cy="114.0" r="2" fill="#1f77b4"><title>samples at 586: 2.25</title></circle>
+<circle cx="469.2" cy="114.0" r="2" fill="#1f77b4"><title>samples at 587: 2.25</title></circle>
+<circle cx="469.9" cy="114.0" r="2" fill="#1f77b4"><title>samples at 588: 2.25</title></circle>
+<circle cx="470.6" cy="117.2" r="2" fill="#1f77b4"><title>samples at 589: 2.15</title></circle>
+<circle cx="471.3" cy="117.2" r="2" fill="#1f77b4"><title>samples at 590: 2.15</title></circle>
+<circle cx="472.0" cy="115.0" r="2" fill="#1f77b4"><title>samples at 591: 2.22</title></circle>
+<circle cx="472.7" cy="118.2" r="2" fill="#1f77b4"><title>samples at 592: 2.12</title></circle>
+<circle cx="473.4" cy="123.6" r="2" fill="#1f77b4"><title>samples at 593: 1.95</title></circle>
+<circle cx="474.1" cy="126.2" r="2" fill="#1f77b4"><title>samples at 594: 1.87</title></circle>
+<circle cx="474.8" cy="125.8" r="2" fill="#1f77b4"><title>samples at 595: 1.88</title></circle>
+<circle cx="475.5" cy="128.1" r="2" fill="#1f77b4"><title>samples at 596: 1.81</title></circle>
+<circle cx="476.2" cy="127.4" r="2" fill="#1f77b4"><title>samples at 597: 1.83</title></circle>
+<circle cx="476.9" cy="122.0" r="2" fill="#1f77b4"><title>samples at 598: 2</title></circle>
+<circle cx="477.6" cy="122.0" r="2" fill="#1f77b4"><title>samples at 599: 2</title></circle>
+<circle cx="478.3" cy="122.0" r="2" fill="#1f77b4"><title>samples at 600: 2</title></circle>
+<circle cx="479.0" cy="122.0" r="2" fill="#1f77b4"><title>samples at 601: 2</title></circle>
+<circle cx="479.7" cy="124.6" r="2" fill="#1f77b4"><title>samples at 602: 1.92</title></circle>
+<circle cx="480.4" cy="124.6" r="2" fill="#1f77b4"><title>samples at 603: 1.92</title></circle>
+<circle cx="481.1" cy="124.2" r="2" fill="#1f77b4"><title>samples at 604: 1.93</title></circle>
+<circle cx="481.8" cy="124.2" r="2" fill="#1f77b4"><title>samples at 605: 1.93</title></circle>
+<circle cx="482.5" cy="124.2" r="2" fill="#1f77b4"><title>samples at 606: 1.93</title></circle>
+<circle cx="483.2" cy="124.2" r="2" fill="#1f77b4"><title>samples at 607: 1.93</title></circle>
+<circle cx="483.9" cy="126.8" r="2" fill="#1f77b4"><title>samples at 608: 1.85</title></circle>
+<circle cx="484.7" cy="126.8" r="2" fill="#1f77b4"><title>samples at 609: 1.85</title></circle>
+<circle cx="485.4" cy="126.8" r="2" fill="#1f77b4"><title>samples at 610: 1.85</title></circle>
+<circle cx="486.1" cy="126.8" r="2" fill="#1f77b4"><title>samples at 611: 1.85</title></circle>
+<circle cx="486.8" cy="126.8" r="2" fill="#1f77b4"><title>samples at 612: 1.85</title></circle>
+<circle cx="487.5" cy="131.6" r="2" fill="#1f77b4"><title>samples at 613: 1.7</title></circle>
+<circle cx="488.2" cy="131.6" r="2" fill="#1f77b4"><title>samples at 614: 1.7</title></circle>
+<circle cx="488.9" cy="131.6" r="2" fill="#1f77b4"><title>samples at 615: 1.7</title></circle>
+<circle cx="489.6" cy="131.6" r="2" fill="#1f77b4"><title>samples at 616: 1.7</title></circle>
+<circle cx="490.3" cy="133.2" r="2" fill="#1f77b4"><title>samples at 617: 1.65</title></circle>
+<circle cx="491.0" cy="133.2" r="2" fill="#1f77b4"><title>samples at 618: 1.65</title></circle>
+<circle cx="491.7" cy="133.2" r="2" fill="#1f77b4"><title>samples at 619: 1.65</title></circle>
+<circle cx="492.4" cy="134.8" r="2" fill="#1f77b4"><title>samples at 620: 1.6</title></circle>
+<circle cx="493.1" cy="134.8" r="2" fill="#1f77b4"><title>samples at 621: 1.6</title></circle>
+<circle cx="493.8" cy="136.4" r="2" fill="#1f77b4"><title>samples at 622: 1.55</title></circle>
+<circle cx="494.5" cy="136.4" r="2" fill="#1f77b4"><title>samples at 623: 1.55</title></circle>
+<circle cx="495.2" cy="136.4" r="2" fill="#1f77b4"><title>samples at 624: 1.55</title></circle>
+<circle cx="495.9" cy="136.4" r="2" fill="#1f77b4"><title>samples at 625: 1.55</title></circle>
+<circle cx="496.6" cy="136.4" r="2" fill="#1f77b4"><title>samples at 626: 1.55</title></circle>
+<circle cx="497.3" cy="136.4" r="2" fill="#1f77b4"><title>samples at 627: 1.55</title></circle>
+<circle cx="498.0" cy="136.4" r="2" fill="#1f77b4"><title>samples at 628: 1.55</title></circle>
+<circle cx="498.7" cy="135.4" r="2" fill="#1f77b4"><title>samples at 629: 1.58</title></circle>
+<circle cx="499.4" cy="135.4" r="2" fill="#1f77b4"><title>samples at 630: 1.58</title></circle>
+<circle cx="500.1" cy="136.7" r="2" fill="#1f77b4"><title>samples at 631: 1.54</title></circle>
+<circle cx="500.8" cy="135.4" r="2" fill="#1f77b4"><title>samples at 632: 1.58</title></circle>
+<circle cx="501.5" cy="134.5" r="2" fill="#1f77b4"><title>samples at 633: 1.61</title></circle>
+<circle cx="502.2" cy="133.5" r="2" fill="#1f77b4"><title>samples at 634: 1.64</title></circle>
+<circle cx="503.0" cy="137.7" r="2" fill="#1f77b4"><title>samples at 635: 1.51</title></circle>
+<circle cx="503.7" cy="137.7" r="2" fill="#1f77b4"><title>samples at 636: 1.51</title></circle>
+<circle cx="504.4" cy="137.7" r="2" fill="#1f77b4"><title>samples at 637: 1.51</title></circle>
+<circle cx="505.1" cy="141.5" r="2" fill="#1f77b4"><title>samples at 638: 1.39</title></circle>
+<circle cx="505.8" cy="141.5" r="2" fill="#1f77b4"><title>samples at 639: 1.39</title></circle>
+<circle cx="506.5" cy="141.5" r="2" fill="#1f77b4"><title>samples at 640: 1.39</title></circle>
+<circle cx="507.2" cy="141.5" r="2" fill="#1f77b4"><title>samples at 641: 1.39</title></circle>
+<circle cx="507.9" cy="142.5" r="2" fill="#1f77b4"><title>samples at 642: 1.36</title></circle>
+<circle cx="508.6" cy="140.9" r="2" fill="#1f77b4"><title>samples at 643: 1.41</title></circle>
+<circle cx="509.3" cy="139.3" r="2" fill="#1f77b4"><title>samples at 644: 1.46</title></circle>
+<circle cx="510.0" cy="135.4" r="2" fill="#1f77b4"><title>samples at 645: 1.58</title></circle>
+<circle cx="510.7" cy="131.9" r="2" fill="#1f77b4"><title>samples at 646: 1.69</title></circle>
+<circle cx="511.4" cy="133.5" r="2" fill="#1f77b4"><title>samples at 647: 1.64</title></circle>
+<circle cx="512.1" cy="137.7" r="2" fill="#1f77b4"><title>samples at 648: 1.51</title></circle>
+<circle cx="512.8" cy="136.4" r="2" fill="#1f77b4"><title>samples at 649: 1.55</title></circle>
+<circle cx="513.5" cy="136.4" r="2" fill="#1f77b4"><title>samples at 650: 1.55</title></circle>
+<circle cx="514.2" cy="138.0" r="2" fill="#1f77b4"><title>samples at 651: 1.5</title></circle>
+<circle cx="514.9" cy="138.0" r="2" fill="#1f77b4"><title>samples at 652: 1.5</title></circle>
+<circle cx="515.6" cy="138.0" r="2" fill="#1f77b4"><title>samples at 653: 1.5</title></circle>
+<circle cx="516.3" cy="138.0" r="2" fill="#1f77b4"><title>samples at 654: 1.5</title></circle>
+<circle cx="517.0" cy="139.3" r="2" fill="#1f77b4"><title>samples at 655: 1.46</title></circle>
+<circle cx="517.7" cy="139.3" r="2" fill="#1f77b4"><title>samples at 656: 1.46</title></circle>
+<circle cx="518.4" cy="137.7" r="2" fill="#1f77b4"><title>samples at 657: 1.51</title></circle>
+<circle cx="519.1" cy="140.2" r="2" fill="#1f77b4"><title>samples at 658: 1.43</title></circle>
+<circle cx="519.8" cy="140.2" r="2" fill="#1f77b4"><title>samples at 659: 1.43</title></circle>
+<circle cx="520.5" cy="141.2" r="2" fill="#1f77b4"><title>samples at 660: 1.4</title></circle>
+<circle cx="521.3" cy="141.2" r="2" fill="#1f77b4"><title>samples at 661: 1.4</title></circle>
+<circle cx="522.0" cy="141.2" r="2" fill="#1f77b4"><title>samples at 662: 1.4</title></circle>
+<circle cx="522.7" cy="141.2" r="2" fill="#1f77b4"><title>samples at 663: 1.4</title></circle>
+<circle cx="523.4" cy="141.2" r="2" fill="#1f77b4"><title>samples at 664: 1.4</title></circle>
+<circle cx="524.1" cy="141.2" r="2" fill="#1f77b4"><title>samples at 665: 1.4</title></circle>
+<circle cx="524.8" cy="141.2" r="2" fill="#1f77b4"><title>samples at 666: 1.4</title></circle>
+<circle cx="525.5" cy="139.6" r="2" fill="#1f77b4"><title>samples at 667: 1.45</title></circle>
+<circle cx="526.2" cy="139.6" r="2" fill="#1f77b4"><title>samples at 668: 1.45</title></circle>
+<circle cx="526.9" cy="139.6" r="2" fill="#1f77b4"><title>samples at 669: 1.45</title></circle>
+<circle cx="527.6" cy="140.9" r="2" fill="#1f77b4"><title>samples at 670: 1.41</title></circle>
+<circle cx="528.3" cy="140.9" r="2" fill="#1f77b4"><title>samples at 671: 1.41</title></circle>
+<circle cx="529.0" cy="140.9" r="2" fill="#1f77b4"><title>samples at 672: 1.41</title></circle>
+<circle cx="529.7" cy="139.3" r="2" fill="#1f77b4"><title>samples at 673: 1.46</title></circle>
+<circle cx="530.4" cy="139.3" r="2" fill="#1f77b4"><title>samples at 674: 1.46</title></circle>
+<circle cx="531.1" cy="139.3" r="2" fill="#1f77b4"><title>samples at 675: 1.46</title></circle>
+<circle cx="531.8" cy="139.3" r="2" fill="#1f77b4"><title>samples at 676: 1.46</title></circle>
+<circle cx="532.5" cy="143.1" r="2" fill="#1f77b4"><title>samples at 677: 1.34</title></circle>
+<circle cx="533.2" cy="143.1" r="2" fill="#1f77b4"><title>samples at 678: 1.34</title></circle>
+<circle cx="533.9" cy="143.1" r="2" fill="#1f77b4"><title>samples at 679: 1.34</title></circle>
+<circle cx="534.6" cy="143.1" r="2" fill="#1f77b4"><title>samples at 680: 1.34</title></circle>
+<circle cx="535.3" cy="143.1" r="2" fill="#1f77b4"><title>samples at 681: 1.34</title></circle>
+<circle cx="536.0" cy="143.1" r="2" fill="#1f77b4"><title>samples at 682: 1.34</title></circle>
+<circle cx="536.7" cy="141.5" r="2" fill="#1f77b4"><title>samples at 683: 1.39</title></circle>
+<circle cx="537.4" cy="141.5" r="2" fill="#1f77b4"><title>samples at 684: 1.39</title></circle>
+<circle cx="538.1" cy="141.5" r="2" fill="#1f77b4"><title>samples at 685: 1.39</title></circle>
+<circle cx="538.8" cy="142.5" r="2" fill="#1f77b4"><title>samples at 686: 1.36</title></circle>
+<circle cx="539.6" cy="142.5" r="2" fill="#1f77b4"><title>samples at 687: 1.36</title></circle>
+<circle cx="540.3" cy="138.3" r="2" fill="#1f77b4"><title>samples at 688: 1.49</title></circle>
+<circle cx="541.0" cy="138.3" r="2" fill="#1f77b4"><title>samples at 689: 1.49</title></circle>
+<circle cx="541.7" cy="138.3" r="2" fill="#1f77b4"><title>samples at 690: 1.49</title></circle>
+<circle cx="542.4" cy="137.0" r="2" fill="#1f77b4"><title>samples at 691: 1.53</title></circle>
+<circle cx="543.1" cy="137.0" r="2" fill="#1f77b4"><title>samples at 692: 1.53</title></circle>
+<circle cx="543.8" cy="137.0" r="2" fill="#1f77b4"><title>samples at 693: 1.53</title></circle>
+<circle cx="544.5" cy="138.3" r="2" fill="#1f77b4"><title>samples at 694: 1.49</title></circle>
+<circle cx="545.2" cy="142.2" r="2" fill="#1f77b4"><title>samples at 695: 1.37</title></circle>
+<circle cx="545.9" cy="140.6" r="2" fill="#1f77b4"><title>samples at 696: 1.42</title></circle>
+<circle cx="546.6" cy="141.5" r="2" fill="#1f77b4"><title>samples at 697: 1.39</title></circle>
+<circle cx="547.3" cy="142.5" r="2" fill="#1f77b4"><title>samples at 698: 1.36</title></circle>
+<circle cx="548.0" cy="143.4" r="2" fill="#1f77b4"><title>samples at 699: 1.33</title></circle>
+</svg>

@@ -1,0 +1,1109 @@
+{
+ "method": {
+  "version": 1,
+  "sha256": "c585418aa13158fcbc72dbf434744400c46ef512a9eb699898aead4cb3a53701"
+ },
+ "weights": {
+  "families": {
+   "core": 2,
+   "ext10": 2,
+   "streaming": 2,
+   "large-write": 1,
+   "long-session": 1,
+   "scale": 1,
+   "search": 1,
+   "reliability": 2,
+   "devloop": 1
+  },
+  "kinds": {
+   "cpu": 1,
+   "memory": 1,
+   "time": 1
+  }
+ },
+ "profile": "default",
+ "reference": "pi-node",
+ "entries": [
+  {
+   "caveats": [
+    "covers 1 of 9 families, under the floor of 6: a partial grade"
+   ],
+   "entry": "pi-node",
+   "label": "Pi on Node",
+   "relation": "pi-reference",
+   "cost": "npm ci --ignore-scripts; 125.6 MB + node 202 MB; linux-x64",
+   "families": {
+    "core": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "ext10": {
+     "status": "scored",
+     "score": 70.0,
+     "ratio": 1.0,
+     "cells": 4,
+     "ref_cells": 4,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": ""
+    },
+    "streaming": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "large-write": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "long-session": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "scale": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "search": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "reliability": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no fault results in this run"
+    },
+    "devloop": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    }
+   },
+   "coverage": "1/9 (8 not run)",
+   "covered": 1,
+   "overall_exact": 70.0,
+   "overall": 70,
+   "letter": "C-",
+   "no_score_reason": null,
+   "faithfulness": 100.0,
+   "ci": [
+    70.0,
+    70.0
+   ],
+   "table": "pi-faithful",
+   "rank": 1,
+   "rank_range": [
+    1,
+    1
+   ],
+   "profiles": {
+    "default": {
+     "score": 70,
+     "rank": 1
+    },
+    "equal": {
+     "score": 70,
+     "rank": 1
+    },
+    "cpu-heavy": {
+     "score": 70,
+     "rank": 1
+    },
+    "memory-heavy": {
+     "score": 70,
+     "rank": 1
+    },
+    "extension-heavy": {
+     "score": 70,
+     "rank": 1
+    }
+   }
+  },
+  {
+   "caveats": [
+    "covers 1 of 9 families, under the floor of 6: a partial grade"
+   ],
+   "entry": "blood-jan-ext",
+   "label": "pi-blood 0.1.14-alpha (ext10)",
+   "relation": "pi-port",
+   "cost": "release archive; 17.3 MB; linux-x64",
+   "families": {
+    "core": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "ext10": {
+     "status": "scored",
+     "score": 100.0,
+     "ratio": 0.10320809027130619,
+     "cells": 4,
+     "ref_cells": 4,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": ""
+    },
+    "streaming": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "large-write": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "long-session": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "scale": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "search": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "reliability": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no fault results in this run"
+    },
+    "devloop": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    }
+   },
+   "coverage": "1/9 (8 not run)",
+   "covered": 1,
+   "overall_exact": 100.0,
+   "overall": 100,
+   "letter": "A+",
+   "no_score_reason": null,
+   "faithfulness": null,
+   "ci": [
+    100.0,
+    100.0
+   ],
+   "table": "faithfulness-unmeasured",
+   "rank": 1,
+   "rank_range": [
+    1,
+    1
+   ],
+   "profiles": {
+    "default": {
+     "score": 100,
+     "rank": 1
+    },
+    "equal": {
+     "score": 100,
+     "rank": 1
+    },
+    "cpu-heavy": {
+     "score": 100,
+     "rank": 1
+    },
+    "memory-heavy": {
+     "score": 100,
+     "rank": 1
+    },
+    "extension-heavy": {
+     "score": 100,
+     "rank": 1
+    }
+   }
+  },
+  {
+   "caveats": [
+    "covers 1 of 9 families, under the floor of 6: a partial grade"
+   ],
+   "entry": "bolt-174",
+   "label": "Pi-Bolt 1.7.4",
+   "relation": "pi-fork",
+   "cost": "release archive; 168.7 MB; linux-x64",
+   "families": {
+    "core": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "ext10": {
+     "status": "scored",
+     "score": 95.03052029181296,
+     "ratio": 0.17640311853041468,
+     "cells": 4,
+     "ref_cells": 4,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": ""
+    },
+    "streaming": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "large-write": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "long-session": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "scale": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "search": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "reliability": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no fault results in this run"
+    },
+    "devloop": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    }
+   },
+   "coverage": "1/9 (8 not run)",
+   "covered": 1,
+   "overall_exact": 95.03052029181296,
+   "overall": 95,
+   "letter": "A",
+   "no_score_reason": null,
+   "faithfulness": null,
+   "ci": [
+    93.65369699989593,
+    95.49181070794091
+   ],
+   "table": "faithfulness-unmeasured",
+   "rank": 2,
+   "rank_range": [
+    2,
+    2
+   ],
+   "profiles": {
+    "default": {
+     "score": 95,
+     "rank": 2
+    },
+    "equal": {
+     "score": 95,
+     "rank": 2
+    },
+    "cpu-heavy": {
+     "score": 99,
+     "rank": 2
+    },
+    "memory-heavy": {
+     "score": 91,
+     "rank": 2
+    },
+    "extension-heavy": {
+     "score": 95,
+     "rank": 2
+    }
+   }
+  },
+  {
+   "caveats": [
+    "covers 1 of 9 families, under the floor of 6: a partial grade"
+   ],
+   "entry": "pig-095-go",
+   "label": "PiG 0.9.5, ten Go SDK extensions, packed cell",
+   "relation": "pi-port",
+   "cost": "release archive; 64.0 MB; linux-x64",
+   "families": {
+    "core": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "ext10": {
+     "status": "scored",
+     "score": 82.83166930688957,
+     "ratio": 0.41089254753235677,
+     "cells": 4,
+     "ref_cells": 4,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": ""
+    },
+    "streaming": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "large-write": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "long-session": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "scale": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "search": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "reliability": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no fault results in this run"
+    },
+    "devloop": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    }
+   },
+   "coverage": "1/9 (8 not run)",
+   "covered": 1,
+   "overall_exact": 82.83166930688957,
+   "overall": 83,
+   "letter": "B",
+   "no_score_reason": null,
+   "faithfulness": null,
+   "ci": [
+    82.52684686378645,
+    83.00426812116622
+   ],
+   "table": "faithfulness-unmeasured",
+   "rank": 3,
+   "rank_range": [
+    3,
+    3
+   ],
+   "profiles": {
+    "default": {
+     "score": 83,
+     "rank": 3
+    },
+    "equal": {
+     "score": 83,
+     "rank": 3
+    },
+    "cpu-heavy": {
+     "score": 82,
+     "rank": 3
+    },
+    "memory-heavy": {
+     "score": 83,
+     "rank": 3
+    },
+    "extension-heavy": {
+     "score": 83,
+     "rank": 3
+    }
+   }
+  },
+  {
+   "caveats": [
+    "covers 1 of 9 families, under the floor of 6: a partial grade"
+   ],
+   "entry": "pig-095-ts",
+   "label": "PiG 0.9.5, ten TypeScript extensions, Node, packed cell",
+   "relation": "pi-port",
+   "cost": "release archive; 64.0 MB; linux-x64",
+   "families": {
+    "core": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "ext10": {
+     "status": "scored",
+     "score": 66.95336721520395,
+     "ratio": 1.2351303270627503,
+     "cells": 4,
+     "ref_cells": 4,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": ""
+    },
+    "streaming": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "large-write": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "long-session": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "scale": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "search": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "reliability": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no fault results in this run"
+    },
+    "devloop": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    }
+   },
+   "coverage": "1/9 (8 not run)",
+   "covered": 1,
+   "overall_exact": 66.95336721520395,
+   "overall": 67,
+   "letter": "D+",
+   "no_score_reason": null,
+   "faithfulness": null,
+   "ci": [
+    66.65001677148348,
+    67.13813489243157
+   ],
+   "table": "faithfulness-unmeasured",
+   "rank": 6,
+   "rank_range": [
+    6,
+    6
+   ],
+   "profiles": {
+    "default": {
+     "score": 67,
+     "rank": 6
+    },
+    "equal": {
+     "score": 67,
+     "rank": 6
+    },
+    "cpu-heavy": {
+     "score": 67,
+     "rank": 6
+    },
+    "memory-heavy": {
+     "score": 67,
+     "rank": 6
+    },
+    "extension-heavy": {
+     "score": 67,
+     "rank": 6
+    }
+   }
+  },
+  {
+   "caveats": [
+    "covers 1 of 9 families, under the floor of 6: a partial grade"
+   ],
+   "entry": "pig-096-go",
+   "label": "PiG 0.9.6, ten Go SDK extensions, packed cell",
+   "relation": "pi-port",
+   "cost": "release archive; 64.1 MB; linux-x64",
+   "families": {
+    "core": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "ext10": {
+     "status": "scored",
+     "score": 81.96444981930432,
+     "ratio": 0.4363491881509159,
+     "cells": 4,
+     "ref_cells": 4,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": ""
+    },
+    "streaming": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "large-write": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "long-session": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "scale": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "search": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "reliability": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no fault results in this run"
+    },
+    "devloop": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    }
+   },
+   "coverage": "1/9 (8 not run)",
+   "covered": 1,
+   "overall_exact": 81.96444981930432,
+   "overall": 82,
+   "letter": "B-",
+   "no_score_reason": null,
+   "faithfulness": null,
+   "ci": [
+    81.75887508083696,
+    82.13678106216886
+   ],
+   "table": "faithfulness-unmeasured",
+   "rank": 4,
+   "rank_range": [
+    4,
+    4
+   ],
+   "profiles": {
+    "default": {
+     "score": 82,
+     "rank": 4
+    },
+    "equal": {
+     "score": 82,
+     "rank": 4
+    },
+    "cpu-heavy": {
+     "score": 81,
+     "rank": 4
+    },
+    "memory-heavy": {
+     "score": 83,
+     "rank": 4
+    },
+    "extension-heavy": {
+     "score": 82,
+     "rank": 4
+    }
+   }
+  },
+  {
+   "caveats": [
+    "covers 1 of 9 families, under the floor of 6: a partial grade"
+   ],
+   "entry": "pig-096-ts",
+   "label": "PiG 0.9.6, ten TypeScript extensions, Node, packed cell",
+   "relation": "pi-port",
+   "cost": "release archive; 64.1 MB; linux-x64",
+   "families": {
+    "core": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "ext10": {
+     "status": "scored",
+     "score": 67.68775237010136,
+     "ratio": 1.1738310396732787,
+     "cells": 4,
+     "ref_cells": 4,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": ""
+    },
+    "streaming": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "large-write": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "long-session": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    },
+    "scale": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "search": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the method has no workload for this family yet"
+    },
+    "reliability": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no fault results in this run"
+    },
+    "devloop": {
+     "status": "not-run",
+     "score": null,
+     "ratio": null,
+     "cells": 0,
+     "ref_cells": 0,
+     "ties": 0,
+     "dropped": 0,
+     "gate": null,
+     "reason": "the reference has no cells in this family in this run"
+    }
+   },
+   "coverage": "1/9 (8 not run)",
+   "covered": 1,
+   "overall_exact": 67.68775237010136,
+   "overall": 68,
+   "letter": "D+",
+   "no_score_reason": null,
+   "faithfulness": null,
+   "ci": [
+    67.450971816943,
+    67.93517848776615
+   ],
+   "table": "faithfulness-unmeasured",
+   "rank": 5,
+   "rank_range": [
+    5,
+    5
+   ],
+   "profiles": {
+    "default": {
+     "score": 68,
+     "rank": 5
+    },
+    "equal": {
+     "score": 68,
+     "rank": 5
+    },
+    "cpu-heavy": {
+     "score": 68,
+     "rank": 5
+    },
+    "memory-heavy": {
+     "score": 67,
+     "rank": 5
+    },
+    "extension-heavy": {
+     "score": 68,
+     "rank": 5
+    }
+   }
+  }
+ ],
+ "provisional": true,
+ "reasons": [
+  "run 1: the site profile does not claim dedicated hardware",
+  "run 1: a pinned CPU scales its clock with load: 26 (schedutil), 27 (schedutil), 28 (schedutil), 29 (schedutil)",
+  "run 1: the calibration gate failed (max CV 5.3% > 5%)",
+  "run 1: host class B (shared, provisional): SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition",
+  "run 1: 1 samples waited for the host to quiet down (longest 2 s) and 0 gave up waiting"
+ ],
+ "notes": 9,
+ "seed": 20261011,
+ "resamples": 1000,
+ "trust": {
+  "badge": "Noisy",
+  "host_class": "B",
+  "reasons": [
+   "SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time",
+   "governor(s) ['schedutil'] scale the clock",
+   "turbo is on",
+   "other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition",
+   "calibration above the limit: the reference arm varies by 5.3% between identical runs (limit 5%)",
+   "1 sample(s) waited for the host to quiet down (longest 2 s)",
+   "no instruction counters (perf_event_open refused ([Errno 1] Operation not permitted): perf_event_paranoid is 4; instruction counts are unavailable and CPU time is the headline for this run): CPU time is the headline",
+   "the site profile does not claim dedicated hardware",
+   "a pinned CPU scales its clock with load: 26 (schedutil), 27 (schedutil), 28 (schedutil), 29 (schedutil)",
+   "the calibration gate failed (max CV 5.3% > 5%)",
+   "host class B (shared, provisional): SMT siblings [62, 63, 64, 65, 66] of the bench CPUs are online and not reserved: a busy sibling changes every arm's CPU time; governor(s) ['schedutil'] scale the clock; turbo is on; other tasks may be scheduled on the bench CPUs: they are neither isolated nor in an exclusive partition",
+   "1 samples waited for the host to quiet down (longest 2 s) and 0 gave up waiting"
+  ],
+  "headline": "CPU time",
+  "headline_why": "perf_event_open refused ([Errno 1] Operation not permitted): perf_event_paranoid is 4; instruction counts are unavailable and CPU time is the headline for this run",
+  "strict_problems": [
+   "the run is not labelled quiet dedicated hardware",
+   "uncontained: the arms were not run in the container envelope"
+  ],
+  "rounds": 24
+ },
+ "missing": [],
+ "strict": false
+}
