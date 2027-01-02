@@ -335,8 +335,9 @@ class CgroupMeter(Meter):
         self._holder_cpu_base_ms = {}
         self._holder = holder
         self.path, self.mode = path, mode
-        if holder is not None:
-            self._holder_pids.add(holder.pid)
+        holder_pid = getattr(holder, "pid", None)
+        if holder_pid is not None:
+            self._holder_pids.add(holder_pid)
         self._last_cpu = 0
         self._cpu_base_usec = 0  # usage_usec of the cgroup before the child joined it: what a systemd scope's holder had used
         self._rss_peak_kib = 0
