@@ -122,4 +122,4 @@ Buffon works the same way. Each drop is one round of the same task on every harn
 
 ## Trademark
 
-Buffon is made by the PiG project. PiG is an independent project inspired by Pi. Pi is a trademark of Earendil Inc. PiG is not affiliated with, endorsed by, or sponsored by Earendil Inc.
+Buffon is made by the Pig project. Pig is an independent project inspired by Pi. Pi is a trademark of Earendil Inc. Pig is not affiliated with, endorsed by, or sponsored by Earendil Inc.
