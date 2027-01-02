@@ -119,3 +119,7 @@ Licence: Apache-2.0 ([LICENSE](LICENSE)). Vendored MIT code keeps its headers: s
 Buffon's needle is one of the first problems in geometric probability. For a needle no longer than the gap between the lines, the chance that it crosses a line is 2l/(πt), where l is the needle's length and t the gap. So a tally of many drops gives an estimate of π. Buffon asked only for the chance; using it to estimate π came later, and it became the textbook picture of a Monte Carlo method.
 
 Buffon works the same way. Each drop is one round of the same task on every harness. One drop says little; many drops, with the noise measured beside them, say how a harness behaves. And the needle points at Pi, which most of these harnesses build on.
+
+## Trademark
+
+Buffon is made by the Pig project. Pig is an independent project inspired by Pi. Pi is a trademark of Earendil Inc. Pig is not affiliated with, endorsed by, or sponsored by Earendil Inc.
